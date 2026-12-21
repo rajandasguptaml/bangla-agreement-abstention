@@ -55,14 +55,14 @@
 
 ### Task 3: Selectors
 
-**Files:** Create `code/selectors.py`, `tests/test_selectors.py`
+**Files:** Create `code/agreement.py`, `tests/test_agreement.py`
 
 **Interfaces:**
 - Consumes: answers.csv as a DataFrame.
 - Produces: `wide(df) -> pd.DataFrame` indexed by id with columns `ans_<model>_<lang>`, `conf_…`, `tok_…`, `gold`; `same_model(w, model) -> (answered: bool[], answer: str[])`; `plurality(w, models, langs, rank: list[str]) -> (score: int[], answer: str[])` where score = number of voters agreeing with the plurality answer (empty answers never vote), ties broken by `rank` order.
 
 - [ ] Tests: two empty answers do not agree; a 2-2-1 tie picks the answer of the higher-ranked model; score counts the winner's voters.
-- [ ] Implement. `pytest tests/test_selectors.py -v` → PASS. Commit.
+- [ ] Implement. `pytest tests/test_agreement.py -v` → PASS. Commit.
 
 ### Task 4: Analysis
 
