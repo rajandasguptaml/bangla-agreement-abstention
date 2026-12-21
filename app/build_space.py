@@ -5,7 +5,7 @@ data/questions.json: question text). Both derive from BanglaMedQA / MMedBench, w
 resolved (MMedBench: CC BY-NC 4.0). They are copied only with --include-data, which the author passes
 after checking both licences. Without them the Space cannot start tab 1, so do not deploy without them.
 
-The Groq key is never copied: the author adds it in the Space settings as the secret GROQ_API_KEY.
+No key or token is ever copied: the author adds HF_TOKEN (or GROQ_API_KEY) in the Space settings as a secret.
 
 Usage: python -I app/build_space.py [--out space] [--include-data]
 """
@@ -31,8 +31,8 @@ license: mit
 ---
 
 Research demo for the paper on certified abstention for Bangla medical questions. Not a clinical tool.
-Source: the paper's repository. The live tab needs the Space secret GROQ_API_KEY; DAILY_LIMIT caps live
-questions per UTC day (default 30).
+Source: the paper's repository. Live questions are paid from the Space secret HF_TOKEN (Hugging Face credits, routed to gpt-oss-120b on Groq),
+or visitors paste their own Groq key. DAILY_LIMIT caps questions on the owner's credits (default 30 a day).
 """
 
 

@@ -20,7 +20,7 @@ A public, working version of paper 5's method that reviewers and readers can try
 
 ## Constraints
 
-- Groq key only as an environment variable or Hugging Face secret, added by the author. Never written to a file.
+- Keys only as environment variables or Hugging Face secrets, added by the author. Never written to a file. Default live path: the owner's Hugging Face credits (HF_TOKEN), routed to gpt-oss-120b on Groq; a visitor may paste their own Groq key, which is not counted against the daily cap and is never stored (added 2026-12-21, D6).
 - A daily cap on live questions (each one costs three calls), set by an environment variable.
 - Question text: BanglaMedQA licence unclear, MMedBench CC BY-NC 4.0. The text is read from data/questions.json (git-ignored, built from the calibration repository). The public deployment waits until the licence is resolved; the app works without the file (tab 1 then shows IDs only).
 - Deployment to Hugging Face only on the author's go-ahead.

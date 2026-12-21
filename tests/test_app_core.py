@@ -171,3 +171,70 @@ def test_groq_chat_reports_a_used_up_quota():
     chat = C.groq_chat("secret", post=lambda url, headers, json, timeout: Resp())
     with pytest.raises(C.QuotaExceeded):
         chat([{"role": "user", "content": "hi"}])
+
+
+# ---------- bring your own key ----------
+
+def recording_chat(seen):
+    def make(key, backend):
+        seen.append((key, backend))
+        return fake_chat('{"answer": "B", "confidence": 60}', '{"answer": "B", "confidence": 80}')
+    return make
+
+
+def test_visitor_key_is_used_and_not_charged(tmp_path):
+    cnt, seen = C.DailyCounter(tmp_path / "c.json", limit=1), []
+    r = C.live_session(ITEM, "  visitor-key ", "owner-key", cnt, make_chat=recording_chat(seen))
+    assert seen == [("visitor-key", "groq")] and r["answered"] and r["own_key"]
+    assert cnt.remaining() == 1 and not (tmp_path / "c.json").exists()
+
+
+def test_owner_key_is_charged_and_capped(tmp_path):
+    cnt, seen = C.DailyCounter(tmp_path / "c.json", limit=1), []
+    r = C.live_session(ITEM, "", "owner-key", cnt, make_chat=recording_chat(seen))
+    assert seen == [("owner-key", "hf")] and not r["own_key"] and cnt.remaining() == 0
+    assert "owner-key" not in (tmp_path / "c.json").read_text()
+    with pytest.raises(C.LimitReached):
+        C.live_session(ITEM, None, "owner-key", cnt, make_chat=recording_chat(seen))
+    # the cap does not apply to a visitor's own key
+    assert C.live_session(ITEM, "visitor-key", "owner-key", cnt, make_chat=recording_chat(seen))["answered"]
+
+
+def test_no_key_at_all(tmp_path):
+    with pytest.raises(C.NoKey):
+        C.live_session(ITEM, " ", "", C.DailyCounter(tmp_path / "c.json", limit=5))
+
+
+def test_owner_key_prefers_hugging_face_credits():
+    assert C.owner_from_env({"HF_TOKEN": "h", "GROQ_API_KEY": "g"}) == ("h", "hf")
+    assert C.owner_from_env({"GROQ_API_KEY": "g"}) == ("g", "groq")
+    assert C.owner_from_env({}) == ("", None)
+
+
+def test_hugging_face_backend_routes_to_gpt_oss_120b_on_groq():
+    seen = {}
+
+    class Resp:
+        status_code = 200
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"choices": [{"message": {"content": "ok"}}]}
+
+    def post(url, headers, json, timeout):
+        seen.update(url=url, model=json["model"])
+        return Resp()
+
+    C.chat_client("tok", "hf", post=post)([{"role": "user", "content": "hi"}])
+    assert seen == {"url": "https://router.huggingface.co/v1/chat/completions", "model": "openai/gpt-oss-120b:groq"}
+
+
+@pytest.mark.parametrize("status", [402, 429])
+def test_used_up_credits_are_reported(status):
+    class Resp:
+        status_code = status
+
+    with pytest.raises(C.QuotaExceeded):
+        C.chat_client("tok", "hf", post=lambda url, headers, json, timeout: Resp())([{"role": "user", "content": "x"}])

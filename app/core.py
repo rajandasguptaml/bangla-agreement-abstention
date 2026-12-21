@@ -181,19 +181,56 @@ def ask_live(item_bn, chat):
     return {"en_item": en_item, "bn": bn, "en": en, "answered": answered, "answer": bn[0] if answered else ""}
 
 
-def groq_chat(key, post=None, timeout=180):
+# Two ways to reach the same model. "hf": Hugging Face Inference Providers, routed to Groq's serving of
+# gpt-oss-120b, paid from the Space owner's Hugging Face credits (the default when a visitor gives no key).
+# "groq": Groq directly, used with a visitor's own key (or the owner's Groq key when no HF token is set).
+BACKENDS = {"groq": (BASE_URL, MODEL), "hf": ("https://router.huggingface.co/v1", MODEL + ":groq")}
+
+
+def chat_client(key, backend="groq", post=None, timeout=180):
     if post is None:
         import requests
         post = requests.post
+    url, model = BACKENDS[backend]
 
     def chat(msgs):
-        r = post(BASE_URL + "/chat/completions", headers={"Authorization": f"Bearer {key}"},
-                 json={"model": MODEL, "messages": msgs, **SETTINGS}, timeout=timeout)
-        if r.status_code == 429:
-            raise QuotaExceeded("the model provider's request quota is used up")
+        r = post(url + "/chat/completions", headers={"Authorization": f"Bearer {key}"},
+                 json={"model": model, "messages": msgs, **SETTINGS}, timeout=timeout)
+        if r.status_code in (402, 429):  # 402: Hugging Face credits used up; 429: request quota used up
+            raise QuotaExceeded("the model provider's quota is used up")
         r.raise_for_status()
         return r.json()["choices"][0]["message"].get("content") or ""
     return chat
+
+
+def groq_chat(key, post=None, timeout=180):
+    return chat_client(key, "groq", post, timeout)
+
+
+class NoKey(RuntimeError):
+    pass
+
+
+def owner_from_env(env):
+    """The app owner's key and backend: Hugging Face credits (HF_TOKEN) first, else a Groq key, else none."""
+    if env.get("HF_TOKEN"):
+        return env["HF_TOKEN"], "hf"
+    if env.get("GROQ_API_KEY"):
+        return env["GROQ_API_KEY"], "groq"
+    return "", None
+
+
+def live_session(item_bn, visitor_key, owner_key, counter, make_chat=chat_client, owner_backend="hf"):
+    """Ask with the visitor's own Groq key if given (not counted against the daily cap), otherwise with the
+    owner's key (counted). The key is only passed to the model call; it is never stored or returned."""
+    visitor_key = (visitor_key or "").strip()
+    if visitor_key:
+        res = ask_live(item_bn, make_chat(visitor_key, "groq"))
+        return {**res, "own_key": True}
+    if not owner_key:
+        raise NoKey("no key: paste your own Groq key")
+    counter.charge()
+    return {**ask_live(item_bn, make_chat(owner_key, owner_backend)), "own_key": False}
 
 
 class DailyCounter:

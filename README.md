@@ -62,11 +62,12 @@ python -m pytest -q tests
 ```
 python -I code/export_questions.py --calib-root <path to the calibration study>   # writes data/questions.json (not committed)
 pip install -r app/requirements.txt
-streamlit run app/streamlit_app.py      # live tab needs GROQ_API_KEY in the environment; DAILY_LIMIT caps it (default 30)
+streamlit run app/streamlit_app.py      # live tab: HF_TOKEN (owner's Hugging Face credits, default) or GROQ_API_KEY; visitors may paste their own Groq key
 python -I app/build_space.py            # assembles a Hugging Face Space folder in space/ (uploads nothing)
 ```
 
-The Space needs `data/answers.csv` and `data/questions.json` (`--include-data`), which wait for the licence check.
+Questions asked on the owner's key or credits are capped by DAILY_LIMIT (default 30 a day); a visitor's own key is
+not counted and is never stored. The Space needs `data/answers.csv` and `data/questions.json` (`--include-data`), which wait for the licence check.
 
 ## Layout
 

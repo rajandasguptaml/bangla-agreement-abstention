@@ -1,7 +1,8 @@
 """Agreement abstention app: recorded test questions, and a live Bangla question through gpt-oss-120b.
 
 Run: streamlit run app/streamlit_app.py
-Environment: GROQ_API_KEY (live tab; never written anywhere), DAILY_LIMIT (live questions per UTC day,
+Environment: HF_TOKEN (default: live questions paid from the owner's Hugging Face credits) or GROQ_API_KEY
+(owner's Groq key); visitors can paste their own Groq key instead (not counted, never stored). DAILY_LIMIT (live questions per UTC day,
 default 30), COUNTER_PATH (file holding the day's count; default in the system temp folder).
 """
 import os
@@ -143,18 +144,27 @@ with tab2:
                "এই ট্যাবে নিশ্চয়তা প্রযোজ্য নয়। নিশ্চয়তা দেখানো হয়েছে পরীক্ষার প্রশ্নের মতো প্রশ্নের জন্য, যাদের ইংরেজি "
                "সংস্করণ মানুষের লেখা; এখানে ইংরেজি সংস্করণটি আপনার প্রশ্নের যন্ত্র-অনুবাদ।"), icon="🚫")
 
-    key_value = os.environ.get("GROQ_API_KEY", "")
+    owner_key, owner_backend = C.owner_from_env(os.environ)
     cnt = counter()
-    if not key_value:
-        st.info(t("The live tab is switched off: no model key is set for this deployment.",
-                  "লাইভ ট্যাব বন্ধ: এই সংস্করণে কোনো মডেল-কী দেওয়া নেই।"))
-    st.caption(t(f"Live questions left today: {cnt.remaining()}", f"আজ বাকি লাইভ প্রশ্ন: {cnt.remaining()}"))
+    if owner_key:
+        st.caption(t(f"Free live questions left today on this site's credits: {cnt.remaining()}. "
+                     "Or paste your own Groq key below: it is not counted, and you can get one free at console.groq.com.",
+                     f"এই সাইটের ক্রেডিটে আজ বাকি বিনামূল্যের লাইভ প্রশ্ন: {cnt.remaining()}। অথবা নিচে নিজের Groq কী দিন: "
+                     "সেটি গণনা হবে না, console.groq.com থেকে বিনামূল্যে পাওয়া যায়।"))
+    else:
+        st.info(t("This site has no model credits. Paste your own Groq key below to ask (free at console.groq.com).",
+                  "এই সাইটে কোনো মডেল-ক্রেডিট নেই। প্রশ্ন করতে নিচে নিজের Groq কী দিন (console.groq.com থেকে বিনামূল্যে)।"))
 
     with st.form("live"):
         question = st.text_area(t("Question (Bangla)", "প্রশ্ন (বাংলায়)"), height=120)
         cols = st.columns(2)
         opts = {k: cols[n % 2].text_input(t(f"Option {k}", f"বিকল্প {k}"), key=f"opt{k}") for n, k in enumerate("ABCD")}
-        go = st.form_submit_button(t("Ask", "জিজ্ঞাসা করুন"), disabled=not key_value)
+        visitor_key = st.text_input(t("Your Groq API key (optional)", "আপনার Groq API কী (ঐচ্ছিক)"), type="password",
+                                    help=t("Used only to send this question to gpt-oss-120b on Groq. It is not saved, "
+                                           "logged or shown, and it is gone when you close the page.",
+                                           "শুধু এই প্রশ্নটি Groq-এর gpt-oss-120b-এ পাঠাতে ব্যবহার হয়। এটি সংরক্ষণ, লগ বা "
+                                           "প্রদর্শন করা হয় না; পাতা বন্ধ করলে মুছে যায়।"))
+        go = st.form_submit_button(t("Ask", "জিজ্ঞাসা করুন"))
 
     if go:
         item = {"question": question.strip(), **{k: v.strip() for k, v in opts.items()}}
@@ -162,15 +172,16 @@ with tab2:
             st.warning(t("Fill in the question and all four options.", "প্রশ্ন ও চারটি বিকল্পই পূরণ করুন।"))
         else:
             try:
-                cnt.charge()
                 with st.spinner(t("Asking gpt-oss-120b (three calls)...", "gpt-oss-120b-কে জিজ্ঞাসা করা হচ্ছে (তিনটি কল)...")):
-                    res = C.ask_live(item, C.groq_chat(key_value))
+                    res = C.live_session(item, visitor_key, owner_key, cnt, owner_backend=owner_backend or "hf")
+            except C.NoKey:
+                st.warning(t("Paste your own Groq key to ask.", "প্রশ্ন করতে নিজের Groq কী দিন।"))
             except C.LimitReached:
-                st.warning(t("Today's limit of live questions is reached. Please try again tomorrow (UTC).",
-                             "আজকের লাইভ প্রশ্নের সীমা শেষ। আগামীকাল (UTC) আবার চেষ্টা করুন।"))
+                st.warning(t("Today's free live questions are used up. Paste your own Groq key, or try again tomorrow (UTC).",
+                             "আজকের বিনামূল্যের লাইভ প্রশ্ন শেষ। নিজের Groq কী দিন, অথবা আগামীকাল (UTC) আবার চেষ্টা করুন।"))
             except C.QuotaExceeded:
-                st.warning(t("The model service's daily quota is used up. Please try again later.",
-                             "মডেল পরিষেবার দৈনিক কোটা শেষ। পরে আবার চেষ্টা করুন।"))
+                st.warning(t("The model quota or credits are used up. Paste your own Groq key, or try again later.",
+                             "মডেলের কোটা বা ক্রেডিট শেষ। নিজের Groq কী দিন, অথবা পরে আবার চেষ্টা করুন।"))
             except C.TranslationError:
                 st.error(t("The translation could not be read, so the models were not asked. Please try again.",
                            "অনুবাদটি পড়া যায়নি, তাই মডেলকে জিজ্ঞাসা করা হয়নি। আবার চেষ্টা করুন।"))
