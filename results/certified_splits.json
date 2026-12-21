@@ -1,0 +1,616 @@
+{
+ "n_questions": 1001,
+ "delta": 0.1,
+ "alphas": [
+  0.05,
+  0.1,
+  0.15,
+  0.2
+ ],
+ "n_calibration": 500,
+ "models": [
+  "openai/gpt-oss-120b",
+  "qwen3.8:27b",
+  "gpt-oss:20b",
+  "gemma3:12b",
+  "llama3.1:8b"
+ ],
+ "seed": 20261222,
+ "n_splits": 1000,
+ "selectors": {
+  "S1_OssL": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.05460596635610054,
+    "share_certified": 0.106,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.9301397205588823,
+    "median_test_error_when_certified": 0.043478260869565216,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.9301397205588823,
+    "median_test_error_when_certified": 0.043478260869565216,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.9301397205588823,
+    "median_test_error_when_certified": 0.043478260869565216,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "translation"
+  },
+  "S1_Qwen": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.13317498020585905,
+    "share_certified": 0.006,
+    "share_all_data_error_above_alpha": 0.006
+   },
+   "0.15": {
+    "median_test_coverage": 0.8283433133732535,
+    "median_test_error_when_certified": 0.10436893203883495,
+    "share_certified": 0.981,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.8283433133732535,
+    "median_test_error_when_certified": 0.10401891252955082,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "translation"
+  },
+  "S1_OssS": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.8413173652694611,
+    "median_test_error_when_certified": 0.08685446009389672,
+    "share_certified": 0.51,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.8622754491017964,
+    "median_test_error_when_certified": 0.07967597211034233,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.8622754491017964,
+    "median_test_error_when_certified": 0.07967597211034233,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "translation"
+  },
+  "S1_Gemma": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "translation"
+  },
+  "S1_Llama": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "translation"
+  },
+  "S2": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.10102040816326531,
+    "share_certified": 0.004,
+    "share_all_data_error_above_alpha": 0.004
+   },
+   "0.1": {
+    "median_test_coverage": 0.5169660678642715,
+    "median_test_error_when_certified": 0.06405693950177936,
+    "share_certified": 0.508,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.8882235528942116,
+    "median_test_error_when_certified": 0.12556053811659193,
+    "share_certified": 0.996,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 1.0,
+    "median_test_error_when_certified": 0.14171656686626746,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "bangla_only"
+  },
+  "S3": {
+   "0.05": {
+    "median_test_coverage": 0.499001996007984,
+    "median_test_error_when_certified": 0.016666666666666666,
+    "share_certified": 0.997,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.7584830339321357,
+    "median_test_error_when_certified": 0.04065070505287897,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 1.0,
+    "median_test_error_when_certified": 0.0998003992015968,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 1.0,
+    "median_test_error_when_certified": 0.0998003992015968,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "english"
+  },
+  "S4": {
+   "0.05": {
+    "median_test_coverage": 0.5808383233532934,
+    "median_test_error_when_certified": 0.029079842986595397,
+    "share_certified": 0.69,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.8702594810379242,
+    "median_test_error_when_certified": 0.06812846777635509,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 1.0,
+    "median_test_error_when_certified": 0.09780439121756487,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 1.0,
+    "median_test_error_when_certified": 0.09780439121756487,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "translation"
+  },
+  "C_OssL": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.06842152646486471,
+    "share_certified": 0.018,
+    "share_all_data_error_above_alpha": 0.018
+   },
+   "0.1": {
+    "median_test_coverage": 0.9560878243512974,
+    "median_test_error_when_certified": 0.07217589248582748,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.998003992015968,
+    "median_test_error_when_certified": 0.08617234468937876,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.998003992015968,
+    "median_test_error_when_certified": 0.08617234468937876,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "bangla_only"
+  },
+  "CE_OssL": {
+   "0.05": {
+    "median_test_coverage": 0.8283433133732535,
+    "median_test_error_when_certified": 0.02877697841726619,
+    "share_certified": 0.897,
+    "share_all_data_error_above_alpha": 0.001
+   },
+   "0.1": {
+    "median_test_coverage": 1.0,
+    "median_test_error_when_certified": 0.0658682634730539,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 1.0,
+    "median_test_error_when_certified": 0.0658682634730539,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 1.0,
+    "median_test_error_when_certified": 0.0658682634730539,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "english"
+  },
+  "C_Qwen": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.1590909090909091,
+    "share_certified": 0.007,
+    "share_all_data_error_above_alpha": 0.007
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.13100686498855835,
+    "share_certified": 0.076,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.1,
+    "share_certified": 0.466,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.08782435129740519,
+    "median_test_error_when_certified": 0.08163265306122448,
+    "share_certified": 0.902,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "bangla_only"
+  },
+  "CE_Qwen": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.1125,
+    "share_certified": 0.006,
+    "share_all_data_error_above_alpha": 0.006
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.08450704225352113,
+    "share_certified": 0.313,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.1596806387225549,
+    "median_test_error_when_certified": 0.06666666666666667,
+    "share_certified": 0.945,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.9970059880239521,
+    "median_test_error_when_certified": 0.142570281124498,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "english"
+  },
+  "T_Qwen": {
+   "0.05": {
+    "median_test_coverage": 0.3193612774451098,
+    "median_test_error_when_certified": 0.006756756756756757,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.562874251497006,
+    "median_test_error_when_certified": 0.0726643598615917,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.002
+   },
+   "0.15": {
+    "median_test_coverage": 0.6826347305389222,
+    "median_test_error_when_certified": 0.10980943723092229,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.7924151696606786,
+    "median_test_error_when_certified": 0.13881748071979436,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "bangla_only_tokprob"
+  },
+  "C_OssS": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.10349928586002857,
+    "share_certified": 0.168,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.7005988023952096,
+    "median_test_error_when_certified": 0.09171597633136094,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.016
+   },
+   "0.2": {
+    "median_test_coverage": 0.9840319361277445,
+    "median_test_error_when_certified": 0.15306122448979592,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "bangla_only"
+  },
+  "CE_OssS": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.8522954091816367,
+    "median_test_error_when_certified": 0.07529411764705882,
+    "share_certified": 0.801,
+    "share_all_data_error_above_alpha": 0.011
+   },
+   "0.15": {
+    "median_test_coverage": 0.9900199600798403,
+    "median_test_error_when_certified": 0.1111111111111111,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.9920159680638723,
+    "median_test_error_when_certified": 0.1111111111111111,
+    "share_certified": 1.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "english"
+  },
+  "T_OssS": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.18255578093306288,
+    "share_certified": 0.011,
+    "share_all_data_error_above_alpha": 0.011
+   },
+   "0.2": {
+    "median_test_coverage": 0.9840319361277445,
+    "median_test_error_when_certified": 0.15447154471544716,
+    "share_certified": 0.969,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "bangla_only_tokprob"
+  },
+  "C_Gemma": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "bangla_only"
+  },
+  "CE_Gemma": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "english"
+  },
+  "T_Gemma": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "bangla_only_tokprob"
+  },
+  "C_Llama": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.2": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "bangla_only"
+  },
+  "CE_Llama": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.3333333333333333,
+    "share_certified": 0.008,
+    "share_all_data_error_above_alpha": 0.001
+   },
+   "0.2": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.2222222222222222,
+    "share_certified": 0.151,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "english"
+  },
+  "T_Llama": {
+   "0.05": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.1": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": null,
+    "share_certified": 0.0,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "0.15": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.29411764705882354,
+    "share_certified": 0.005,
+    "share_all_data_error_above_alpha": 0.005
+   },
+   "0.2": {
+    "median_test_coverage": 0.0,
+    "median_test_error_when_certified": 0.2857142857142857,
+    "share_certified": 0.041,
+    "share_all_data_error_above_alpha": 0.0
+   },
+   "setting": "bangla_only_tokprob"
+  }
+ }
+}

@@ -38,11 +38,24 @@ def test_fixed_rule_counts_answered_errors_only():
     assert r["bound"] == pytest.approx(G.cp_upper(1, 2, 0.1))
 
 
-def test_fixed_sequence_returns_none_when_strictest_level_answers_nothing():
+def test_fixed_sequence_strict_mode_stops_at_an_empty_strictest_level():
     score = np.array([1, 2, 2, 3])
     errors = np.zeros(4, bool)
-    r = G.fixed_sequence([1, 2, 3, 4], score, errors, alpha=0.5, delta=0.1)
+    r = G.fixed_sequence([1, 2, 3, 4], score, errors, alpha=0.5, delta=0.1, skip_small=False)
     assert r["level"] is None
+
+
+def test_min_answered_is_smallest_m_certifiable_with_zero_errors():
+    for a in (0.05, 0.10, 0.15, 0.20):
+        m = G.min_answered(a, 0.1)
+        assert G.cp_upper(0, m, 0.1) <= a < G.cp_upper(0, m - 1, 0.1)
+
+
+def test_fixed_sequence_skips_levels_too_small_to_certify():
+    score = np.r_[np.full(3, 100.0), np.full(400, 90.0)]  # level 100 answers only 3 questions
+    errors = np.zeros(403, bool)
+    assert G.fixed_sequence([90, 100], score, errors, alpha=0.1, delta=0.1)["level"] == 90
+    assert G.fixed_sequence([90, 100], score, errors, alpha=0.1, delta=0.1, skip_small=False)["level"] is None
 
 
 def test_fixed_sequence_walks_down_to_most_permissive_certified_level():

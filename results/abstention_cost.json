@@ -1,0 +1,170 @@
+{
+ "n_questions": 1001,
+ "delta": 0.1,
+ "alphas": [
+  0.05,
+  0.1,
+  0.15,
+  0.2
+ ],
+ "n_calibration": 500,
+ "models": [
+  "openai/gpt-oss-120b",
+  "qwen3.8:27b",
+  "gpt-oss:20b",
+  "gemma3:12b",
+  "llama3.1:8b"
+ ],
+ "primary_split": {
+  "0.05": {
+   "english_S3": 0.7265469061876247,
+   "best_bangla_only": "S2",
+   "best_bangla_only_coverage": 0.0,
+   "best_translation": "S4",
+   "best_translation_coverage": 0.716566866267465,
+   "cost": 0.7265469061876247,
+   "recovered": 0.716566866267465,
+   "best_english": "CE_OssL",
+   "best_english_coverage": 0.8083832335329342,
+   "matched_cost": 0.8083832335329342,
+   "matched_by_rule": {
+    "plurality": 0.7265469061876247,
+    "OssL": 0.8083832335329342,
+    "Qwen": 0.0,
+    "OssS": 0.0,
+    "Gemma": 0.0,
+    "Llama": 0.0
+   }
+  },
+  "0.1": {
+   "english_S3": 0.9560878243512974,
+   "best_bangla_only": "C_OssL",
+   "best_bangla_only_coverage": 0.998003992015968,
+   "best_translation": "S4",
+   "best_translation_coverage": 1.0,
+   "cost": -0.041916167664670656,
+   "recovered": 0.001996007984031989,
+   "best_english": "CE_OssL",
+   "best_english_coverage": 1.0,
+   "matched_cost": 0.001996007984031989,
+   "matched_by_rule": {
+    "plurality": 0.4411177644710579,
+    "OssL": 0.001996007984031989,
+    "Qwen": 0.0,
+    "OssS": 0.2574850299401198,
+    "Gemma": 0.0,
+    "Llama": 0.0
+   }
+  },
+  "0.15": {
+   "english_S3": 1.0,
+   "best_bangla_only": "S2",
+   "best_bangla_only_coverage": 1.0,
+   "best_translation": "S4",
+   "best_translation_coverage": 1.0,
+   "cost": 0.0,
+   "recovered": 0.0,
+   "best_english": "S3",
+   "best_english_coverage": 1.0,
+   "matched_cost": 0.0,
+   "matched_by_rule": {
+    "plurality": 0.0,
+    "OssL": 0.001996007984031989,
+    "Qwen": 0.998003992015968,
+    "OssS": 0.10379241516966065,
+    "Gemma": 0.0,
+    "Llama": 0.0
+   }
+  },
+  "0.2": {
+   "english_S3": 1.0,
+   "best_bangla_only": "S2",
+   "best_bangla_only_coverage": 1.0,
+   "best_translation": "S4",
+   "best_translation_coverage": 1.0,
+   "cost": 0.0,
+   "recovered": 0.0,
+   "best_english": "S3",
+   "best_english_coverage": 1.0,
+   "matched_cost": 0.0,
+   "matched_by_rule": {
+    "plurality": 0.0,
+    "OssL": 0.001996007984031989,
+    "Qwen": 0.9081836327345308,
+    "OssS": 0.013972055888223478,
+    "Gemma": 0.0,
+    "Llama": 0.0
+   }
+  }
+ },
+ "splits_median": {
+  "0.05": {
+   "cost": 0.499001996007984,
+   "matched_cost": 0.8283433133732535,
+   "best_english_coverage": 0.8283433133732535,
+   "matched_by_rule": {
+    "plurality": 0.499001996007984,
+    "OssL": 0.8283433133732535,
+    "Qwen": 0.0,
+    "OssS": 0.0,
+    "Gemma": 0.0,
+    "Llama": 0.0
+   },
+   "recovered": 0.5828343313373253,
+   "english_S3": 0.499001996007984,
+   "best_bangla_only_coverage": 0.0,
+   "best_translation_coverage": 0.5848303393213573
+  },
+  "0.1": {
+   "cost": -0.1836327345309381,
+   "matched_cost": 0.043912175648702645,
+   "best_english_coverage": 1.0,
+   "matched_by_rule": {
+    "plurality": 0.4570858283433134,
+    "OssL": 0.043912175648702645,
+    "Qwen": 0.0,
+    "OssS": 0.846307385229541,
+    "Gemma": 0.0,
+    "Llama": 0.0
+   },
+   "recovered": -0.0239520958083832,
+   "english_S3": 0.7584830339321357,
+   "best_bangla_only_coverage": 0.9560878243512974,
+   "best_translation_coverage": 0.9321357285429142
+  },
+  "0.15": {
+   "cost": 0.001996007984031989,
+   "matched_cost": 0.001996007984031989,
+   "best_english_coverage": 1.0,
+   "matched_by_rule": {
+    "plurality": 0.11177644710578838,
+    "OssL": 0.001996007984031989,
+    "Qwen": 0.13972055888223553,
+    "OssS": 0.2894211576846307,
+    "Gemma": 0.0,
+    "Llama": 0.0
+   },
+   "recovered": 0.001996007984031989,
+   "english_S3": 1.0,
+   "best_bangla_only_coverage": 0.998003992015968,
+   "best_translation_coverage": 1.0
+  },
+  "0.2": {
+   "cost": 0.0,
+   "matched_cost": 0.0,
+   "best_english_coverage": 1.0,
+   "matched_by_rule": {
+    "plurality": 0.0,
+    "OssL": 0.001996007984031989,
+    "Qwen": 0.908183632734531,
+    "OssS": 0.007984031936127733,
+    "Gemma": 0.0,
+    "Llama": 0.0
+   },
+   "recovered": 0.0,
+   "english_S3": 1.0,
+   "best_bangla_only_coverage": 1.0,
+   "best_translation_coverage": 1.0
+  }
+ }
+}

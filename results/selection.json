@@ -1,0 +1,171 @@
+{
+ "n_questions": 1001,
+ "delta": 0.1,
+ "alphas": [
+  0.05,
+  0.1,
+  0.15,
+  0.2
+ ],
+ "n_calibration": 500,
+ "models": [
+  "openai/gpt-oss-120b",
+  "qwen3.8:27b",
+  "gpt-oss:20b",
+  "gemma3:12b",
+  "llama3.1:8b"
+ ],
+ "selectors": {
+  "S1_OssL": {
+   "coverage": 0.929070929070929,
+   "accuracy_when_agree": 0.9559139784946237,
+   "accuracy_when_disagree_bangla": 0.30985915492957744,
+   "bangla_accuracy": 0.9100899100899101,
+   "confidence_accuracy_same_coverage": 0.931549960660897,
+   "auroc_agreement": 0.7601475789730455,
+   "auroc_confidence": 0.7339858519331627
+  },
+  "S1_Qwen": {
+   "coverage": 0.8281718281718282,
+   "accuracy_when_agree": 0.8950542822677925,
+   "accuracy_when_disagree_bangla": 0.20348837209302326,
+   "bangla_accuracy": 0.7762237762237763,
+   "confidence_accuracy_same_coverage": 0.788120505107572,
+   "auroc_agreement": 0.7832810489060489,
+   "auroc_confidence": 0.6111187718330575,
+   "tokprob_accuracy_same_coverage": 0.8431845597104946,
+   "auroc_tokprob": 0.8238531899246184
+  },
+  "S1_OssS": {
+   "coverage": 0.8621378621378621,
+   "accuracy_when_agree": 0.9200463499420626,
+   "accuracy_when_disagree_bangla": 0.2826086956521739,
+   "bangla_accuracy": 0.8321678321678322,
+   "confidence_accuracy_same_coverage": 0.875939489938023,
+   "auroc_agreement": 0.7712334933973589,
+   "auroc_confidence": 0.7184659578116962,
+   "tokprob_accuracy_same_coverage": 0.8515057113187955,
+   "auroc_tokprob": 0.567598467958612
+  },
+  "S1_Gemma": {
+   "coverage": 0.6713286713286714,
+   "accuracy_when_agree": 0.6726190476190477,
+   "accuracy_when_disagree_bangla": 0.2674772036474164,
+   "bangla_accuracy": 0.5394605394605395,
+   "confidence_accuracy_same_coverage": 0.5700465243568692,
+   "auroc_agreement": 0.6799068048525749,
+   "auroc_confidence": 0.5641459789507511,
+   "tokprob_accuracy_same_coverage": 0.6101190476190477,
+   "auroc_tokprob": 0.6750441873543827
+  },
+  "S1_Llama": {
+   "coverage": 0.3886113886113886,
+   "accuracy_when_agree": 0.7223650385604113,
+   "accuracy_when_disagree_bangla": 0.09313725490196079,
+   "bangla_accuracy": 0.33766233766233766,
+   "confidence_accuracy_same_coverage": 0.3607987117131537,
+   "auroc_agreement": 0.8342325095718761,
+   "auroc_confidence": 0.5282113755834605,
+   "tokprob_accuracy_same_coverage": 0.40616966580976865,
+   "auroc_tokprob": 0.5751648861638419
+  },
+  "S2": {
+   "plurality_accuracy": 0.8571428571428571,
+   "auroc_score": 0.6991499176813862,
+   "by_level": {
+    "1": {
+     "coverage": 1.0,
+     "accuracy": 0.8571428571428571
+    },
+    "2": {
+     "coverage": 1.0,
+     "accuracy": 0.8571428571428571
+    },
+    "3": {
+     "coverage": 0.903096903096903,
+     "accuracy": 0.8738938053097345
+    },
+    "4": {
+     "coverage": 0.5554445554445554,
+     "accuracy": 0.9406474820143885
+    },
+    "5": {
+     "coverage": 0.20679320679320679,
+     "accuracy": 0.9420289855072463
+    }
+   }
+  },
+  "S3": {
+   "plurality_accuracy": 0.9010989010989011,
+   "auroc_score": 0.8063394476919975,
+   "by_level": {
+    "1": {
+     "coverage": 1.0,
+     "accuracy": 0.9010989010989011
+    },
+    "2": {
+     "coverage": 1.0,
+     "accuracy": 0.9010989010989011
+    },
+    "3": {
+     "coverage": 0.955044955044955,
+     "accuracy": 0.9152719665271967
+    },
+    "4": {
+     "coverage": 0.7472527472527473,
+     "accuracy": 0.9612299465240641
+    },
+    "5": {
+     "coverage": 0.4915084915084915,
+     "accuracy": 0.983739837398374
+    }
+   }
+  },
+  "S4": {
+   "plurality_accuracy": 0.9020979020979021,
+   "auroc_score": 0.7977207494293399,
+   "by_level": {
+    "1": {
+     "coverage": 1.0,
+     "accuracy": 0.9020979020979021
+    },
+    "2": {
+     "coverage": 1.0,
+     "accuracy": 0.9020979020979021
+    },
+    "3": {
+     "coverage": 1.0,
+     "accuracy": 0.9020979020979021
+    },
+    "4": {
+     "coverage": 0.993006993006993,
+     "accuracy": 0.9044265593561368
+    },
+    "5": {
+     "coverage": 0.9660339660339661,
+     "accuracy": 0.9079627714581179
+    },
+    "6": {
+     "coverage": 0.8681318681318682,
+     "accuracy": 0.9321058688147296
+    },
+    "7": {
+     "coverage": 0.7392607392607392,
+     "accuracy": 0.9621621621621622
+    },
+    "8": {
+     "coverage": 0.5904095904095904,
+     "accuracy": 0.9729272419627749
+    },
+    "9": {
+     "coverage": 0.4005994005994006,
+     "accuracy": 0.9825436408977556
+    },
+    "10": {
+     "coverage": 0.16783216783216784,
+     "accuracy": 0.9880952380952381
+    }
+   }
+  }
+ }
+}
