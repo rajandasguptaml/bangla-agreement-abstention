@@ -47,7 +47,7 @@
 **Files:** Create `code/guarantee.py`, `tests/test_guarantee.py`
 
 **Interfaces:**
-- Produces: `cp_upper(k: int, m: int, delta: float) -> float`; `fixed_rule(errors: np.ndarray[bool], answered: np.ndarray[bool], delta) -> dict(m, k, bound)`; `fixed_sequence(levels: list[float], score: np.ndarray, errors: np.ndarray[bool], alpha, delta, higher_is_stricter=True) -> dict(level or None, m, k, bound)` (answer when score >= level; tests from the strictest level down, returns the last certified level).
+- Produces: `cp_upper(k: int, m: int, delta: float) -> float`; `fixed_rule(errors: np.ndarray[bool], answered: np.ndarray[bool], delta) -> dict(m, k, bound)`; `fixed_sequence(levels: list[float], score: np.ndarray, errors: np.ndarray[bool], alpha, delta) -> dict(level or None, m, k, bound)` (answer when score >= level; tests from the strictest level down, returns the last certified level).
 
 - [ ] Tests: `cp_upper(0, 10, 0.1) == approx(1 - 0.1**0.1)`; `cp_upper(10, 10, .1) == 1`; `cp_upper(k, 0, .1) == 1`; monotone in k; `fixed_sequence` on a toy where the strictest level has m=0 returns None.
 - [ ] Implement with `scipy.stats.beta.ppf(1 - delta, k + 1, m - k)`.
