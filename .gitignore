@@ -7,3 +7,6 @@ paper/*.log
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.out
+.venv-app/
+space/
+space_app.*

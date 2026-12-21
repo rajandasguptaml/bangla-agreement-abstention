@@ -48,6 +48,26 @@ python -m pytest -q tests
 `data/answers.csv` holds per-question answer letters derived from BanglaMedQA (CC BY-SA 4.0) and MMedBench
 (CC BY-NC 4.0); it is released only after the licence check.
 
+## App (research demo, not a clinical tool)
+
+`app/streamlit_app.py` has two tabs:
+
+- **Test questions**: any of the 501 held-out test questions of the primary split, with all ten recorded
+  answers and the decision of a certified rule at a 5, 10, 15 or 20% target (levels from
+  `results/certified_primary.json`).
+- **Your question**: a Bangla multiple-choice question; gpt-oss-120b on Groq translates it, answers the Bangla
+  and English versions with the study's prompts, and answers only when the two letters match. The guarantee
+  does not cover this tab.
+
+```
+python -I code/export_questions.py --calib-root <path to the calibration study>   # writes data/questions.json (not committed)
+pip install -r app/requirements.txt
+streamlit run app/streamlit_app.py      # live tab needs GROQ_API_KEY in the environment; DAILY_LIMIT caps it (default 30)
+python -I app/build_space.py            # assembles a Hugging Face Space folder in space/ (uploads nothing)
+```
+
+The Space needs `data/answers.csv` and `data/questions.json` (`--include-data`), which wait for the licence check.
+
 ## Layout
 
 | Path | What it holds |
@@ -56,6 +76,7 @@ python -m pytest -q tests
 | `code/agreement.py` | same-model agreement and plurality votes |
 | `code/analyze.py` | every selector, the primary split, 1,000 splits, the Bangla abstention cost |
 | `results/` | all numbers in the paper |
+| `app/` | the two-tab demo (`core.py` logic, `streamlit_app.py` interface, `build_space.py`) |
 | `DECISIONS.md` | every decision and deviation from the pre-specified plan |
 | `docs/superpowers/specs/` | design and analysis plan, fixed before results |
 

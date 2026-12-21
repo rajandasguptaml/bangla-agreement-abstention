@@ -1,0 +1,59 @@
+"""Assemble a Hugging Face Space folder for the app (default space/, git-ignored). Uploads nothing.
+
+The Space needs the study's derived data (data/answers.csv: model answers and correct letters;
+data/questions.json: question text). Both derive from BanglaMedQA / MMedBench, whose licences are not
+resolved (MMedBench: CC BY-NC 4.0). They are copied only with --include-data, which the author passes
+after checking both licences. Without them the Space cannot start tab 1, so do not deploy without them.
+
+The Groq key is never copied: the author adds it in the Space settings as the secret GROQ_API_KEY.
+
+Usage: python -I app/build_space.py [--out space] [--include-data]
+"""
+import argparse
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FILES = ["app/__init__.py", "app/core.py", "app/streamlit_app.py", "app/prompts/conf_bn_v1.json",
+         "app/prompts/conf_en_v1.json", "code/agreement.py", "code/analyze.py", "code/guarantee.py",
+         "results/certified_primary.json", "LICENSE"]
+DATA = ["data/answers.csv", "data/questions.json"]
+HEADER = """---
+title: Answer or abstain
+emoji: ⚖️
+colorFrom: blue
+colorTo: gray
+sdk: streamlit
+sdk_version: {version}
+app_file: app/streamlit_app.py
+pinned: false
+license: mit
+---
+
+Research demo for the paper on certified abstention for Bangla medical questions. Not a clinical tool.
+Source: the paper's repository. The live tab needs the Space secret GROQ_API_KEY; DAILY_LIMIT caps live
+questions per UTC day (default 30).
+"""
+
+
+def build(out, include_data, version):
+    out = Path(out)
+    if out.exists():
+        shutil.rmtree(out)
+    for f in FILES + (DATA if include_data else []):
+        dst = out / f
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / f, dst)
+    shutil.copy2(ROOT / "app" / "requirements.txt", out / "requirements.txt")
+    (out / "README.md").write_text(HEADER.format(version=version), encoding="utf-8")
+    return sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file())
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(ROOT / "space"))
+    ap.add_argument("--include-data", action="store_true")
+    a = ap.parse_args()
+    import streamlit
+    files = build(a.out, a.include_data, streamlit.__version__)
+    print(f"{a.out}: {len(files)} files" + ("" if a.include_data else " (no data: licence check pending)"))
