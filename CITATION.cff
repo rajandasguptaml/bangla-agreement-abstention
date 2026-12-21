@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code or results, please cite the paper."
+title: "Answer Only When the Languages Agree: Cross-Lingual and Cross-Model Abstention With a Finite-Sample Error Guarantee for Bangla Medical Question Answering"
+authors:
+  - family-names: "Das Gupta"
+    given-names: "Rajan"
+type: software
+license: MIT
+# TODO(author): affiliation, repository URL, release date and paper DOI

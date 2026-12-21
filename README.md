@@ -1,0 +1,64 @@
+# Answer Only When the Languages Agree
+
+**Cross-Lingual and Cross-Model Abstention With a Finite-Sample Error Guarantee for Bangla Medical Question Answering**
+
+Rajan Das Gupta. Paper source in `paper/`; status: draft, not submitted. Target: JMIR AI.
+
+![tests](https://github.com/rajandasguptaml/bangla-agreement-abstention/actions/workflows/tests.yml/badge.svg)
+
+Large language models answer medical questions less accurately in Bangla than in English but state about the same
+confidence in both, so their confidence cannot say which Bangla answers to trust. This repository tests agreement
+instead: answer only when a model's Bangla and English answers agree, or when several models agree, and certify each
+rule with a one-sided Clopper-Pearson bound so the error rate among answered questions stays below a chosen target
+with probability at least 1 - delta.
+
+No model is called here. The analysis reuses the forced-answer runs of the companion calibration study (five models,
+1,001 paired Bangla-English exam questions).
+
+## Main results (from `results/`)
+
+| | gpt-oss-120b | Qwen 3.8 27B | gpt-oss-20b | Gemma 3 12B | Llama 3.1 8B |
+|---|---|---|---|---|---|
+| AUROC, Bangla-English agreement | 0.760 | 0.783 | 0.771 | 0.680 | 0.834 |
+| AUROC, stated confidence | 0.734 | 0.611 | 0.718 | 0.564 | 0.528 |
+| AUROC, token probability | not recorded | 0.824 | 0.568 | 0.675 | 0.575 |
+
+Median share of questions answered under a certified rule (1,000 splits, delta = 0.10):
+
+| Rule | 5% target | 10% target |
+|---|---|---|
+| Best Bangla-only rule | 0.0% | 95.6% |
+| Vote of all ten Bangla and English answers | 58.1% | 87.0% |
+| Best English rule | 82.8% | 100.0% |
+
+The values above are copied from `paper/generated/numbers.tex`; rerun the pipeline to regenerate them.
+
+## Reproduce
+
+```
+pip install -r requirements.txt
+python -I code/export_answers.py --calib-root <path to the calibration study>   # writes data/answers.csv (not committed)
+python -I code/analyze.py            # writes results/*.json (about 20 s on a CPU)
+python -I code/make_numbers.py       # writes paper/generated/numbers.tex
+python -I code/make_figures.py       # writes paper/figures/*.pdf
+cd paper && latexmk -pdf main.tex
+python -m pytest -q tests
+```
+
+`data/answers.csv` holds per-question answer letters derived from BanglaMedQA (CC BY-SA 4.0) and MMedBench
+(CC BY-NC 4.0); it is released only after the licence check.
+
+## Layout
+
+| Path | What it holds |
+|---|---|
+| `code/guarantee.py` | Clopper-Pearson bound, fixed-rule certification, fixed-sequence threshold choice |
+| `code/agreement.py` | same-model agreement and plurality votes |
+| `code/analyze.py` | every selector, the primary split, 1,000 splits, the Bangla abstention cost |
+| `results/` | all numbers in the paper |
+| `DECISIONS.md` | every decision and deviation from the pre-specified plan |
+| `docs/superpowers/specs/` | design and analysis plan, fixed before results |
+
+## Licence
+
+Code: MIT (see `LICENSE`).
