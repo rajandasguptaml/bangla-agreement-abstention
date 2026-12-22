@@ -1,10 +1,14 @@
 /* CERTA: quiet, minimal frame on top of the Streamlit theme (.streamlit/config.toml).
    One loud element per page (the answer tile); everything else is small and muted.
-   System fonts only, so nothing is fetched from the internet. Colours that must work in day and night
-   use currentColor or translucent fills. */
+   Fonts: system fonts for Latin text; Bangla uses Noto Sans Bengali served by the app itself
+   (app/static, SIL Open Font License 1.1), so Bangla looks the same on every device and nothing is fetched
+   from another site. Colours that must work in day and night use currentColor or translucent fills. */
+@font-face { font-family: "CERTA Bengali"; src: url("/app/static/NotoSansBengali.ttf") format("truetype");
+  font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC; }
 .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button, .stApp td, .stApp th,
 .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5 {
-  font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue",
+  font-family: "CERTA Bengali", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue",
                "Noto Sans", "Nirmala UI", "Noto Sans Bengali", Arial, sans-serif;
 }
 .block-container { padding-top: 2.6rem; padding-bottom: 1.5rem; max-width: 1240px; }
@@ -90,6 +94,27 @@ section[data-testid="stSidebar"] p { font-size: .86rem; }
 .sh-foot details { margin-top: .35rem; opacity: .6; }
 .sh-foot summary { cursor: pointer; width: fit-content; }
 .sh-foot details p { margin: .3rem 0 0; line-height: 1.5; font-size: .76rem; max-width: 60rem; }
+
+/* why this decision, and which recorded answers the rule looks at */
+.ab-why { font-size: .86rem; opacity: .8; margin: -.3rem 0 .7rem; }
+.ab-table td.dim .pill, .ab-table td.dim small { opacity: .3; }
+.ab-table td.use .pill { border-width: 1.5px; }
+.ab-results td { vertical-align: top; line-height: 1.35; }
+.ab-results td.dim { opacity: .55; }
+.ab-scroll { overflow-x: auto; }
+
+/* chat */
+.ab-raw { white-space: pre-wrap; }
+[data-testid="stChatMessage"] .ab-verdict { margin-bottom: .5rem; }
+
+/* labels kept for screen readers but hidden on screen (icon-only buttons) */
+.st-key-sh_guide button [data-testid="stMarkdownContainer"], .st-key-_theme_btn button [data-testid="stMarkdownContainer"],
+.st-key-q_rand button [data-testid="stMarkdownContainer"] {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* page links under the title: phones only (the top navigation folds away there) */
+.st-key-mnav { display: none !important; }
+@media (max-width: 768px) { .st-key-mnav { display: flex !important; flex-wrap: wrap; margin: -.4rem 0 .2rem; } }
 
 /* keyboard focus */
 .stApp button:focus-visible, .stApp input:focus-visible, .stApp textarea:focus-visible, .stApp a:focus-visible,

@@ -18,7 +18,8 @@ FILES = ["app/__init__.py", "app/core.py", "app/streamlit_app.py", "app/prompts/
          "app/prompts/conf_en_v1.json", "code/agreement.py", "code/analyze.py", "code/guarantee.py",
          "results/certified_primary.json", "LICENSE",
          "app/ui.css", ".streamlit/config.toml", "app/accounts.py", "app/shell.py",
-         "app/brand/logo_light.svg", "app/brand/logo_dark.svg", "app/brand/icon_light.svg", "app/brand/icon_dark.svg"]
+         "app/brand/logo_light.svg", "app/brand/logo_dark.svg", "app/brand/icon_light.svg", "app/brand/icon_dark.svg",
+         "app/static/NotoSansBengali.ttf", "app/static/NotoSansBengali-OFL.txt"]
 DATA = ["data/answers.csv", "data/questions.json"]
 HEADER = """---
 title: CERTA
@@ -33,8 +34,18 @@ license: mit
 ---
 
 Research demo for the paper on certified abstention for Bangla medical questions. Not a clinical tool.
-Source: the paper's repository. Live questions are paid from the Space secret HF_TOKEN (Hugging Face credits, routed to gpt-oss-120b on Groq),
-or visitors paste their own Groq key. DAILY_LIMIT caps questions on the owner's credits (default 30 a day).
+
+- Paper: in preparation; code and citation will be linked when it is out.
+- Live questions: paid from the Space secret HF_TOKEN (Hugging Face credits, routed to gpt-oss-120b on Groq), or
+  visitors paste their own Groq key (never stored). DAILY_LIMIT caps questions on the owner's credits (default 30
+  a day) and PER_VISITOR_LIMIT per visit (default 5). Set COUNTER_PATH and EVENTS_PATH under /data (persistent
+  storage) to keep the counts across restarts.
+- Licences: the code is MIT. The recorded questions come from BanglaMedQA (licence being confirmed) and
+  MMedBench (CC BY-NC 4.0), so any build that includes them is for non-commercial research use only. Without
+  data/answers.csv the Test questions page says the recorded questions are not included; Ask a question and How
+  it works run as usual. Bangla font: Noto Sans Bengali
+  (SIL Open Font License 1.1, licence file in app/static).
+- Sign-in is off (ACCOUNTS unset).
 """
 
 

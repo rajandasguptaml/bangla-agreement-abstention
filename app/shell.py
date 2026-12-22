@@ -225,8 +225,11 @@ def header(brand, title, subtitle="", account_page=None, extra=None, guide=None,
         if extra:
             extra()
         if guide:
-            with st.popover("", icon=":material/help:", type="tertiary",
-                            help=tr("Quick guide to this page", "এই পাতার সংক্ষিপ্ত নির্দেশিকা")):
+            # Labels of the guide and day/night buttons are hidden on screen by the app CSS (.st-key-sh_guide,
+            # .st-key-_theme_btn) and still read by screen readers.
+            with st.container(key="sh_guide", width="content"), \
+                    st.popover(tr("Guide", "নির্দেশিকা"), icon=":material/help:", type="tertiary",
+                               help=tr("Quick guide to this page", "এই পাতার সংক্ষিপ্ত নির্দেশিকা")):
                 st.markdown(f"**{esc(title)}**")
                 if subtitle:
                     st.caption(subtitle)
@@ -234,7 +237,8 @@ def header(brand, title, subtitle="", account_page=None, extra=None, guide=None,
                 for page, label, icon in links or []:
                     st.page_link(page, label=label, icon=icon)
         dark = st.context.theme.type == "dark"
-        if st.button("", icon=":material/light_mode:" if dark else ":material/dark_mode:", key="_theme_btn",
+        if st.button(tr("Day colours", "দিনের রঙ") if dark else tr("Night colours", "রাতের রঙ"),
+                     icon=":material/light_mode:" if dark else ":material/dark_mode:", key="_theme_btn",
                      type="tertiary",
                      help=tr("Day colours", "দিনের রঙ") if dark else tr("Night colours", "রাতের রঙ")):
             st.session_state["_theme_to"] = "Light" if dark else "Dark"

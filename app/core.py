@@ -56,14 +56,25 @@ class Study:
     questions: dict  # id -> {"bn": {...}, "en": {...}}; empty when data/questions.json is absent
 
 
-def load_study(root=ROOT):
+def load_results(root=ROOT):
+    """results/certified_primary.json: needs no data files, so it is there in every deployment."""
+    return json.loads((Path(root) / "results" / "certified_primary.json").read_text())
+
+
+def n_test(results):
+    return int(results["n_questions"]) - int(results["n_calibration"])
+
+
+def load_study(root=ROOT, data_dir=None):
+    """Raises FileNotFoundError when data/answers.csv is absent (a deployment before the licence check)."""
     root = Path(root)
-    df = pd.read_csv(root / "data" / "answers.csv", keep_default_na=False, dtype={"answer": str})
+    data = Path(data_dir) if data_dir else root / "data"
+    df = pd.read_csv(data / "answers.csv", keep_default_na=False, dtype={"answer": str})
     w = A.wide(df)
     sel = analyze.build_selectors(w)
     cal, test = analyze.split(len(w), np.random.default_rng(analyze.PRIMARY_SEED))
-    rules = json.loads((root / "results" / "certified_primary.json").read_text())["selectors"]
-    qf = root / "data" / "questions.json"
+    rules = load_results(root)["selectors"]
+    qf = data / "questions.json"
     questions = json.loads(qf.read_text(encoding="utf-8")) if qf.exists() else {}
     return Study(w, sel, cal, test, {k: rules[k] for k in RULES}, questions)
 
@@ -88,6 +99,16 @@ def decide(study, key, alpha, i):
     answer = str(s["answer"][i]) if answered else ""
     return {"certified": certified, "level": level, "answered": answered, "answer": answer, "gold": gold,
             "correct": answered and answer == gold, "score": score}
+
+
+# Which recorded answers each rule looks at: (model display name or None for all, languages).
+USES = {"S4": (None, ("bn", "en")), "S2": (None, ("bn",)), "S3": (None, ("en",)),
+        "S1_OssL": ("gpt-oss-120b", ("bn", "en")), "C_OssL": ("gpt-oss-120b", ("bn",))}
+
+
+def uses(key, model, lang):
+    m, langs = USES[key]
+    return (m is None or m == model) and lang in langs
 
 
 def voters(study, i):
@@ -167,15 +188,33 @@ def parse_translation(raw):
     return {k: obj[k].strip() for k in FIELDS}
 
 
-def ask_live(item_bn, chat):
-    """chat(messages) -> reply text. Returns the translation, both answers and the decision."""
+MAX_QUESTION_CHARS, MAX_OPTION_CHARS = 1500, 300
+
+
+class InputTooLong(ValueError):
+    pass
+
+
+def check_item(item):
+    if len(item["question"]) > MAX_QUESTION_CHARS or any(len(item[k]) > MAX_OPTION_CHARS for k in LETTERS):
+        raise InputTooLong(f"question over {MAX_QUESTION_CHARS} or an option over {MAX_OPTION_CHARS} characters")
+
+
+def ask_live(item_bn, chat, on_step=None):
+    """chat(messages) -> reply text. Returns the translation, both answers and the decision.
+    on_step(i) is called before call i (0 translation, 1 Bangla answer, 2 English answer)."""
+    step = on_step or (lambda i: None)
+    check_item(item_bn)
+    step(0)
     payload = json.dumps({k: str(item_bn[k]).strip() for k in FIELDS}, ensure_ascii=False, indent=1)
     raw = chat([{"role": "system", "content": TRANSLATE_SYSTEM},
                 {"role": "user", "content": TRANSLATE_USER.format(payload=payload)}])
     en_item = parse_translation(raw)
     if en_item is None:
         raise TranslationError("the translation reply was not a JSON object with all five fields")
+    step(1)
     bn = parse_reply(chat(messages(PROMPTS["bn"], item_bn)))
+    step(2)
     en = parse_reply(chat(messages(PROMPTS["en"], en_item)))
     answered = bn[0] != "" and bn[0] == en[0]  # two parse failures never agree
     return {"en_item": en_item, "bn": bn, "en": en, "answered": answered, "answer": bn[0] if answered else ""}
@@ -187,7 +226,7 @@ def ask_live(item_bn, chat):
 BACKENDS = {"groq": (BASE_URL, MODEL), "hf": ("https://router.huggingface.co/v1", MODEL + ":groq")}
 
 
-def chat_client(key, backend="groq", post=None, timeout=180):
+def chat_client(key, backend="groq", post=None, timeout=90):
     if post is None:
         import requests
         post = requests.post
@@ -203,7 +242,7 @@ def chat_client(key, backend="groq", post=None, timeout=180):
     return chat
 
 
-def groq_chat(key, post=None, timeout=180):
+def groq_chat(key, post=None, timeout=90):
     return chat_client(key, "groq", post, timeout)
 
 
@@ -220,17 +259,24 @@ def owner_from_env(env):
     return "", None
 
 
-def live_session(item_bn, visitor_key, owner_key, counter, make_chat=chat_client, owner_backend="hf"):
+def live_session(item_bn, visitor_key, owner_key, counter, make_chat=chat_client, owner_backend="hf", on_step=None):
     """Ask with the visitor's own Groq key if given (not counted against the daily cap), otherwise with the
-    owner's key (counted). The key is only passed to the model call; it is never stored or returned."""
+    owner's key (counted; given back if the question fails). The key is only passed to the model call; it is
+    never stored or returned."""
     visitor_key = (visitor_key or "").strip()
+    check_item(item_bn)
     if visitor_key:
-        res = ask_live(item_bn, make_chat(visitor_key, "groq"))
+        res = ask_live(item_bn, make_chat(visitor_key, "groq"), on_step)
         return {**res, "own_key": True}
     if not owner_key:
         raise NoKey("no key: paste your own Groq key")
     counter.charge()
-    return {**ask_live(item_bn, make_chat(owner_key, owner_backend)), "own_key": False}
+    try:
+        res = ask_live(item_bn, make_chat(owner_key, owner_backend), on_step)
+    except Exception:
+        counter.refund()
+        raise
+    return {**res, "own_key": False}
 
 
 class DailyCounter:
@@ -258,3 +304,73 @@ class DailyCounter:
                 raise LimitReached(f"daily limit of {self.limit} live questions reached")
             self.path.parent.mkdir(parents=True, exist_ok=True)
             self.path.write_text(json.dumps({"date": self.today().isoformat(), "count": n + 1}))
+
+    def refund(self):
+        """Give one question back (the question failed before an answer)."""
+        with self.lock:
+            n = self._count()
+            if n > 0:
+                self.path.write_text(json.dumps({"date": self.today().isoformat(), "count": n - 1}))
+
+
+class EventLog:
+    """Counts per UTC day of what happened (asked, answered, held back, error types). Never the question
+    text or a key. Keeps the last 60 days."""
+
+    def __init__(self, path, today=None):
+        self.path = Path(path)
+        self.today = today or (lambda: dt.datetime.now(dt.timezone.utc).date())
+        self.lock = threading.Lock()
+
+    def read(self):
+        try:
+            return json.loads(self.path.read_text())
+        except (OSError, ValueError):
+            return {}
+
+    def add(self, name):
+        with self.lock:
+            d = self.read()
+            day = d.setdefault(self.today().isoformat(), {})
+            day[name] = day.get(name, 0) + 1
+            d = dict(sorted(d.items())[-60:])
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(json.dumps(d, sort_keys=True))
+
+
+# ---------- input helpers ----------
+
+_MARK = re.compile(r"(?:(?<=\s)|^)[(\[]?([কখগঘA-Da-d])\s*[).\]:।]\s*")
+_ORDER = {"ক": "A", "খ": "B", "গ": "C", "ঘ": "D"}
+
+
+def parse_pasted(text):
+    """Split a pasted question with options marked A) B) C) D) or ক) খ) গ) ঘ) (also A. / (A) / ক।) into the
+    five fields. Returns None unless all four options are found, in order, with text after each."""
+    text = (text or "").strip()
+    marks = [(m.start(), m.end(), _ORDER.get(m.group(1), m.group(1).upper())) for m in _MARK.finditer(text)]
+    for i in range(len(marks) - 1, -1, -1):  # latest A that has B, C, D after it, in order
+        if marks[i][2] != "A":
+            continue
+        seq, want = [marks[i]], "BCD"
+        for mk in marks[i + 1:]:
+            if want and mk[2] == want[0]:
+                seq.append(mk)
+                want = want[1:]
+        if want:
+            continue
+        question = text[:seq[0][0]].strip()
+        bounds = [m[1] for m in seq]
+        ends = [m[0] for m in seq[1:]] + [len(text)]
+        opts = {k: text[b:e].strip() for k, b, e in zip(LETTERS, bounds, ends)}
+        if question and all(opts.values()):
+            return {"question": question, **opts}
+    return None
+
+
+BN_DIGITS_OUT = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+
+
+def bn_digits(text):
+    """Latin digits to Bangla digits (for numbers shown in the Bangla interface)."""
+    return str(text).translate(BN_DIGITS_OUT)

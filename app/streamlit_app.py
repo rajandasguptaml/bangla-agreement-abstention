@@ -1,14 +1,19 @@
 """CERTA (Certified Error-Rate via Translation Agreement): recorded test questions, and a live Bangla question
 through gpt-oss-120b.
 
-Pages (top navigation): Test questions, Ask a question, How it works, and Account when sign-in is on. Each page
+Pages (top navigation; on phones also a row of links under the title): Test questions, Ask a question (a chat:
+one message holds the question and its four options), How it works, and Account when sign-in is on. Each page
 has one toolbar row (title, language, a ? guide, day/night); longer explanations live in the guide and on How it
 works. Sign-in (app/accounts.py) is off unless ACCOUNTS=on; questions and API keys are never stored.
 Run (Streamlit 1.68): streamlit run app/streamlit_app.py
 Environment: HF_TOKEN (default: live questions paid from the owner's Hugging Face credits) or GROQ_API_KEY
-(owner's Groq key); visitors can paste their own Groq key instead (not counted, never stored). DAILY_LIMIT (live questions per UTC day,
-default 30), COUNTER_PATH (file holding the day's count; default in the system temp folder), ACCOUNTS (on to
-show sign-in and the Account page; default off), ACCOUNTS_PATH (account file, used only when ACCOUNTS=on).
+(owner's Groq key); visitors can paste their own Groq key instead (not counted, never stored). DAILY_LIMIT (live
+questions per UTC day on the owner's credits, default 30), PER_VISITOR_LIMIT (per browser session, default 5),
+COUNTER_PATH and EVENTS_PATH (day's count and daily event counts; default in the system temp folder, put them on
+persistent storage such as /data on a Space to survive restarts), CERTA_DATA_DIR (folder with answers.csv and
+questions.json; default data/; without answers.csv the Test questions page explains that the recorded questions
+are not included), ACCOUNTS (on to show sign-in and the Account page; default off), ACCOUNTS_PATH (account file,
+used only when ACCOUNTS=on).
 """
 import html
 import os
@@ -17,6 +22,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import requests
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -26,22 +32,35 @@ import shell as SH  # noqa: E402
 
 APP_NAME = "CERTA"  # Certified Error-Rate via Translation Agreement
 ACCOUNTS_ON = os.environ.get("ACCOUNTS", "off").strip().lower() in ("on", "1", "true", "yes")
+PER_VISITOR = int(os.environ.get("PER_VISITOR_LIMIT", "5"))
 HERE = Path(__file__).resolve().parent
 LANGS = ["English", "বাংলা"]
+_locale = str(getattr(st.context, "locale", "") or "")
+DEFAULT_LANG = "বাংলা" if _locale.lower().startswith("bn") else "English"
 st.set_page_config(page_title=APP_NAME, page_icon=str(HERE / "brand" / "icon_light.svg"), layout="wide",
                    initial_sidebar_state="collapsed")
 SH.css(HERE / "ui.css")
-BN = st.session_state.get("lang", "English") == "বাংলা"
+BN = st.session_state.get("lang", DEFAULT_LANG) == "বাংলা"
 esc = html.escape
+SH._script(f"document.documentElement.lang='{'bn' if BN else 'en'}'")  # screen readers, hyphenation, fonts
 
 
 def t(en, bn):
     return bn if BN else en
 
 
+def num(x):
+    """A number as shown in the current language (Bangla digits in the Bangla interface)."""
+    return C.bn_digits(x) if BN else str(x)
+
+
+def pct(x):
+    return num(f"{x:.1%}")
+
+
 @st.cache_resource
-def study():
-    return C.load_study()
+def study(data_dir):
+    return C.load_study(data_dir=data_dir)
 
 
 @st.cache_resource
@@ -50,33 +69,59 @@ def counter():
     return C.DailyCounter(path, int(os.environ.get("DAILY_LIMIT", "30")))
 
 
-S = study()
-N_TEST = len(S.test)
+@st.cache_resource
+def events():
+    return C.EventLog(os.environ.get("EVENTS_PATH") or str(Path(tempfile.gettempdir()) / "certa_events.json"))
+
+
+RES = C.load_results()
+RULES_RES = {k: RES["selectors"][k] for k in C.RULES}
+N_TEST, N_CAL, N_ALL = C.n_test(RES), int(RES["n_calibration"]), int(RES["n_questions"])
+try:
+    S = study(os.environ.get("CERTA_DATA_DIR") or None)
+except FileNotFoundError:  # a deployment without the recorded answers (licence check pending)
+    S = None
 BRAND = SH.Brand(APP_NAME, t("Answers only when Bangla and English agree", "বাংলা ও ইংরেজি মিললেই উত্তর"),
                  cookie=APP_NAME.lower() + "_session",
                  accounts_path=Path(os.environ.get("ACCOUNTS_PATH") or Path.home() / f".{APP_NAME.lower()}" / "accounts.json"),
-                 page_paths=["", "test", "ask", "how"] + (["account"] if ACCOUNTS_ON else []), t=t,
+                 page_paths=["", "ask", "how"] + (["account"] if ACCOUNTS_ON else []), t=t,
                  accounts_on=ACCOUNTS_ON)
 PAGES = {}
+BANNER = ("Research demo, not a clinical tool. Do not use it for diagnosis, treatment or any medical decision.",
+          "এটি একটি গবেষণা ডেমো, চিকিৎসার সরঞ্জাম নয়। রোগনির্ণয়, চিকিৎসা বা কোনো চিকিৎসা-সিদ্ধান্তে এটি ব্যবহার করবেন না।")
 GUARANTEE = ("With probability at least 90% over the choice of the 500 calibration questions, the error rate among "
              "the questions a rule answers is at most the chosen target.",
              "৫০০টি ক্যালিব্রেশন প্রশ্ন বাছাইয়ের ওপর অন্তত ৯০% সম্ভাবনায়, একটি নিয়ম যেসব প্রশ্নের উত্তর দেয় তাদের "
              "ভুলের হার নির্বাচিত লক্ষ্যের বেশি নয়।")
+LIVE_NOTE = ("The guarantee does not cover this tab. It was shown for exam questions like the test set, whose English "
+             "versions were written by people; here the English version is a machine translation of your question.",
+             "এই ট্যাবে নিশ্চয়তা প্রযোজ্য নয়। নিশ্চয়তা দেখানো হয়েছে পরীক্ষার প্রশ্নের মতো প্রশ্নের জন্য, যাদের ইংরেজি "
+             "সংস্করণ মানুষের লেখা; এখানে ইংরেজি সংস্করণটি আপনার প্রশ্নের যন্ত্র-অনুবাদ।")
+PRIVACY = ("A question you ask is sent to the model service to get the answers and is not saved by this app. A Groq "
+           "key you paste is used only for that call. The app keeps only daily counts (questions asked, answered, "
+           "held back, errors), never the question or the key.",
+           "আপনার প্রশ্ন উত্তরের জন্য মডেল পরিষেবায় পাঠানো হয় এবং এই অ্যাপ তা সংরক্ষণ করে না। আপনার দেওয়া Groq কী "
+           "শুধু সেই কলেই ব্যবহার হয়। অ্যাপ শুধু দৈনিক গণনা রাখে (কতগুলো প্রশ্ন, উত্তর, বিরতি, ত্রুটি), প্রশ্ন বা কী নয়।")
+ACCOUNT_NOTE = ("An optional account keeps only your username, name, role and language, with the password hashed.",
+                "ঐচ্ছিক অ্যাকাউন্টে শুধু ইউজারনেম, নাম, ভূমিকা ও ভাষা থাকে; পাসওয়ার্ড হ্যাশ করে রাখা হয়।")
+# Written for this demo (not from the dataset): insulin is made in the pancreas (B).
+EXAMPLE = "মানবদেহে ইনসুলিন হরমোন কোন অঙ্গ থেকে নিঃসৃত হয়?\nক) যকৃৎ\nখ) অগ্ন্যাশয়\nগ) বৃক্ক\nঘ) প্লীহা"
 
 
 def lang_switch():
-    st.segmented_control("Language / ভাষা", LANGS, default="English", required=True, key="lang", persist_state="session",
-                         label_visibility="collapsed")
+    st.segmented_control("Language / ভাষা", LANGS, default=DEFAULT_LANG, required=True, key="lang",
+                         persist_state="session", label_visibility="collapsed")
 
 
 def header(title, subtitle="", guide=None, links=None):
     SH.header(BRAND, title, subtitle, account_page=PAGES.get("account"), extra=lang_switch, guide=guide, links=links)
+    with st.container(key="mnav", horizontal=True, gap="small"):  # shown on phones only (ui.css)
+        for p in PAGES.values():
+            st.page_link(p)
 
 
 def banner():
-    st.warning(t("Research demo, not a clinical tool. Do not use it for diagnosis, treatment or any medical decision.",
-             "এটি একটি গবেষণা ডেমো, চিকিৎসার সরঞ্জাম নয়। রোগনির্ণয়, চিকিৎসা বা কোনো চিকিৎসা-সিদ্ধান্তে এটি ব্যবহার করবেন না।"),
-           icon=":material/warning:")
+    st.warning(t(*BANNER), icon=":material/warning:")
 
 
 def stats(*pairs):
@@ -94,21 +139,43 @@ def rule_sentence(key, certified, level):
                  "gpt-oss-120b বাংলা ও ইংরেজিতে একই অক্ষর দিলে উত্তর দাও।")
     if key == "C_OssL":
         return t(f"Answer when gpt-oss-120b's stated confidence in Bangla is at least {level:g}.",
-                 f"বাংলায় gpt-oss-120b-এর জানানো আত্মবিশ্বাস অন্তত {level:g} হলে উত্তর দাও।")
+                 f"বাংলায় gpt-oss-120b-এর জানানো আত্মবিশ্বাস অন্তত {num(f'{level:g}')} হলে উত্তর দাও।")
     n = {"S4": 10, "S2": 5, "S3": 5}[key]
     if level <= 1:
         return t(f"Answer every question with the most common of the {n} answers (no abstention needed at this target).",
-                 f"{n}টি উত্তরের মধ্যে সবচেয়ে বেশি দেওয়া উত্তরটি দিয়ে সব প্রশ্নের উত্তর দাও (এই লক্ষ্যে বিরতির দরকার নেই)।")
+                 f"{num(n)}টি উত্তরের মধ্যে সবচেয়ে বেশি দেওয়া উত্তরটি দিয়ে সব প্রশ্নের উত্তর দাও (এই লক্ষ্যে বিরতির দরকার নেই)।")
     return t(f"Answer when at least {level:g} of the {n} answers are the same letter.",
-             f"{n}টি উত্তরের অন্তত {level:g}টি একই অক্ষর হলে উত্তর দাও।")
+             f"{num(n)}টি উত্তরের অন্তত {num(f'{level:g}')}টি একই অক্ষর হলে উত্তর দাও।")
 
 
-def show_item(item, gold=None):
+def why(key, d, rows):
+    """One line: this question's score against the rule's threshold."""
+    if not d["certified"]:
+        return ""
+    if key == "S1_OssL":
+        bn, en = (rows.get("gpt-oss-120b", {}).get(lg, (None, None))[0] or "—" for lg in ("bn", "en"))
+        return (t(f"gpt-oss-120b: Bangla {bn}, English {en}. ", f"gpt-oss-120b: বাংলা {bn}, ইংরেজি {en}। ")
+                + (t("Same, so it answers.", "এক, তাই উত্তর দেয়।") if d["answered"]
+                   else t("Not the same, so it holds back.", "এক নয়, তাই বিরত থাকে।")))
+    if d["score"] is None:
+        return ""
+    if key == "C_OssL":
+        return t(f"Bangla confidence {d['score']:g}; the rule needs at least {d['level']:g}.",
+                 "বাংলায় আত্মবিশ্বাস " + num(f"{d['score']:g}") + "; নিয়মের দরকার অন্তত " + num(f"{d['level']:g}") + "।")
+    n = {"S4": 10, "S2": 5, "S3": 5}[key]
+    if d["level"] <= 1:
+        return t("At this target the rule answers every question.", "এই লক্ষ্যে নিয়মটি সব প্রশ্নের উত্তর দেয়।")
+    return t(f"{d['score']:g} of the {n} answers agree; the rule needs at least {d['level']:g}.",
+             num(f"{d['score']:g}") + f"টি উত্তর এক (মোট {num(n)}টির মধ্যে); নিয়মের দরকার অন্তত " + num(f"{d['level']:g}") + "টি।")
+
+
+def show_item(item, gold=None, lang="en"):
     rows = "".join(
         f'<div class="ab-opt{" gold" if k == gold else ""}"><b>{k}</b><span>{esc(str(item[k]))}</span>'
         + (f'<em>{esc(t("correct", "সঠিক"))}</em>' if k == gold else "") + "</div>"
         for k in "ABCD")
-    st.markdown(f'<div class="ab-q">{esc(str(item["question"]))}</div>{rows}', unsafe_allow_html=True)
+    st.markdown(f'<div lang="{lang}"><div class="ab-q">{esc(str(item["question"]))}</div>{rows}</div>',
+                unsafe_allow_html=True)
 
 
 def label(text, extra=""):
@@ -126,7 +193,8 @@ def verdict(kind, letter, big, sub=""):
 def agree_strip(bn, en):
     """bn, en: (letter or None, confidence or None)."""
     def chip(name, a):
-        conf = f'<div class="conf">{esc(t("confidence", "আত্মবিশ্বাস"))} {a[1]:g}</div>' if a[1] is not None else ""
+        conf = (f'<div class="conf">{esc(t("confidence", "আত্মবিশ্বাস"))} {num(f"{a[1]:g}")}</div>'
+                if a[1] is not None else "")
         return (f'<div class="ab-chip"><div class="lang">{esc(name)}</div><div class="ans">{esc(a[0] or "—")}</div>'
                 f"{conf}</div>")
     same = bool(bn[0]) and bn[0] == en[0]  # two unreadable replies never agree
@@ -136,60 +204,75 @@ def agree_strip(bn, en):
                 unsafe_allow_html=True)
 
 
-def _step(d):
-    st.session_state.q = (int(st.session_state.get("q", 1)) - 1 + d) % N_TEST + 1
-
-
 def _shuffle():
     st.session_state.q = random.randint(1, N_TEST)
 
 
+# ------------------------------------------------------------------ Test questions
 def page_test():
     header(t("Test questions", "পরীক্ষার প্রশ্ন"),
            t(f"Replay the {N_TEST} held-out questions and see when a rule answers or holds back.",
-             f"{N_TEST}টি আলাদা রাখা প্রশ্ন আবার চালান; দেখুন কখন একটি নিয়ম উত্তর দেয় আর কখন বিরত থাকে।"),
+             f"{num(N_TEST)}টি আলাদা রাখা প্রশ্ন আবার চালান; দেখুন কখন একটি নিয়ম উত্তর দেয় আর কখন বিরত থাকে।"),
            guide=t("1. Pick a **rule** and a **target error**.\n"
-                   "2. Step through the questions with **‹ ›**, or shuffle.\n"
+                   "2. Step through the questions with **− +**, type a number, or pick one at random.\n"
                    "3. The tile shows whether the rule answers and whether it is right; the table shows each model's "
-                   "Bangla and English letters.\n\n" + GUARANTEE[0],
+                   "Bangla and English letters, with the ones the rule looks at highlighted.\n\n" + GUARANTEE[0],
                    "১. একটি **নিয়ম** ও **লক্ষ্য ভুলের হার** বাছুন।\n"
-                   "২. **‹ ›** দিয়ে প্রশ্নগুলো দেখুন, অথবা এলোমেলো করুন।\n"
-                   "৩. টাইলে দেখায় নিয়মটি উত্তর দেয় কিনা ও তা সঠিক কিনা; সারণিতে প্রতিটি মডেলের বাংলা ও ইংরেজি অক্ষর।\n\n"
-                   + GUARANTEE[1]),
+                   "২. **− +** দিয়ে প্রশ্নগুলো দেখুন, নম্বর লিখুন, অথবা এলোমেলো একটি বাছুন।\n"
+                   "৩. টাইলে দেখায় নিয়মটি উত্তর দেয় কিনা ও তা সঠিক কিনা; সারণিতে প্রতিটি মডেলের বাংলা ও ইংরেজি অক্ষর, "
+                   "নিয়মটি যেগুলো দেখে সেগুলো চিহ্নিত।\n\n" + GUARANTEE[1]),
            links=[(PAGES["ask"], t("Ask your own question", "নিজের প্রশ্ন করুন"), ":material/chat:"),
                   (PAGES["how"], t("How the guarantee works", "নিশ্চয়তা কীভাবে কাজ করে"), ":material/menu_book:")])
     banner()
+    if S is None:
+        st.info(t("The recorded test questions are not included in this deployment while the dataset licences are "
+                  "checked. The results for every rule are on How it works, and you can ask your own question.",
+                  "ডেটাসেটের লাইসেন্স যাচাই চলায় এই সংস্করণে রেকর্ড করা পরীক্ষার প্রশ্ন রাখা হয়নি। প্রতিটি নিয়মের ফল "
+                  "'কীভাবে কাজ করে' পাতায় আছে, আর আপনি নিজের প্রশ্ন করতে পারেন।"), icon=":material/info:")
+        st.page_link(PAGES["how"], label=t("See the results", "ফল দেখুন"), icon=":material/table:")
+        return
     if "q" not in st.session_state:
         st.session_state.q = 1
+    keys = list(C.RULES)
     with st.container(border=True):
-        c1, c2, c3 = st.columns([4, 3, 4], vertical_alignment="bottom")
-        key = c1.selectbox(t("Rule", "নিয়ম"), list(C.RULES), format_func=lambda k: C.RULES[k][1 if BN else 0],
-                           key="rule", persist_state="session")
+        c1, c2, c3 = st.columns([4, 3, 3], vertical_alignment="bottom")
+        # One widget per language (Streamlit keeps a widget's old option labels when only the language changes);
+        # the chosen rule itself lives in session state, so it survives the switch and page changes.
+        key = c1.selectbox(t("Rule", "নিয়ম"), keys, index=keys.index(st.session_state.get("rule_k", C.LIVE_RULE)),
+                           format_func=lambda k: C.RULES[k][1 if BN else 0], key="rule_" + ("bn" if BN else "en"))
+        st.session_state["rule_k"] = key
         alpha = c2.segmented_control(t("Target error", "লক্ষ্য ভুলের হার"), C.ALPHAS, default=0.10, required=True,
-                                     format_func=lambda a: f"{a:.0%}", key="alpha", persist_state="session",
+                                     format_func=lambda a: num(f"{a:.0%}"), key="alpha", persist_state="session",
                                      help=t(GUARANTEE[0], GUARANTEE[1]), width="stretch")
-        with c3:
-            n1, n2, n3, n4 = st.columns([1, 2.2, 1, 1], vertical_alignment="bottom", gap="small")
-            n1.button("", icon=":material/chevron_left:", key="q_prev", on_click=_step, args=(-1,), width="stretch",
-                      help=t("Previous question", "আগের প্রশ্ন"))
-            qn = n2.number_input(t(f"Question (1-{N_TEST})", f"প্রশ্ন (১-{N_TEST})"), 1, N_TEST, key="q",
+        with c3, st.container(horizontal=True, vertical_alignment="bottom", gap="small"):
+            qn = st.number_input(t(f"Question (1-{N_TEST})", f"প্রশ্ন ({num(1)}-{num(N_TEST)})"), 1, N_TEST, key="q",
                                  persist_state="session")
-            n3.button("", icon=":material/chevron_right:", key="q_next", on_click=_step, args=(1,), width="stretch",
-                      help=t("Next question", "পরের প্রশ্ন"))
-            n4.button("", icon=":material/shuffle:", key="q_rand", on_click=_shuffle, width="stretch",
-                      help=t("Random question", "এলোমেলো প্রশ্ন"))
+            st.button(t("Random question", "এলোমেলো প্রশ্ন"), icon=":material/shuffle:", key="q_rand",
+                      on_click=_shuffle, help=t("Random question", "এলোমেলো প্রশ্ন"))
         certified, level = C.rule_level(S, key, alpha)
-        r = S.rules[key][str(alpha)]
+        r = RULES_RES[key][str(alpha)]
         a, b = st.columns([3, 2], vertical_alignment="center")
         a.markdown(f'<div class="ab-rule">{esc(rule_sentence(key, certified, level))}</div>', unsafe_allow_html=True)
         with b:
             if certified:
-                stats((f"{r['test_coverage']:.1%}", t("answered", "উত্তর দিয়েছে")),
-                      (f"{r['test_error']:.1%}", t("of those wrong", "তার মধ্যে ভুল")))
+                stats((pct(r["test_coverage"]), t("answered", "উত্তর দিয়েছে")),
+                      (pct(r["test_error"]), t("of those wrong", "তার মধ্যে ভুল")))
+        if certified and r["test_error"] > alpha:
+            st.caption(t(f"On these {N_TEST} test questions the error came out at {r['test_error']:.1%}, above the "
+                         f"{alpha:.0%} target. The guarantee is about the error rate on new questions, with 90% "
+                         f"probability, so one set of {N_TEST} questions can land above it by chance. On all {N_ALL:,} "
+                         f"questions this rule's error was {r['all_error']:.1%}.",
+                         f"এই {num(N_TEST)}টি পরীক্ষার প্রশ্নে ভুল এসেছে {pct(r['test_error'])}, {num(f'{alpha:.0%}')} "
+                         f"লক্ষ্যের বেশি। নিশ্চয়তাটি নতুন প্রশ্নে ভুলের হার নিয়ে, ৯০% সম্ভাবনায়; তাই {num(N_TEST)}টি "
+                         f"প্রশ্নের একটি সেট দৈবক্রমে এর ওপরে যেতে পারে। সব {num(N_ALL)}টি প্রশ্নে এই নিয়মের ভুল ছিল "
+                         f"{pct(r['all_error'])}।"))
 
     i = int(S.test[qn - 1])
     qid = S.w.index[i]
     d = C.decide(S, key, alpha, i)
+    rows = {}
+    for v in C.voters(S, i):
+        rows.setdefault(v["model"], {})[v["lang"]] = (v["answer"], v["conf"])
     left, right = st.columns([3, 2], gap="large")
     q = S.questions.get(qid)
     with left:
@@ -200,7 +283,7 @@ def page_test():
             shown = h2.segmented_control(t("Show the question in", "প্রশ্নটি দেখান"), ["বাংলা", "English"],
                                          default="বাংলা", required=True, key="qlang", persist_state="session",
                                          label_visibility="collapsed")
-            show_item(q["bn"] if shown == "বাংলা" else q["en"], gold=d["gold"])
+            show_item(q["bn"] if shown == "বাংলা" else q["en"], gold=d["gold"], lang="bn" if shown == "বাংলা" else "en")
         else:
             st.caption(t("Question text is not included in this deployment while the dataset licences are checked.",
                          "ডেটাসেটের লাইসেন্স যাচাই চলায় এই সংস্করণে প্রশ্নের লেখা রাখা হয়নি।"))
@@ -213,122 +296,238 @@ def page_test():
                         else t("Answered, wrong", "উত্তর দিয়েছে, ভুল")), gold_txt)
         else:
             verdict("abstain", "–", esc(t("Holds back", "বিরত")), gold_txt)
-        rows = {}
-        for v in C.voters(S, i):
-            rows.setdefault(v["model"], {})[v["lang"]] = (v["answer"], v["conf"])
+        reason = why(key, d, rows)
+        if reason:
+            st.markdown(f'<div class="ab-why">{esc(reason)}</div>', unsafe_allow_html=True)
 
-        def pill(a):
-            conf = f'<small>{a[1]:g}</small>' if a[1] is not None else ""
-            return f'<span class="pill">{esc(a[0] or "—")}</span>{conf}'
+        def cell(m, lg):
+            a = rows[m].get(lg, (None, None))
+            conf = f'<small>{num(f"{a[1]:g}")}</small>' if a[1] is not None else ""
+            use = "use" if C.uses(key, m, lg) else "dim"
+            return f'<td class="{use}"><span class="pill">{esc(a[0] or "—")}</span>{conf}</td>'
         body = ""
         for m, c in rows.items():
             bn, en = c.get("bn", (None, None)), c.get("en", (None, None))
             same = bool(bn[0]) and bn[0] == en[0]  # two unreadable replies never agree
-            body += (f'<tr class="{"same" if same else ""}"><td>{esc(str(m))}</td><td>{pill(bn)}</td><td>{pill(en)}</td>'
+            body += (f'<tr class="{"same" if same else ""}"><td>{esc(str(m))}</td>{cell(m, "bn")}{cell(m, "en")}'
                      f'<td class="eq">{"=" if same else "≠"}</td></tr>')
         st.markdown(f'<table class="ab-table"><thead><tr><th>{esc(t("Model", "মডেল"))}</th>'
                     f'<th>{esc(t("Bangla", "বাংলা"))}</th><th>{esc(t("English", "ইংরেজি"))}</th>'
-                    f'<th></th></tr></thead><tbody>{body}</tbody></table>', unsafe_allow_html=True)
-        st.caption(t("Letter, with stated confidence (0-100). A dash: the reply could not be read.",
-                     "অক্ষর, সঙ্গে জানানো আত্মবিশ্বাস (০-১০০)। ড্যাশ: উত্তরটি পড়া যায়নি।"))
+                    f'<th>{esc(t("Same?", "এক?"))}</th></tr></thead><tbody>{body}</tbody></table>',
+                    unsafe_allow_html=True)
+        st.caption(t("Letter, with stated confidence (0-100). Bright: the answers this rule looks at. A dash: the reply "
+                     "could not be read.",
+                     f"অক্ষর, সঙ্গে জানানো আত্মবিশ্বাস ({num(0)}-{num(100)})। উজ্জ্বল: নিয়মটি যে উত্তরগুলো দেখে। ড্যাশ: "
+                     "উত্তরটি পড়া যায়নি।"))
+
+
+# ------------------------------------------------------------------ Ask a question (chat)
+def _example():
+    st.session_state["_pending"] = EXAMPLE
+
+
+def _clear():
+    st.session_state["chat"] = []
+
+
+def user_bubble(msg):
+    with st.chat_message("user"):
+        if msg.get("item"):
+            show_item(msg["item"], lang="bn")
+        else:
+            st.markdown(f'<div class="ab-raw" lang="bn">{esc(msg["text"])}</div>', unsafe_allow_html=True)
+
+
+def bot_bubble(msg):
+    with st.chat_message("assistant"):
+        kind = msg["kind"]
+        if kind == "answer":
+            res, item = msg["res"], msg["item"]
+            if res["answered"]:
+                verdict("answered", str(res["answer"]), esc(t("Answers: Bangla and English agree",
+                                                            "উত্তর দিয়েছে: বাংলা ও ইংরেজি উত্তর এক")),
+                        f'<span lang="bn">{esc(str(item[res["answer"]]))}</span>')
+            else:
+                verdict("abstain", "–", esc(t("Holds back", "বিরত")),
+                        esc(t("The Bangla and English answers differ, or one could not be read.",
+                              "বাংলা ও ইংরেজি উত্তর আলাদা, অথবা একটি পড়া যায়নি।")))
+            agree_strip(res["bn"], res["en"])
+            with st.expander(t("Machine translation used for the English answer", "ইংরেজি উত্তরের জন্য ব্যবহৃত যন্ত্র-অনুবাদ")):
+                show_item(res["en_item"])
+        elif kind == "need_options":
+            st.markdown(t("I need the question **and its four options** in one message, marked ক) খ) গ) ঘ) or "
+                          "A) B) C) D). For example:", "আমার দরকার প্রশ্ন **ও তার চারটি বিকল্প** এক বার্তায়, "
+                          "ক) খ) গ) ঘ) অথবা A) B) C) D) দিয়ে চিহ্নিত। যেমন:"))
+            st.code(EXAMPLE, language=None, wrap_lines=True)
+        else:  # a notice: limits, quota, errors
+            (st.error if msg.get("level") == "error" else st.warning)(msg["text"])
+
+
+def welcome():
+    with st.chat_message("assistant"):
+        st.markdown(t("Send me a **Bangla multiple-choice question with its four options** (ক) খ) গ) ঘ) or A) B) C) D)). "
+                      "I translate it to English, answer it in Bangla and in English, and give the answer only when the "
+                      "two letters match. Otherwise I hold back.",
+                      "আমাকে একটি **বাংলা বহুনির্বাচনী প্রশ্ন ও তার চারটি বিকল্প** পাঠান (ক) খ) গ) ঘ) অথবা A) B) C) D))। "
+                      "আমি এটি ইংরেজিতে অনুবাদ করে বাংলা ও ইংরেজিতে উত্তর দিই, আর দুটি অক্ষর মিললেই কেবল উত্তর জানাই; "
+                      "নইলে বিরত থাকি।"))
+
+
+def answer(text, visitor_key, owner_key, owner_backend, cnt):
+    """Handle one sent message; returns the assistant message to keep in the chat."""
+    item = C.parse_pasted(text)
+    if item is None:
+        return {"kind": "need_options"}
+    try:
+        C.check_item(item)
+    except C.InputTooLong:
+        return {"kind": "notice", "text": t(
+            f"That is too long: keep the question under {C.MAX_QUESTION_CHARS} characters and each option under "
+            f"{C.MAX_OPTION_CHARS}.", f"এটি খুব লম্বা: প্রশ্ন {num(C.MAX_QUESTION_CHARS)} অক্ষরের এবং প্রতিটি বিকল্প "
+            f"{num(C.MAX_OPTION_CHARS)} অক্ষরের মধ্যে রাখুন।")}
+    own = bool((visitor_key or "").strip())
+    if not own and owner_key and st.session_state.get("owner_used", 0) >= PER_VISITOR:
+        return {"kind": "notice", "text": t(
+            f"You have used your {PER_VISITOR} free questions in this visit. Paste your own Groq key to ask more.",
+            f"এই ভিজিটে আপনার {num(PER_VISITOR)}টি বিনামূল্যের প্রশ্ন শেষ। আরও প্রশ্ন করতে নিজের Groq কী দিন।")}
+    steps = [t("Translating the question to English (1 of 3)", "প্রশ্নটি ইংরেজিতে অনুবাদ হচ্ছে (৩টির ১)"),
+             t("Answering in Bangla (2 of 3)", "বাংলায় উত্তর দেওয়া হচ্ছে (৩টির ২)"),
+             t("Answering in English (3 of 3)", "ইংরেজিতে উত্তর দেওয়া হচ্ছে (৩টির ৩)")]
+    ev = events()
+    ev.add("asked_own_key" if own else "asked_owner")
+    with st.status(steps[0]) as status:
+        try:
+            res = C.live_session(item, visitor_key, owner_key, cnt, owner_backend=owner_backend or "hf",
+                                 on_step=lambda i: status.update(label=steps[i]))
+        except Exception as e:  # the key is never part of any message
+            ev.add("error_" + type(e).__name__)
+            status.update(label=t("Stopped", "থেমে গেছে"), state="error")
+            if isinstance(e, C.NoKey):
+                txt, lvl = t("Paste your own Groq key to ask.", "প্রশ্ন করতে নিজের Groq কী দিন।"), "warn"
+            elif isinstance(e, C.LimitReached):
+                txt, lvl = t("Today's free live questions are used up. Paste your own Groq key, or try again tomorrow (UTC).",
+                             "আজকের বিনামূল্যের লাইভ প্রশ্ন শেষ। নিজের Groq কী দিন, অথবা আগামীকাল (UTC) আবার চেষ্টা করুন।"), "warn"
+            elif isinstance(e, C.QuotaExceeded):
+                txt, lvl = t("The model quota or credits are used up. Paste your own Groq key, or try again later.",
+                             "মডেলের কোটা বা ক্রেডিট শেষ। নিজের Groq কী দিন, অথবা পরে আবার চেষ্টা করুন।"), "warn"
+            elif isinstance(e, C.TranslationError):
+                txt, lvl = t("The translation could not be read, so the models were not asked. Please try again.",
+                             "অনুবাদটি পড়া যায়নি, তাই মডেলকে জিজ্ঞাসা করা হয়নি। আবার চেষ্টা করুন।"), "error"
+            elif isinstance(e, requests.exceptions.Timeout):
+                txt, lvl = t("The model service took too long to reply. Please try again in a moment.",
+                             "মডেল পরিষেবা উত্তর দিতে খুব দেরি করেছে। একটু পরে আবার চেষ্টা করুন।"), "error"
+            else:
+                txt, lvl = (t(f"The model service returned an error ({type(e).__name__}). Please try again later.",
+                              f"মডেল পরিষেবা থেকে ত্রুটি এসেছে ({type(e).__name__})। পরে আবার চেষ্টা করুন।"), "error")
+            return {"kind": "notice", "text": txt, "level": lvl}
+        status.update(label=t("Done: three calls to gpt-oss-120b", "সম্পন্ন: gpt-oss-120b-এ তিনটি কল"), state="complete")
+    ev.add("answered" if res["answered"] else "held_back")
+    if not own:
+        st.session_state["owner_used"] = st.session_state.get("owner_used", 0) + 1
+    return {"kind": "answer", "item": item, "res": {k: res[k] for k in ("answered", "answer", "bn", "en", "en_item")}}
 
 
 def page_ask():
-    live = S.rules[C.LIVE_RULE][str(C.LIVE_ALPHA)]
+    live = RULES_RES[C.LIVE_RULE][str(C.LIVE_ALPHA)]
     header(t("Ask a question", "প্রশ্ন করুন"),
-           t("Type a Bangla multiple-choice question and see whether the model answers or holds back.",
-             "বাংলায় একটি বহুনির্বাচনী প্রশ্ন লিখুন; দেখুন মডেল উত্তর দেয় না বিরত থাকে।"),
-           guide=t("1. Type the question and its four options in Bangla.\n"
-                   "2. Press **Ask**. gpt-oss-120b translates the question to English and answers it in Bangla and "
-                   "in English (three calls).\n"
+           t("Send a Bangla multiple-choice question and see whether the model answers or holds back.",
+             "একটি বাংলা বহুনির্বাচনী প্রশ্ন পাঠান; দেখুন মডেল উত্তর দেয় না বিরত থাকে।"),
+           guide=t("1. Type or paste the question and its four options in **one message**, marked ক) খ) গ) ঘ) or "
+                   "A) B) C) D). **Try an example** fills one in.\n"
+                   "2. gpt-oss-120b translates the question to English and answers it in Bangla and in English "
+                   "(three calls).\n"
                    "3. It gives an answer only when the two letters match; otherwise it holds back.\n\n"
                    f"On the {N_TEST} test questions this rule answered {live['test_coverage']:.1%} of questions with "
                    f"{live['test_error']:.1%} wrong (certified at a 10% target). That guarantee does not cover your "
                    "own questions.",
-                   "১. বাংলায় প্রশ্ন ও তার চারটি বিকল্প লিখুন।\n"
-                   "২. **জিজ্ঞাসা করুন** চাপুন। gpt-oss-120b প্রশ্নটি ইংরেজিতে অনুবাদ করে বাংলা ও ইংরেজিতে উত্তর দেয় "
-                   "(তিনটি কল)।\n"
+                   "১. প্রশ্ন ও তার চারটি বিকল্প **এক বার্তায়** লিখুন বা পেস্ট করুন, ক) খ) গ) ঘ) অথবা A) B) C) D) দিয়ে "
+                   "চিহ্নিত। **উদাহরণ দেখুন** একটি পূরণ করে দেয়।\n"
+                   "২. gpt-oss-120b প্রশ্নটি ইংরেজিতে অনুবাদ করে বাংলা ও ইংরেজিতে উত্তর দেয় (তিনটি কল)।\n"
                    "৩. দুটি অক্ষর মিললেই কেবল উত্তর দেয়; নইলে বিরত থাকে।\n\n"
-                   f"{N_TEST}টি পরীক্ষার প্রশ্নে এই নিয়ম {live['test_coverage']:.1%} প্রশ্নের উত্তর দিয়েছে, যার "
-                   f"{live['test_error']:.1%} ভুল (১০% লক্ষ্যে প্রত্যয়িত)। আপনার নিজের প্রশ্নে এই নিশ্চয়তা প্রযোজ্য নয়।"),
+                   f"{num(N_TEST)}টি পরীক্ষার প্রশ্নে এই নিয়ম {pct(live['test_coverage'])} প্রশ্নের উত্তর দিয়েছে, যার "
+                   f"{pct(live['test_error'])} ভুল ({num('10%')} লক্ষ্যে প্রত্যয়িত)। আপনার নিজের প্রশ্নে এই নিশ্চয়তা প্রযোজ্য নয়।"),
            links=[(PAGES["test"], t("Replay the test questions", "পরীক্ষার প্রশ্ন দেখুন"), ":material/quiz:")])
-    banner()
-    st.error(t("The guarantee does not cover this tab. It was shown for exam questions like the test set, whose English "
-               "versions were written by people; here the English version is a machine translation of your question.",
-               "এই ট্যাবে নিশ্চয়তা প্রযোজ্য নয়। নিশ্চয়তা দেখানো হয়েছে পরীক্ষার প্রশ্নের মতো প্রশ্নের জন্য, যাদের ইংরেজি "
-               "সংস্করণ মানুষের লেখা; এখানে ইংরেজি সংস্করণটি আপনার প্রশ্নের যন্ত্র-অনুবাদ।"), icon=":material/block:")
+    st.warning(t(*BANNER) + "\n\n" + t(*LIVE_NOTE), icon=":material/warning:")
 
     owner_key, owner_backend = C.owner_from_env(os.environ)
     cnt = counter()
-    if owner_key:
-        stats((str(cnt.remaining()), t("free live questions left today", "আজ বাকি বিনামূল্যের লাইভ প্রশ্ন")))
-    else:
-        st.info(t("This site has no model credits. Paste your own Groq key below to ask (free at console.groq.com).",
-                  "এই সাইটে কোনো মডেল-ক্রেডিট নেই। প্রশ্ন করতে নিচে নিজের Groq কী দিন (console.groq.com থেকে বিনামূল্যে)।"))
-
     key_help = t("Used only to send this question to gpt-oss-120b on Groq. It is not saved, logged or shown, and it is "
                  "gone when you close the page. Free at console.groq.com; not counted against the daily limit.",
                  "শুধু এই প্রশ্নটি Groq-এর gpt-oss-120b-এ পাঠাতে ব্যবহার হয়। এটি সংরক্ষণ, লগ বা প্রদর্শন করা হয় না; "
                  "পাতা বন্ধ করলে মুছে যায়। console.groq.com থেকে বিনামূল্যে; দৈনিক সীমায় গণনা হয় না।")
-    with st.form("live", border=True):
-        question = st.text_area(t("Question (Bangla)", "প্রশ্ন (বাংলায়)"), height=110,
-                                placeholder=t("Type the question in Bangla", "প্রশ্নটি বাংলায় লিখুন"))
-        cols = st.columns(2)
-        opts = {k: cols[n % 2].text_input(t(f"Option {k}", f"বিকল্প {k}"), key=f"opt{k}") for n, k in enumerate("ABCD")}
+    with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+        st.button(t("Try an example", "উদাহরণ দেখুন"), icon=":material/lightbulb:", on_click=_example)
+        st.button(t("Clear conversation", "কথোপকথন মুছুন"), icon=":material/delete_sweep:", on_click=_clear,
+                  type="tertiary", disabled=not st.session_state.get("chat"))
+        st.space("stretch")
         if owner_key:
-            with st.expander(t("Use your own Groq key (optional)", "নিজের Groq কী ব্যবহার করুন (ঐচ্ছিক)")):
-                visitor_key = st.text_input(t("Your Groq API key", "আপনার Groq API কী"), type="password", help=key_help)
-        else:
-            visitor_key = st.text_input(t("Your Groq API key", "আপনার Groq API কী"), type="password", help=key_help)
-        go = st.form_submit_button(t("Ask", "জিজ্ঞাসা করুন"), type="primary", icon=":material/send:")
+            left = max(0, PER_VISITOR - st.session_state.get("owner_used", 0))
+            stats((num(min(cnt.remaining(), left)), t("free questions left", "বিনামূল্যের প্রশ্ন বাকি")))
+    with st.expander(t("Use your own Groq key (optional)", "নিজের Groq কী ব্যবহার করুন (ঐচ্ছিক)") if owner_key
+                     else t("Your Groq key (needed to ask)", "আপনার Groq কী (প্রশ্ন করতে দরকার)"), expanded=not owner_key):
+        if not owner_key:
+            st.caption(t("This site has no model credits. Paste your own Groq key to ask (free at console.groq.com).",
+                         "এই সাইটে কোনো মডেল-ক্রেডিট নেই। প্রশ্ন করতে নিজের Groq কী দিন (console.groq.com থেকে বিনামূল্যে)।"))
+        visitor_key = st.text_input(t("Your Groq API key", "আপনার Groq API কী"), type="password", help=key_help)
 
-    if go:
-        item = {"question": question.strip(), **{k: v.strip() for k, v in opts.items()}}
-        if not all(item.values()):
-            st.warning(t("Fill in the question and all four options.", "প্রশ্ন ও চারটি বিকল্পই পূরণ করুন।"))
-        else:
-            try:
-                with st.spinner(t("Asking gpt-oss-120b (three calls)...", "gpt-oss-120b-কে জিজ্ঞাসা করা হচ্ছে (তিনটি কল)...")):
-                    res = C.live_session(item, visitor_key, owner_key, cnt, owner_backend=owner_backend or "hf")
-            except C.NoKey:
-                st.warning(t("Paste your own Groq key to ask.", "প্রশ্ন করতে নিজের Groq কী দিন।"))
-            except C.LimitReached:
-                st.warning(t("Today's free live questions are used up. Paste your own Groq key, or try again tomorrow (UTC).",
-                             "আজকের বিনামূল্যের লাইভ প্রশ্ন শেষ। নিজের Groq কী দিন, অথবা আগামীকাল (UTC) আবার চেষ্টা করুন।"))
-            except C.QuotaExceeded:
-                st.warning(t("The model quota or credits are used up. Paste your own Groq key, or try again later.",
-                             "মডেলের কোটা বা ক্রেডিট শেষ। নিজের Groq কী দিন, অথবা পরে আবার চেষ্টা করুন।"))
-            except C.TranslationError:
-                st.error(t("The translation could not be read, so the models were not asked. Please try again.",
-                           "অনুবাদটি পড়া যায়নি, তাই মডেলকে জিজ্ঞাসা করা হয়নি। আবার চেষ্টা করুন।"))
-            except Exception as e:  # network or provider error; the key is never part of the message
-                st.error(t(f"The model service returned an error ({type(e).__name__}). Please try again later.",
-                           f"মডেল পরিষেবা থেকে ত্রুটি এসেছে ({type(e).__name__})। পরে আবার চেষ্টা করুন।"))
-            else:
-                if res["answered"]:
-                    verdict("answered", str(res["answer"]), esc(t("Answers: Bangla and English agree",
-                                                                "উত্তর দিয়েছে: বাংলা ও ইংরেজি উত্তর এক")))
-                else:
-                    verdict("abstain", "–", esc(t("Holds back", "বিরত")),
-                            esc(t("The Bangla and English answers differ, or one could not be read.",
-                                  "বাংলা ও ইংরেজি উত্তর আলাদা, অথবা একটি পড়া যায়নি।")))
-                agree_strip(res["bn"], res["en"])
-                with st.expander(t("Machine translation used for the English answer", "ইংরেজি উত্তরের জন্য ব্যবহৃত যন্ত্র-অনুবাদ")):
-                    show_item(res["en_item"])
+    chat = st.session_state.setdefault("chat", [])
+    if not chat:
+        welcome()
+    for msg in chat:
+        (user_bubble if msg["role"] == "user" else bot_bubble)(msg)
+    sent = st.chat_input(t("Question with four options: ক) খ) গ) ঘ)", "প্রশ্ন ও চারটি বিকল্প: ক) খ) গ) ঘ)"),
+                         max_chars=C.MAX_QUESTION_CHARS + 4 * C.MAX_OPTION_CHARS + 40)
+    sent = sent or st.session_state.pop("_pending", None)
+    if sent and sent.strip():
+        msg = {"role": "user", "text": sent.strip(), "item": C.parse_pasted(sent)}
+        chat.append(msg)
+        user_bubble(msg)
+        with st.chat_message("assistant"):
+            reply = answer(sent, visitor_key, owner_key, owner_backend, cnt)
+        chat.append({"role": "assistant", **reply})
+        st.rerun()  # redraw the whole chat from history (the clear button and the counter update too)
+
+
+# ------------------------------------------------------------------ How it works
+def results_table():
+    head = "".join(f"<th>{num(f'{a:.0%}')}</th>" for a in C.ALPHAS)
+    body = ""
+    for k in C.RULES:
+        cells = ""
+        for a in C.ALPHAS:
+            r = RULES_RES[k][str(a)]
+            cells += (f'<td><b>{pct(r["test_coverage"])}</b> {esc(t("answered", "উত্তর"))}<br>'
+                      f'<small>{pct(r["test_error"])} {esc(t("wrong", "ভুল"))}</small></td>' if r["certified"]
+                      else f'<td class="dim"><small>{esc(t("not certified", "প্রত্যয়িত নয়"))}</small></td>')
+        body += f"<tr><td>{esc(C.RULES[k][1 if BN else 0])}</td>{cells}</tr>"
+    st.markdown(f'<div class="ab-scroll"><table class="ab-table ab-results"><thead><tr><th>{esc(t("Rule", "নিয়ম"))}</th>'
+                f"{head}</tr></thead><tbody>{body}</tbody></table></div>", unsafe_allow_html=True)
+    st.caption(t(f"Columns: target error. Share of the {N_TEST} test questions answered, and the share of those that "
+                 f"were wrong; thresholds chosen on the {N_CAL} calibration questions (results/certified_primary.json). "
+                 "A few cells are slightly above their target on this one test set: the guarantee is about the error "
+                 "rate on new questions, with 90% probability, so a single set of questions can land above it by chance.",
+                 f"কলাম: লক্ষ্য ভুলের হার। {num(N_TEST)}টি পরীক্ষার প্রশ্নের কত অংশের উত্তর দিয়েছে, আর তার কত অংশ ভুল; "
+                 f"সীমা বাছা হয়েছে {num(N_CAL)}টি ক্যালিব্রেশন প্রশ্নে (results/certified_primary.json)। এই একটি পরীক্ষার "
+                 "সেটে কয়েকটি ঘর লক্ষ্যের সামান্য ওপরে: নিশ্চয়তাটি নতুন প্রশ্নে ভুলের হার নিয়ে, ৯০% সম্ভাবনায়, তাই "
+                 "একটি প্রশ্নের সেট দৈবক্রমে এর ওপরে যেতে পারে।"))
 
 
 def page_how():
     header(t("How it works", "কীভাবে কাজ করে"), t("The rules, the guarantee and its limits.",
-                                                 "নিয়মগুলো, নিশ্চয়তা ও তার সীমা।"))
+                                                 "নিয়মগুলো, নিশ্চয়তা ও তার সীমা।"),
+           guide=t("The guarantee, the five rules and their results on the test questions, the limits, and what "
+                   "the app keeps.", "নিশ্চয়তা, পাঁচটি নিয়ম ও পরীক্ষার প্রশ্নে তাদের ফল, সীমা, আর অ্যাপ কী রাখে।"),
+           links=[(PAGES["test"], t("Replay the test questions", "পরীক্ষার প্রশ্ন দেখুন"), ":material/quiz:"),
+                  (PAGES["ask"], t("Ask your own question", "নিজের প্রশ্ন করুন"), ":material/chat:")])
     c1, c2, c3 = st.columns(3, gap="medium")
     with c1.container(border=True, height="stretch"):
         st.markdown("##### " + t("The guarantee", "নিশ্চয়তা"))
         st.markdown(t(GUARANTEE[0], GUARANTEE[1]))
-        st.caption(t("A rule answers only when its score (how many answers agree, or the model's stated confidence) "
-                     "reaches a threshold chosen on 500 calibration questions. The Test questions page measures it on "
-                     "501 separate questions.",
-                     "একটি নিয়ম কেবল তখনই উত্তর দেয় যখন তার মান (কতগুলো উত্তর মেলে, বা মডেলের জানানো আত্মবিশ্বাস) "
-                     "৫০০টি ক্যালিব্রেশন প্রশ্নে বাছা একটি সীমা ছোঁয়। পরীক্ষার প্রশ্ন পাতা এটি আলাদা ৫০১টি প্রশ্নে মাপে।"))
+        st.caption(t(f"A rule answers only when its score (how many answers agree, or the model's stated confidence) "
+                     f"reaches a threshold chosen on {N_CAL} calibration questions. The Test questions page measures it on "
+                     f"{N_TEST} separate questions.",
+                     f"একটি নিয়ম কেবল তখনই উত্তর দেয় যখন তার মান (কতগুলো উত্তর মেলে, বা মডেলের জানানো আত্মবিশ্বাস) "
+                     f"{num(N_CAL)}টি ক্যালিব্রেশন প্রশ্নে বাছা একটি সীমা ছোঁয়। পরীক্ষার প্রশ্ন পাতা এটি আলাদা {num(N_TEST)}টি প্রশ্নে মাপে।"))
     with c2.container(border=True, height="stretch"):
         st.markdown("##### " + t("The rules", "নিয়মগুলো"))
         st.markdown("\n".join(f"- {esc(C.RULES[k][1 if BN else 0])}" for k in C.RULES))
@@ -340,6 +539,19 @@ def page_how():
                       "- পরীক্ষার প্রশ্নের মতো প্রশ্নে প্রযোজ্য, যাদের ইংরেজি সংস্করণ মানুষের লেখা; প্রশ্ন করুন পাতায় "
                       "আপনার নিজের প্রশ্নে নয় (যন্ত্র-অনুবাদ)।\n- উত্তর দেওয়া প্রশ্নের মধ্যে ভুলের অনুপাত নিয়ে, কোনো "
                       "একক উত্তর নিয়ে নয়।\n- এটি গবেষণা ডেমো, চিকিৎসার সরঞ্জাম নয়।"))
+    with st.container(border=True):
+        st.markdown("##### " + t("Results on the test questions", "পরীক্ষার প্রশ্নে ফল"))
+        results_table()
+    p1, p2 = st.columns(2, gap="medium")
+    with p1.container(border=True, height="stretch"):
+        st.markdown("##### " + t("Privacy", "গোপনীয়তা"))
+        st.markdown(t(*PRIVACY) + ((" " + t(*ACCOUNT_NOTE)) if ACCOUNTS_ON else ""))
+    with p2.container(border=True, height="stretch"):
+        st.markdown("##### " + t("The paper", "গবেষণাপত্র"))
+        st.markdown(t("Companion to a paper in preparation on certified abstention for Bangla medical multiple-choice "
+                      "questions. The code and the citation will be linked here when the paper is out.",
+                      "বাংলা চিকিৎসা বহুনির্বাচনী প্রশ্নে প্রত্যয়িত বিরতি বিষয়ক প্রস্তুতিতে থাকা একটি গবেষণাপত্রের সঙ্গী। "
+                      "গবেষণাপত্র প্রকাশিত হলে কোড ও উদ্ধৃতির লিংক এখানে দেওয়া হবে।"))
 
 
 def page_account():
@@ -358,32 +570,32 @@ def sidebar():
                       f"{APP_NAME} একটি বাংলা চিকিৎসা বহুনির্বাচনী প্রশ্নের উত্তর দেয় কেবল উত্তরগুলো মিললে, নইলে "
                       "বিরত থাকে। প্রস্তুতিতে থাকা একটি গবেষণাপত্রের সঙ্গী।"))
         st.markdown(f'<div class="sb-h">{esc(t("Privacy", "গোপনীয়তা"))}</div>', unsafe_allow_html=True)
-        privacy = (t("A question you ask is sent to the model service to get the answers and is not saved by this "
-                     "app. A Groq key you paste is used only for that call.",
-                     "আপনার প্রশ্ন উত্তরের জন্য মডেল পরিষেবায় পাঠানো হয় এবং এই অ্যাপ তা সংরক্ষণ করে না। আপনার দেওয়া "
-                     "Groq কী শুধু সেই কলেই ব্যবহার হয়।"))
-        if ACCOUNTS_ON:
-            privacy += " " + t("An optional account keeps only your username, name, role and language, with the "
-                               "password hashed.",
-                               "ঐচ্ছিক অ্যাকাউন্টে শুধু ইউজারনেম, নাম, ভূমিকা ও ভাষা থাকে; পাসওয়ার্ড হ্যাশ করে রাখা হয়।")
-        st.markdown(privacy)
+        st.markdown(t(*PRIVACY) + ((" " + t(*ACCOUNT_NOTE)) if ACCOUNTS_ON else ""))
         st.markdown(f'<div class="sb-h">{esc(t("Test set", "পরীক্ষার সেট"))}</div>', unsafe_allow_html=True)
         st.markdown(t(f"{N_TEST} held-out questions, each asked in Bangla and in English.",
-                      f"{N_TEST}টি আলাদা রাখা প্রশ্ন, প্রতিটি বাংলা ও ইংরেজিতে জিজ্ঞাসা করা।"))
+                      f"{num(N_TEST)}টি আলাদা রাখা প্রশ্ন, প্রতিটি বাংলা ও ইংরেজিতে জিজ্ঞাসা করা।"))
 
 
 mode = "dark" if st.context.theme.type == "dark" else "light"
 st.logo(str(HERE / "brand" / f"logo_{mode}.svg"), size="large", icon_image=str(HERE / "brand" / f"logo_{mode}.svg"))
 sidebar()
+START = os.environ.get("CERTA_DEFAULT_PAGE", "test")  # tests open other pages first; visitors always land on test
 PAGES["test"] = st.Page(page_test, title=t("Test questions", "পরীক্ষার প্রশ্ন"), icon=":material/quiz:",
-                        url_path="test", default=True)
-PAGES["ask"] = st.Page(page_ask, title=t("Ask a question", "প্রশ্ন করুন"), icon=":material/chat:", url_path="ask")
-PAGES["how"] = st.Page(page_how, title=t("How it works", "কীভাবে কাজ করে"), icon=":material/menu_book:", url_path="how")
+                        url_path="test", default=START == "test")
+PAGES["ask"] = st.Page(page_ask, title=t("Ask a question", "প্রশ্ন করুন"), icon=":material/chat:", url_path="ask",
+                       default=START == "ask")
+PAGES["how"] = st.Page(page_how, title=t("How it works", "কীভাবে কাজ করে"), icon=":material/menu_book:", url_path="how",
+                       default=START == "how")
 if ACCOUNTS_ON:
     PAGES["account"] = st.Page(page_account, title=t("Account", "অ্যাকাউন্ট"), icon=":material/account_circle:",
                                url_path="account")
 st.navigation(list(PAGES.values()), position="top").run()
 SH.footer(BRAND, [
-    esc(t("Research demo, not a clinical tool.", "গবেষণা ডেমো, চিকিৎসার সরঞ্জাম নয়।")),
+    esc(t("Research demo, not a clinical tool. Questions and API keys are not saved.",
+          "গবেষণা ডেমো, চিকিৎসার সরঞ্জাম নয়। প্রশ্ন ও API কী সংরক্ষণ করা হয় না।")),
     esc(t("Companion to the paper on certified abstention for Bangla medical questions (in preparation).",
-          "বাংলা চিকিৎসা প্রশ্নে প্রত্যয়িত বিরতি বিষয়ক গবেষণাপত্রের সঙ্গী অ্যাপ (প্রস্তুতিতে)।"))])
+          "বাংলা চিকিৎসা প্রশ্নে প্রত্যয়িত বিরতি বিষয়ক গবেষণাপত্রের সঙ্গী অ্যাপ (প্রস্তুতিতে)।")),
+    esc(t("Recorded questions: BanglaMedQA (licence being confirmed) and MMedBench (CC BY-NC 4.0); the question "
+          "text is released only after the licence check. Bangla font: Noto Sans Bengali (SIL Open Font License 1.1).",
+          "রেকর্ড করা প্রশ্ন: BanglaMedQA (লাইসেন্স যাচাই চলছে) ও MMedBench (CC BY-NC 4.0); লাইসেন্স যাচাইয়ের পরেই "
+          "প্রশ্নের লেখা প্রকাশ করা হবে। বাংলা ফন্ট: Noto Sans Bengali (SIL Open Font License 1.1)।"))])

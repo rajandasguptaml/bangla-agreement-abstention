@@ -238,3 +238,70 @@ def test_used_up_credits_are_reported(status):
 
     with pytest.raises(C.QuotaExceeded):
         C.chat_client("tok", "hf", post=lambda url, headers, json, timeout: Resp())([{"role": "user", "content": "x"}])
+
+
+# ---------- UI/UX pass (D8) ----------
+
+def test_results_load_without_data_files(tmp_path):
+    res = C.load_results(ROOT)
+    assert C.n_test(res) == 501 and set(C.RULES) <= set(res["selectors"])
+    with pytest.raises(FileNotFoundError):
+        C.load_study(ROOT, data_dir=tmp_path)
+
+
+def test_uses_marks_the_answers_each_rule_reads():
+    assert C.uses("S4", "Gemma 3 12B", "en") and C.uses("S2", "Qwen 3.8 27B", "bn")
+    assert not C.uses("S2", "Qwen 3.8 27B", "en") and not C.uses("S3", "gpt-oss-120b", "bn")
+    assert C.uses("S1_OssL", "gpt-oss-120b", "en") and not C.uses("S1_OssL", "Llama 3.1 8B", "bn")
+    assert C.uses("C_OssL", "gpt-oss-120b", "bn") and not C.uses("C_OssL", "gpt-oss-120b", "en")
+
+
+def test_steps_are_reported_in_order():
+    seen = []
+    C.ask_live(ITEM, fake_chat('{"answer": "C"}', '{"answer": "C"}'), on_step=seen.append)
+    assert seen == [0, 1, 2]
+
+
+def test_failed_owner_question_is_given_back(tmp_path):
+    cnt = C.DailyCounter(tmp_path / "c.json", limit=2)
+
+    def broken(key, backend):
+        def chat(msgs):
+            raise ConnectionError("down")
+        return chat
+    with pytest.raises(ConnectionError):
+        C.live_session(ITEM, "", "owner-key", cnt, make_chat=broken)
+    assert cnt.remaining() == 2
+
+
+def test_too_long_input_is_refused_before_any_call(tmp_path):
+    calls = []
+    item = {**ITEM, "question": "x" * (C.MAX_QUESTION_CHARS + 1)}
+    with pytest.raises(C.InputTooLong):
+        C.live_session(item, "", "owner-key", C.DailyCounter(tmp_path / "c.json", limit=2),
+                       make_chat=lambda k, b: calls.append(k))
+    assert calls == [] and not (tmp_path / "c.json").exists()
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("প্রশ্ন?\nক) এক\nখ) দুই\nগ) তিন\nঘ) চার", {"question": "প্রশ্ন?", "A": "এক", "B": "দুই", "C": "তিন", "D": "চার"}),
+    ("Which? A. one B. two (C) three D) four", {"question": "Which?", "A": "one", "B": "two", "C": "three", "D": "four"}),
+    ("প্রশ্ন (ক) সহ? ক। এক খ। দুই গ। তিন ঘ। চার", {"question": "প্রশ্ন (ক) সহ?", "A": "এক", "B": "দুই", "C": "তিন", "D": "চার"}),
+    ("no options here", None),
+    ("Q? A) one B) two C) three", None),
+    ("A) one B) two C) three D) four", None),  # no question text
+])
+def test_parse_pasted(text, expected):
+    assert C.parse_pasted(text) == expected
+
+
+def test_bn_digits():
+    assert C.bn_digits("92.4% of 501") == "৯২.৪% of ৫০১"
+
+
+def test_event_log_counts_without_text(tmp_path):
+    log = C.EventLog(tmp_path / "e.json", today=lambda: dt.date(2026, 12, 22))
+    log.add("asked")
+    log.add("asked")
+    log.add("error_Timeout")
+    assert log.read() == {"2026-12-22": {"asked": 2, "error_Timeout": 1}}

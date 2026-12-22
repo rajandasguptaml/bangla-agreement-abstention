@@ -1,4 +1,4 @@
-# App theme: shadcn/ui zinc neutrals with a blue accent, separate day and night palettes (Streamlit >= 1.68).
+# App theme: shadcn/ui zinc neutrals with a violet accent, separate day and night palettes (Streamlit >= 1.68).
 # The app's day/night switch stores the viewer's choice in the browser; a first visit opens at night.
 [theme]
 font = "sans-serif"
@@ -33,6 +33,9 @@ linkColor = "#A78BFA"
 backgroundColor = "#0C0C0F"
 secondaryBackgroundColor = "#18181B"
 borderColor = "#27272A"
+
+[server]
+enableStaticServing = true  # app/static: the bundled Bangla font
 
 [client]
 toolbarMode = "minimal"
