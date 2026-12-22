@@ -50,7 +50,7 @@ python -m pytest -q tests
 
 ## App (research demo, not a clinical tool)
 
-`app/streamlit_app.py` has two tabs:
+`app/streamlit_app.py` is CERTA (Certified Error-Rate via Translation Agreement), with two main pages and a How it works page:
 
 - **Test questions**: any of the 501 held-out test questions of the primary split, with all ten recorded
   answers and the decision of a certified rule at a 5, 10, 15 or 20% target (levels from
@@ -67,7 +67,8 @@ python -I app/build_space.py            # assembles a Hugging Face Space folder 
 ```
 
 Questions asked on the owner's key or credits are capped by DAILY_LIMIT (default 30 a day); a visitor's own key is
-not counted and is never stored. The Space needs `data/answers.csv` and `data/questions.json` (`--include-data`), which wait for the licence check.
+not counted and is never stored. Sign-in is off by default; `ACCOUNTS=on` turns on the optional accounts
+(`app/accounts.py`, file at `ACCOUNTS_PATH`). The Space needs `data/answers.csv` and `data/questions.json` (`--include-data`), which wait for the licence check.
 
 ## Layout
 

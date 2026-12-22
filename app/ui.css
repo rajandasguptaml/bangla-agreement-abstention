@@ -1,0 +1,99 @@
+/* CERTA: quiet, minimal frame on top of the Streamlit theme (.streamlit/config.toml).
+   One loud element per page (the answer tile); everything else is small and muted.
+   System fonts only, so nothing is fetched from the internet. Colours that must work in day and night
+   use currentColor or translucent fills. */
+.stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button, .stApp td, .stApp th,
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5 {
+  font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue",
+               "Noto Sans", "Nirmala UI", "Noto Sans Bengali", Arial, sans-serif;
+}
+.block-container { padding-top: 2.6rem; padding-bottom: 1.5rem; max-width: 1240px; }
+.stApp p, .stApp li { line-height: 1.55; }
+
+/* toolbar row: title left, small controls right */
+.sh-greet { font-size: .78rem; opacity: .55; margin-bottom: .05rem; }
+.sh-title { font-size: 1.3rem !important; font-weight: 650 !important; letter-spacing: -.015em; margin: 0 !important;
+  padding: 0 !important; line-height: 1.3 !important; }
+[data-testid="stPopoverBody"] { max-width: 24rem; }
+
+/* notices: kept visible, made slim */
+[data-testid="stAlertContainer"] { padding: .5rem .8rem !important; border-radius: .5rem; }
+[data-testid="stAlertContainer"] p { font-size: .86rem; line-height: 1.45; }
+.stAlert { margin-bottom: -.35rem; }
+
+/* small figures */
+.kv-row { display: flex; gap: .45rem; flex-wrap: wrap; justify-content: flex-end; }
+.kv { display: inline-flex; align-items: baseline; gap: .35rem; font-size: .8rem; opacity: .85;
+  border: 1px solid rgba(127,127,127,.25); border-radius: 999px; padding: .2rem .65rem; }
+.kv b { font-size: .95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ab-rule { font-size: .88rem; opacity: .78; }
+
+/* section label and question id */
+.ab-label { font-size: .95rem; font-weight: 600; margin: .25rem 0 .4rem; letter-spacing: -.01em; }
+.ab-qid { font-weight: 500; opacity: .5; font-size: .78rem; margin-left: .45rem; font-variant-numeric: tabular-nums; }
+
+/* question and options */
+.ab-q { font-size: 1.02rem; font-weight: 500; line-height: 1.7; margin-bottom: .6rem; }
+.ab-opt { display: flex; align-items: baseline; gap: .7rem; padding: .45rem .7rem; border: 1px solid rgba(127,127,127,.22);
+  border-radius: .5rem; margin-bottom: .35rem; line-height: 1.5; }
+.ab-opt b { min-width: 1rem; opacity: .6; font-weight: 600; }
+.ab-opt span { flex: 1; }
+.ab-opt em { font-style: normal; font-size: .75rem; font-weight: 600; color: #2E8B57; }
+.ab-opt.gold { border-color: rgba(46,139,87,.75); background: rgba(46,139,87,.08); }
+.ab-opt.gold b { opacity: 1; color: #2E8B57; }
+
+/* the answer tile: the one loud element */
+.ab-verdict { display: flex; align-items: center; gap: 1rem; border-radius: .75rem; padding: .85rem 1rem;
+  border: 1px solid; margin-bottom: .8rem; }
+.ab-letter { flex: none; width: 3.4rem; height: 3.4rem; border-radius: .6rem; display: grid; place-items: center;
+  font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; }
+.ab-verdict .big { font-size: 1.15rem; font-weight: 650; line-height: 1.3; }
+.ab-verdict .sub { font-size: .85rem; opacity: .72; margin-top: .15rem; }
+.ab-verdict.ok { border-color: rgba(46,139,87,.6); background: rgba(46,139,87,.08); }
+.ab-verdict.ok .ab-letter { background: #2E8B57; }
+.ab-verdict.bad { border-color: rgba(192,57,43,.6); background: rgba(192,57,43,.08); }
+.ab-verdict.bad .ab-letter { background: #C0392B; }
+.ab-verdict.answered { border-color: rgba(139,92,246,.6); background: rgba(139,92,246,.08); }
+.ab-verdict.answered .ab-letter { background: #7C3AED; }
+.ab-verdict.abstain { border-color: rgba(214,170,40,.55); background: rgba(214,170,40,.08); }
+.ab-verdict.abstain .ab-letter { background: transparent; color: inherit; border: 1.5px dashed rgba(214,170,40,.8); }
+
+/* Bangla vs English answers, side by side */
+.ab-agree { display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; align-items: center; margin: .2rem 0 .7rem; }
+.ab-chip { border: 1px solid rgba(127,127,127,.3); border-radius: .6rem; padding: .5rem .7rem; text-align: center; }
+.ab-chip .lang { font-size: .75rem; opacity: .6; }
+.ab-chip .ans { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ab-chip .conf { font-size: .75rem; opacity: .6; }
+.ab-eq { font-size: 1.3rem; font-weight: 700; opacity: .5; }
+.ab-eq.same { opacity: 1; color: #8B5CF6; }
+
+/* model answers: two letter pills per row, rows that agree stand out */
+.ab-table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.ab-table th { text-align: left; font-weight: 500; font-size: .75rem; opacity: .55; padding: .2rem .45rem .35rem;
+  border-bottom: 1px solid rgba(127,127,127,.25); }
+.ab-table td { border-bottom: 1px solid rgba(127,127,127,.12); padding: .38rem .45rem; }
+.ab-table .pill { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; border-radius: .4rem;
+  border: 1px solid rgba(127,127,127,.35); font-weight: 650; margin-right: .3rem; }
+.ab-table small { opacity: .5; font-size: .72rem; }
+.ab-table td.eq { opacity: .4; font-weight: 700; text-align: center; width: 2rem; }
+.ab-table tr.same .pill { border-color: rgba(139,92,246,.7); background: rgba(139,92,246,.12); }
+.ab-table tr.same td.eq { opacity: 1; color: #8B5CF6; }
+
+/* sidebar */
+section[data-testid="stSidebar"] .sb-h { font-size: .75rem; font-weight: 600; opacity: .55; margin: .9rem 0 .2rem; }
+section[data-testid="stSidebar"] p { font-size: .86rem; }
+
+/* footer: one line, sources fold away */
+.sh-foot { margin-top: 2rem; padding-top: .8rem; border-top: 1px solid rgba(127,127,127,.18); font-size: .78rem; }
+.sh-foot-row { display: flex; gap: .8rem; align-items: baseline; flex-wrap: wrap; }
+.sh-foot-row span { opacity: .6; }
+.sh-foot details { margin-top: .35rem; opacity: .6; }
+.sh-foot summary { cursor: pointer; width: fit-content; }
+.sh-foot details p { margin: .3rem 0 0; line-height: 1.5; font-size: .76rem; max-width: 60rem; }
+
+/* keyboard focus */
+.stApp button:focus-visible, .stApp input:focus-visible, .stApp textarea:focus-visible, .stApp a:focus-visible,
+.stApp [role="tab"]:focus-visible, .stApp summary:focus-visible { outline: 2px solid #8B5CF6; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .stApp * { transition: none !important; animation: none !important; } }
+@media (max-width: 640px) { .sh-title { font-size: 1.15rem !important; } .kv-row { justify-content: flex-start; } }

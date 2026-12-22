@@ -16,10 +16,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ["app/__init__.py", "app/core.py", "app/streamlit_app.py", "app/prompts/conf_bn_v1.json",
          "app/prompts/conf_en_v1.json", "code/agreement.py", "code/analyze.py", "code/guarantee.py",
-         "results/certified_primary.json", "LICENSE"]
+         "results/certified_primary.json", "LICENSE",
+         "app/ui.css", ".streamlit/config.toml", "app/accounts.py", "app/shell.py",
+         "app/brand/logo_light.svg", "app/brand/logo_dark.svg", "app/brand/icon_light.svg", "app/brand/icon_dark.svg"]
 DATA = ["data/answers.csv", "data/questions.json"]
 HEADER = """---
-title: Answer or abstain
+title: CERTA
 emoji: ⚖️
 colorFrom: blue
 colorTo: gray

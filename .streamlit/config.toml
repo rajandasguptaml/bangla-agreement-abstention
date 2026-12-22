@@ -1,0 +1,41 @@
+# App theme: shadcn/ui zinc neutrals with a blue accent, separate day and night palettes (Streamlit >= 1.68).
+# The app's day/night switch stores the viewer's choice in the browser; a first visit opens at night.
+[theme]
+font = "sans-serif"
+baseRadius = "0.625rem"
+buttonRadius = "0.5rem"
+baseFontSize = 15
+showWidgetBorder = true
+showSidebarBorder = true
+
+[theme.light]
+primaryColor = "#7C3AED"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F4F5"
+textColor = "#09090B"
+borderColor = "#E4E4E7"
+linkColor = "#7C3AED"
+
+[theme.light.sidebar]
+backgroundColor = "#FAFAFA"
+secondaryBackgroundColor = "#F4F4F5"
+borderColor = "#E4E4E7"
+
+[theme.dark]
+primaryColor = "#8B5CF6"
+backgroundColor = "#09090B"
+secondaryBackgroundColor = "#18181B"
+textColor = "#FAFAFA"
+borderColor = "#27272A"
+linkColor = "#A78BFA"
+
+[theme.dark.sidebar]
+backgroundColor = "#0C0C0F"
+secondaryBackgroundColor = "#18181B"
+borderColor = "#27272A"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
