@@ -44,8 +44,8 @@ Research demo for the paper on certified abstention for Bangla medical questions
   storage) to keep the counts across restarts.
 - Licences: the code is MIT. The recorded questions come from BanglaMedQA (licence being confirmed) and
   MMedBench (CC BY-NC 4.0), so any build that includes them is for non-commercial research use only. Without
-  data/answers.csv the Test questions page says the recorded questions are not included; Ask a question and How
-  it works run as usual. Bangla font: Noto Sans Bengali
+  data/answers.csv Practise and the researchers' replay say the recorded questions are not included; Home, Ask
+  and the results table run as usual. Bangla font: Noto Sans Bengali
   (SIL Open Font License 1.1, licence file in app/static).
 - Sign-in is off (ACCOUNTS unset).
 """

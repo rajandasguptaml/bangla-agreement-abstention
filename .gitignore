@@ -10,3 +10,4 @@ paper/*.out
 .venv-app/
 space/
 space_app.*
+.superpowers/

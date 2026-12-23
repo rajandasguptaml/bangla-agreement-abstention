@@ -52,14 +52,19 @@ python -m pytest -q tests
 
 `app/streamlit_app.py` is CERTA (Certified Error-Rate via Translation Agreement), with three pages:
 
-- **Test questions**: any of the 501 held-out test questions of the primary split, with all ten recorded
-  answers and the decision of a certified rule at a 5, 10, 15 or 20% target (levels from
-  `results/certified_primary.json`). It opens on the gpt-oss-120b agreement rule at 10%, highlights the answers
-  the chosen rule looks at, and says why it answered or held back.
-- **Ask a question**: a chat. One message holds a Bangla multiple-choice question and its four options (ক) খ) গ) ঘ)
+- **Home**: the idea in one screen: two example answer lanes (Bangla, English) that merge into an answer or split
+  into "not sure", buttons to Ask and Practise, and the promise with the measured numbers from
+  `results/certified_primary.json`.
+- **Ask**: a chat. One message holds a Bangla multiple-choice question and its four options (ক) খ) গ) ঘ)
   or A) B) C) D)); gpt-oss-120b translates it, answers the Bangla and English versions with the study's prompts,
-  and answers only when the two letters match. The guarantee does not cover this page.
-- **How it works**: the guarantee, the rules, the full results table, the limits, privacy and the paper.
+  and answers only when the two letters match; the answer is shown as the two lanes. The guarantee does not cover
+  this page. Your own key goes in Settings.
+- **Practise**: a 10-card round drawn from the 501 held-out test questions. Pick an answer, then the card turns to
+  show CERTA's recorded decision (gpt-oss-120b agreement rule at a 10% target) and the correct answer, with a
+  running score for you and for CERTA.
+- **For researchers**: the three steps, the guarantee, the rules, the full results table, the limits, a replay of
+  any test question under any certified rule and target (5, 10, 15 or 20%) with all ten recorded answers, privacy
+  and the paper.
 
 ```
 python -I code/export_questions.py --calib-root <path to the calibration study>   # writes data/questions.json (not committed)
@@ -72,7 +77,7 @@ Questions asked on the owner's key or credits are capped by DAILY_LIMIT (default
 not counted and is never stored; PER_VISITOR_LIMIT (default 5) caps one visit, and a failed question is given
 back. COUNTER_PATH and EVENTS_PATH hold the day's count and daily event counts (never question text or keys);
 put them on persistent storage to survive restarts. Without `data/answers.csv` (or `CERTA_DATA_DIR`) the app
-still runs: Test questions says the recorded questions are not included, the other pages work. The Bangla font
+still runs: Practise and the researchers' replay say the recorded questions are not included, the other pages work. The Bangla font
 (Noto Sans Bengali, OFL) is served from `app/static`. Sign-in is off by default; `ACCOUNTS=on` turns on the
 optional accounts (`app/accounts.py`, file at `ACCOUNTS_PATH`). The Space can also carry `data/answers.csv` and `data/questions.json` (`--include-data`), which wait for the licence check.
 
