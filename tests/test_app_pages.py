@@ -68,3 +68,20 @@ def test_example_button_fills_the_chat(env):
     at = run(env, "ask")
     next(b for b in at.button if b.label == "Try an example").click().run()
     assert not at.exception and "অগ্ন্যাশয়" in text(at)
+
+
+def test_pending_language_is_applied_before_the_switch(env):
+    # Sign-in and the profile store a saved language as pending; writing "lang" directly after the switch is drawn
+    # raises in Streamlit. The app must move it into "lang" before drawing anything.
+    env.setenv("CERTA_DEFAULT_PAGE", "how")
+    at = AppTest.from_file(APP, default_timeout=90)
+    at.session_state["_lang_next"] = "বাংলা"
+    at.run()
+    assert not at.exception, [e.message for e in at.exception]
+    assert at.session_state["lang"] == "বাংলা"
+    assert "_lang_next" not in at.session_state
+
+
+def test_english_is_the_default_language(env):
+    at = run(env, "how")
+    assert at.segmented_control(key="lang").value == "English"

@@ -5,7 +5,7 @@ data/questions.json: question text). Both derive from BanglaMedQA / MMedBench, w
 resolved (MMedBench: CC BY-NC 4.0). They are copied only with --include-data, which the author passes
 after checking both licences. Without them the Space cannot start tab 1, so do not deploy without them.
 
-No key or token is ever copied: the author adds HF_TOKEN (or GROQ_API_KEY) in the Space settings as a secret.
+No key or token is ever copied: the author adds GROQ_API_KEY and/or HF_TOKEN in the Space settings as secrets.
 
 Usage: python -I app/build_space.py [--out space] [--include-data]
 """
@@ -36,8 +36,10 @@ license: mit
 Research demo for the paper on certified abstention for Bangla medical questions. Not a clinical tool.
 
 - Paper: in preparation; code and citation will be linked when it is out.
-- Live questions: paid from the Space secret HF_TOKEN (Hugging Face credits, routed to gpt-oss-120b on Groq), or
-  visitors paste their own Groq key (never stored). DAILY_LIMIT caps questions on the owner's credits (default 30
+- Live questions: gpt-oss-120b on Groq, through the Space secrets GROQ_API_KEY (Groq directly, free tier) and
+  HF_TOKEN (Hugging Face credits, routed to Groq). They are tried in PROVIDER_ORDER (default "groq,hf"): when
+  Groq's daily quota is used up the question goes through Hugging Face. Visitors may paste their own Groq key or
+  Hugging Face token instead (never stored). DAILY_LIMIT caps questions on the owner's credits (default 30
   a day) and PER_VISITOR_LIMIT per visit (default 5). Set COUNTER_PATH and EVENTS_PATH under /data (persistent
   storage) to keep the counts across restarts.
 - Licences: the code is MIT. The recorded questions come from BanglaMedQA (licence being confirmed) and

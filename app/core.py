@@ -220,10 +220,11 @@ def ask_live(item_bn, chat, on_step=None):
     return {"en_item": en_item, "bn": bn, "en": en, "answered": answered, "answer": bn[0] if answered else ""}
 
 
-# Two ways to reach the same model. "hf": Hugging Face Inference Providers, routed to Groq's serving of
-# gpt-oss-120b, paid from the Space owner's Hugging Face credits (the default when a visitor gives no key).
-# "groq": Groq directly, used with a visitor's own key (or the owner's Groq key when no HF token is set).
+# Two ways to reach the same model, gpt-oss-120b served by Groq. "groq": Groq directly (free tier: 100 requests a
+# day per key). "hf": Hugging Face Inference Providers routed to Groq, paid from Hugging Face credits. The owner can
+# set both; the app tries them in PROVIDER_ORDER (default Groq first, then Hugging Face when Groq's quota is used up).
 BACKENDS = {"groq": (BASE_URL, MODEL), "hf": ("https://router.huggingface.co/v1", MODEL + ":groq")}
+ENV_KEYS = {"groq": "GROQ_API_KEY", "hf": "HF_TOKEN"}
 
 
 def chat_client(key, backend="groq", post=None, timeout=90):
@@ -250,33 +251,49 @@ class NoKey(RuntimeError):
     pass
 
 
-def owner_from_env(env):
-    """The app owner's key and backend: Hugging Face credits (HF_TOKEN) first, else a Groq key, else none."""
-    if env.get("HF_TOKEN"):
-        return env["HF_TOKEN"], "hf"
-    if env.get("GROQ_API_KEY"):
-        return env["GROQ_API_KEY"], "groq"
-    return "", None
+def owners_from_env(env):
+    """The app owner's keys as [(key, backend), ...] in the order to try them: PROVIDER_ORDER (comma-separated,
+    default "groq,hf"), keeping only the providers whose key is set (GROQ_API_KEY, HF_TOKEN)."""
+    order = [b.strip().lower() for b in (env.get("PROVIDER_ORDER") or "groq,hf").split(",")]
+    out = []
+    for b in order:
+        if b in ENV_KEYS and b not in [x[1] for x in out] and env.get(ENV_KEYS[b]):
+            out.append((env[ENV_KEYS[b]], b))
+    return out
 
 
-def live_session(item_bn, visitor_key, owner_key, counter, make_chat=chat_client, owner_backend="hf", on_step=None):
-    """Ask with the visitor's own Groq key if given (not counted against the daily cap), otherwise with the
-    owner's key (counted; given back if the question fails). The key is only passed to the model call; it is
-    never stored or returned."""
+def visitor_backend(key):
+    """A visitor may paste a Hugging Face token (starts with hf_) or a Groq key; anything else is tried on Groq."""
+    return "hf" if key.startswith("hf_") else "groq"
+
+
+def live_session(item_bn, visitor_key, owners, counter, make_chat=chat_client, owner_backend="hf", on_step=None):
+    """Ask with the visitor's own key if given (Groq key or Hugging Face token; not counted against the daily cap),
+    otherwise with the owner's keys (counted once; given back if the question fails). The owner's providers are
+    tried in order and the next one is used when one reports its quota used up. A key is only passed to the model
+    call; it is never stored or returned. owners: [(key, backend), ...], or a single key string for owner_backend."""
     visitor_key = (visitor_key or "").strip()
+    if isinstance(owners, str) or owners is None:
+        owners = [(owners, owner_backend)] if owners else []
     check_item(item_bn)
     if visitor_key:
-        res = ask_live(item_bn, make_chat(visitor_key, "groq"), on_step)
+        res = ask_live(item_bn, make_chat(visitor_key, visitor_backend(visitor_key)), on_step)
         return {**res, "own_key": True}
-    if not owner_key:
-        raise NoKey("no key: paste your own Groq key")
+    if not owners:
+        raise NoKey("no key: paste your own Groq key or Hugging Face token")
     counter.charge()
     try:
-        res = ask_live(item_bn, make_chat(owner_key, owner_backend), on_step)
+        for i, (key, backend) in enumerate(owners):
+            try:
+                res = ask_live(item_bn, make_chat(key, backend), on_step)
+            except QuotaExceeded:
+                if i == len(owners) - 1:
+                    raise
+                continue
+            return {**res, "own_key": False, "backend": backend}
     except Exception:
         counter.refund()
         raise
-    return {**res, "own_key": False}
 
 
 class DailyCounter:

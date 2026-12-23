@@ -6,8 +6,9 @@ one message holds the question and its four options), How it works, and Account 
 has one toolbar row (title, language, a ? guide, day/night); longer explanations live in the guide and on How it
 works. Sign-in (app/accounts.py) is off unless ACCOUNTS=on; questions and API keys are never stored.
 Run (Streamlit 1.68): streamlit run app/streamlit_app.py
-Environment: HF_TOKEN (default: live questions paid from the owner's Hugging Face credits) or GROQ_API_KEY
-(owner's Groq key); visitors can paste their own Groq key instead (not counted, never stored). DAILY_LIMIT (live
+Environment: GROQ_API_KEY and/or HF_TOKEN (the owner's keys for gpt-oss-120b on Groq, directly or through Hugging
+Face credits; tried in PROVIDER_ORDER, default "groq,hf", the next one when one's quota is used up); visitors can
+paste their own Groq key or Hugging Face token instead (not counted, never stored). DAILY_LIMIT (live
 questions per UTC day on the owner's credits, default 30), PER_VISITOR_LIMIT (per browser session, default 5),
 COUNTER_PATH and EVENTS_PATH (day's count and daily event counts; default in the system temp folder, put them on
 persistent storage such as /data on a Space to survive restarts), CERTA_DATA_DIR (folder with answers.csv and
@@ -35,8 +36,8 @@ ACCOUNTS_ON = os.environ.get("ACCOUNTS", "off").strip().lower() in ("on", "1", "
 PER_VISITOR = int(os.environ.get("PER_VISITOR_LIMIT", "5"))
 HERE = Path(__file__).resolve().parent
 LANGS = ["English", "বাংলা"]
-_locale = str(getattr(st.context, "locale", "") or "")
-DEFAULT_LANG = "বাংলা" if _locale.lower().startswith("bn") else "English"
+DEFAULT_LANG = "English"  # every visitor starts in English; the switch in the toolbar turns the page to Bangla
+SH.apply_pending_lang()  # a language saved at sign-in or on the profile, applied before the switch is drawn
 st.set_page_config(page_title=APP_NAME, page_icon=str(HERE / "brand" / "icon_light.svg"), layout="wide",
                    initial_sidebar_state="collapsed")
 SH.css(HERE / "ui.css")
@@ -97,11 +98,11 @@ LIVE_NOTE = ("The guarantee does not cover this tab. It was shown for exam quest
              "versions were written by people; here the English version is a machine translation of your question.",
              "এই ট্যাবে নিশ্চয়তা প্রযোজ্য নয়। নিশ্চয়তা দেখানো হয়েছে পরীক্ষার প্রশ্নের মতো প্রশ্নের জন্য, যাদের ইংরেজি "
              "সংস্করণ মানুষের লেখা; এখানে ইংরেজি সংস্করণটি আপনার প্রশ্নের যন্ত্র-অনুবাদ।")
-PRIVACY = ("A question you ask is sent to the model service to get the answers and is not saved by this app. A Groq "
-           "key you paste is used only for that call. The app keeps only daily counts (questions asked, answered, "
+PRIVACY = ("A question you ask is sent to the model service to get the answers and is not saved by this app. A key "
+           "you paste (Groq or Hugging Face) is used only for that call. The app keeps only daily counts (questions asked, answered, "
            "held back, errors), never the question or the key.",
-           "আপনার প্রশ্ন উত্তরের জন্য মডেল পরিষেবায় পাঠানো হয় এবং এই অ্যাপ তা সংরক্ষণ করে না। আপনার দেওয়া Groq কী "
-           "শুধু সেই কলেই ব্যবহার হয়। অ্যাপ শুধু দৈনিক গণনা রাখে (কতগুলো প্রশ্ন, উত্তর, বিরতি, ত্রুটি), প্রশ্ন বা কী নয়।")
+           "আপনার প্রশ্ন উত্তরের জন্য মডেল পরিষেবায় পাঠানো হয় এবং এই অ্যাপ তা সংরক্ষণ করে না। আপনার দেওয়া কী "
+           "(Groq বা Hugging Face) শুধু সেই কলেই ব্যবহার হয়। অ্যাপ শুধু দৈনিক গণনা রাখে (কতগুলো প্রশ্ন, উত্তর, বিরতি, ত্রুটি), প্রশ্ন বা কী নয়।")
 ACCOUNT_NOTE = ("An optional account keeps only your username, name, role and language, with the password hashed.",
                 "ঐচ্ছিক অ্যাকাউন্টে শুধু ইউজারনেম, নাম, ভূমিকা ও ভাষা থাকে; পাসওয়ার্ড হ্যাশ করে রাখা হয়।")
 # Written for this demo (not from the dataset): insulin is made in the pancreas (B).
@@ -373,7 +374,7 @@ def welcome():
                       "নইলে বিরত থাকি।"))
 
 
-def answer(text, visitor_key, owner_key, owner_backend, cnt):
+def answer(text, visitor_key, owners, cnt):
     """Handle one sent message; returns the assistant message to keep in the chat."""
     item = C.parse_pasted(text)
     if item is None:
@@ -386,10 +387,10 @@ def answer(text, visitor_key, owner_key, owner_backend, cnt):
             f"{C.MAX_OPTION_CHARS}.", f"এটি খুব লম্বা: প্রশ্ন {num(C.MAX_QUESTION_CHARS)} অক্ষরের এবং প্রতিটি বিকল্প "
             f"{num(C.MAX_OPTION_CHARS)} অক্ষরের মধ্যে রাখুন।")}
     own = bool((visitor_key or "").strip())
-    if not own and owner_key and st.session_state.get("owner_used", 0) >= PER_VISITOR:
+    if not own and owners and st.session_state.get("owner_used", 0) >= PER_VISITOR:
         return {"kind": "notice", "text": t(
-            f"You have used your {PER_VISITOR} free questions in this visit. Paste your own Groq key to ask more.",
-            f"এই ভিজিটে আপনার {num(PER_VISITOR)}টি বিনামূল্যের প্রশ্ন শেষ। আরও প্রশ্ন করতে নিজের Groq কী দিন।")}
+            f"You have used your {PER_VISITOR} free questions in this visit. Paste your own Groq key or Hugging Face token to ask more.",
+            f"এই ভিজিটে আপনার {num(PER_VISITOR)}টি বিনামূল্যের প্রশ্ন শেষ। আরও প্রশ্ন করতে নিজের Groq কী বা Hugging Face টোকেন দিন।")}
     steps = [t("Translating the question to English (1 of 3)", "প্রশ্নটি ইংরেজিতে অনুবাদ হচ্ছে (৩টির ১)"),
              t("Answering in Bangla (2 of 3)", "বাংলায় উত্তর দেওয়া হচ্ছে (৩টির ২)"),
              t("Answering in English (3 of 3)", "ইংরেজিতে উত্তর দেওয়া হচ্ছে (৩টির ৩)")]
@@ -397,19 +398,19 @@ def answer(text, visitor_key, owner_key, owner_backend, cnt):
     ev.add("asked_own_key" if own else "asked_owner")
     with st.status(steps[0]) as status:
         try:
-            res = C.live_session(item, visitor_key, owner_key, cnt, owner_backend=owner_backend or "hf",
+            res = C.live_session(item, visitor_key, owners, cnt,
                                  on_step=lambda i: status.update(label=steps[i]))
         except Exception as e:  # the key is never part of any message
             ev.add("error_" + type(e).__name__)
             status.update(label=t("Stopped", "থেমে গেছে"), state="error")
             if isinstance(e, C.NoKey):
-                txt, lvl = t("Paste your own Groq key to ask.", "প্রশ্ন করতে নিজের Groq কী দিন।"), "warn"
+                txt, lvl = t("Paste your own Groq key or Hugging Face token to ask.", "প্রশ্ন করতে নিজের Groq কী বা Hugging Face টোকেন দিন।"), "warn"
             elif isinstance(e, C.LimitReached):
-                txt, lvl = t("Today's free live questions are used up. Paste your own Groq key, or try again tomorrow (UTC).",
-                             "আজকের বিনামূল্যের লাইভ প্রশ্ন শেষ। নিজের Groq কী দিন, অথবা আগামীকাল (UTC) আবার চেষ্টা করুন।"), "warn"
+                txt, lvl = t("Today's free live questions are used up. Paste your own Groq key or Hugging Face token, or try again tomorrow (UTC).",
+                             "আজকের বিনামূল্যের লাইভ প্রশ্ন শেষ। নিজের Groq কী বা Hugging Face টোকেন দিন, অথবা আগামীকাল (UTC) আবার চেষ্টা করুন।"), "warn"
             elif isinstance(e, C.QuotaExceeded):
-                txt, lvl = t("The model quota or credits are used up. Paste your own Groq key, or try again later.",
-                             "মডেলের কোটা বা ক্রেডিট শেষ। নিজের Groq কী দিন, অথবা পরে আবার চেষ্টা করুন।"), "warn"
+                txt, lvl = t("The model quota or credits are used up. Paste your own Groq key or Hugging Face token, or try again later.",
+                             "মডেলের কোটা বা ক্রেডিট শেষ। নিজের Groq কী বা Hugging Face টোকেন দিন, অথবা পরে আবার চেষ্টা করুন।"), "warn"
             elif isinstance(e, C.TranslationError):
                 txt, lvl = t("The translation could not be read, so the models were not asked. Please try again.",
                              "অনুবাদটি পড়া যায়নি, তাই মডেলকে জিজ্ঞাসা করা হয়নি। আবার চেষ্টা করুন।"), "error"
@@ -449,26 +450,33 @@ def page_ask():
            links=[(PAGES["test"], t("Replay the test questions", "পরীক্ষার প্রশ্ন দেখুন"), ":material/quiz:")])
     st.warning(t(*BANNER) + "\n\n" + t(*LIVE_NOTE), icon=":material/warning:")
 
-    owner_key, owner_backend = C.owner_from_env(os.environ)
+    owners = C.owners_from_env(os.environ)
     cnt = counter()
-    key_help = t("Used only to send this question to gpt-oss-120b on Groq. It is not saved, logged or shown, and it is "
-                 "gone when you close the page. Free at console.groq.com; not counted against the daily limit.",
-                 "শুধু এই প্রশ্নটি Groq-এর gpt-oss-120b-এ পাঠাতে ব্যবহার হয়। এটি সংরক্ষণ, লগ বা প্রদর্শন করা হয় না; "
-                 "পাতা বন্ধ করলে মুছে যায়। console.groq.com থেকে বিনামূল্যে; দৈনিক সীমায় গণনা হয় না।")
+    key_help = t("A Groq key (free at console.groq.com) or a Hugging Face token (starts with hf_, from "
+                 "huggingface.co/settings/tokens, paid from your Hugging Face credits). Used only to send this question "
+                 "to gpt-oss-120b on Groq. It is not saved, logged or shown, it is gone when you close the page, and it "
+                 "is not counted against the daily limit.",
+                 "একটি Groq কী (console.groq.com থেকে বিনামূল্যে) অথবা একটি Hugging Face টোকেন (hf_ দিয়ে শুরু, "
+                 "huggingface.co/settings/tokens থেকে, আপনার Hugging Face ক্রেডিট থেকে খরচ)। শুধু এই প্রশ্নটি Groq-এর "
+                 "gpt-oss-120b-এ পাঠাতে ব্যবহার হয়। এটি সংরক্ষণ, লগ বা প্রদর্শন করা হয় না, পাতা বন্ধ করলে মুছে যায়, "
+                 "এবং দৈনিক সীমায় গণনা হয় না।")
     with st.container(horizontal=True, vertical_alignment="center", gap="small"):
         st.button(t("Try an example", "উদাহরণ দেখুন"), icon=":material/lightbulb:", on_click=_example)
         st.button(t("Clear conversation", "কথোপকথন মুছুন"), icon=":material/delete_sweep:", on_click=_clear,
                   type="tertiary", disabled=not st.session_state.get("chat"))
         st.space("stretch")
-        if owner_key:
+        if owners:
             left = max(0, PER_VISITOR - st.session_state.get("owner_used", 0))
             stats((num(min(cnt.remaining(), left)), t("free questions left", "বিনামূল্যের প্রশ্ন বাকি")))
-    with st.expander(t("Use your own Groq key (optional)", "নিজের Groq কী ব্যবহার করুন (ঐচ্ছিক)") if owner_key
-                     else t("Your Groq key (needed to ask)", "আপনার Groq কী (প্রশ্ন করতে দরকার)"), expanded=not owner_key):
-        if not owner_key:
-            st.caption(t("This site has no model credits. Paste your own Groq key to ask (free at console.groq.com).",
-                         "এই সাইটে কোনো মডেল-ক্রেডিট নেই। প্রশ্ন করতে নিজের Groq কী দিন (console.groq.com থেকে বিনামূল্যে)।"))
-        visitor_key = st.text_input(t("Your Groq API key", "আপনার Groq API কী"), type="password", help=key_help)
+    with st.expander(t("Use your own key (optional)", "নিজের কী ব্যবহার করুন (ঐচ্ছিক)") if owners
+                     else t("Your key (needed to ask)", "আপনার কী (প্রশ্ন করতে দরকার)"), expanded=not owners):
+        if not owners:
+            st.caption(t("This site has no model credits. Paste your own Groq key (free at console.groq.com) or "
+                         "Hugging Face token to ask.",
+                         "এই সাইটে কোনো মডেল-ক্রেডিট নেই। প্রশ্ন করতে নিজের Groq কী (console.groq.com থেকে বিনামূল্যে) "
+                         "বা Hugging Face টোকেন দিন।"))
+        visitor_key = st.text_input(t("Groq API key or Hugging Face token", "Groq API কী বা Hugging Face টোকেন"),
+                                    type="password", help=key_help)
 
     chat = st.session_state.setdefault("chat", [])
     if not chat:
@@ -483,7 +491,7 @@ def page_ask():
         chat.append(msg)
         user_bubble(msg)
         with st.chat_message("assistant"):
-            reply = answer(sent, visitor_key, owner_key, owner_backend, cnt)
+            reply = answer(sent, visitor_key, owners, cnt)
         chat.append({"role": "assistant", **reply})
         st.rerun()  # redraw the whole chat from history (the clear button and the counter update too)
 

@@ -205,10 +205,63 @@ def test_no_key_at_all(tmp_path):
         C.live_session(ITEM, " ", "", C.DailyCounter(tmp_path / "c.json", limit=5))
 
 
-def test_owner_key_prefers_hugging_face_credits():
-    assert C.owner_from_env({"HF_TOKEN": "h", "GROQ_API_KEY": "g"}) == ("h", "hf")
-    assert C.owner_from_env({"GROQ_API_KEY": "g"}) == ("g", "groq")
-    assert C.owner_from_env({}) == ("", None)
+def test_owner_keys_try_groq_first_then_hugging_face():
+    assert C.owners_from_env({"HF_TOKEN": "h", "GROQ_API_KEY": "g"}) == [("g", "groq"), ("h", "hf")]
+    assert C.owners_from_env({"GROQ_API_KEY": "g"}) == [("g", "groq")]
+    assert C.owners_from_env({"HF_TOKEN": "h"}) == [("h", "hf")]
+    assert C.owners_from_env({}) == []
+    assert C.owners_from_env({"HF_TOKEN": "h", "GROQ_API_KEY": "g", "PROVIDER_ORDER": " hf , groq,hf"}) == \
+        [("h", "hf"), ("g", "groq")]
+
+
+def quota_on(dead):
+    """make_chat whose backends in `dead` report their quota used up; records every (key, backend) asked."""
+    seen = []
+
+    def make(key, backend):
+        seen.append((key, backend))
+        if backend in dead:
+            def chat(msgs):
+                raise C.QuotaExceeded("used up")
+            return chat
+        return fake_chat('{"answer": "B", "confidence": 60}', '{"answer": "B", "confidence": 80}')
+    return make, seen
+
+
+def test_groq_quota_used_up_falls_back_to_hugging_face(tmp_path):
+    cnt = C.DailyCounter(tmp_path / "c.json", limit=5)
+    make, seen = quota_on({"groq"})
+    r = C.live_session(ITEM, "", [("g", "groq"), ("h", "hf")], cnt, make_chat=make)
+    assert seen == [("g", "groq"), ("h", "hf")] and r["answered"] and r["backend"] == "hf"
+    assert cnt.remaining() == 4  # one question, charged once
+
+
+def test_both_providers_used_up_is_reported_and_given_back(tmp_path):
+    cnt = C.DailyCounter(tmp_path / "c.json", limit=5)
+    make, seen = quota_on({"groq", "hf"})
+    with pytest.raises(C.QuotaExceeded):
+        C.live_session(ITEM, "", [("g", "groq"), ("h", "hf")], cnt, make_chat=make)
+    assert len(seen) == 2 and cnt.remaining() == 5
+
+
+def test_other_errors_do_not_fall_back(tmp_path):
+    cnt, seen = C.DailyCounter(tmp_path / "c.json", limit=5), []
+
+    def make(key, backend):
+        seen.append(backend)
+
+        def chat(msgs):
+            raise ConnectionError("down")
+        return chat
+    with pytest.raises(ConnectionError):
+        C.live_session(ITEM, "", [("g", "groq"), ("h", "hf")], cnt, make_chat=make)
+    assert seen == ["groq"] and cnt.remaining() == 5
+
+
+def test_visitor_hugging_face_token_goes_through_hugging_face(tmp_path):
+    cnt, seen = C.DailyCounter(tmp_path / "c.json", limit=1), []
+    r = C.live_session(ITEM, " hf_abc ", [("g", "groq")], cnt, make_chat=recording_chat(seen))
+    assert seen == [("hf_abc", "hf")] and r["own_key"] and cnt.remaining() == 1
 
 
 def test_hugging_face_backend_routes_to_gpt_oss_120b_on_groq():

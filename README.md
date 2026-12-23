@@ -64,7 +64,7 @@ python -m pytest -q tests
 ```
 python -I code/export_questions.py --calib-root <path to the calibration study>   # writes data/questions.json (not committed)
 pip install -r app/requirements.txt
-streamlit run app/streamlit_app.py      # live tab: HF_TOKEN (owner's Hugging Face credits, default) or GROQ_API_KEY; visitors may paste their own Groq key
+streamlit run app/streamlit_app.py      # live tab: GROQ_API_KEY and/or HF_TOKEN (Groq first, Hugging Face when Groq's quota is used up; PROVIDER_ORDER); visitors may paste their own Groq key or HF token
 python -I app/build_space.py            # assembles a Hugging Face Space folder in space/ (uploads nothing)
 ```
 

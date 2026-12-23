@@ -98,7 +98,14 @@ def _signed_in(brand, user):
     st.session_state["_cookie"] = (token, A.SESSION_DAYS * 86400)
     pref = (user.get("prefs") or {}).get("lang")
     if pref:
-        st.session_state["lang"] = pref
+        st.session_state["_lang_next"] = pref  # applied by apply_pending_lang() before the language switch is drawn
+
+
+def apply_pending_lang():
+    """A language chosen at sign-in or on the profile is stored as pending, because the language switch (a widget)
+    may already be drawn in that run. Call this first thing in the app, before anything uses the language."""
+    if "_lang_next" in st.session_state:
+        st.session_state["lang"] = st.session_state.pop("_lang_next")
 
 
 def sign_out(brand):
@@ -301,7 +308,7 @@ def account_page(brand, lang_options=None):
                     st.error(str(e))
                 else:
                     if lang_options:
-                        st.session_state["lang"] = prefs["lang"]
+                        st.session_state["_lang_next"] = prefs["lang"]
                     st.session_state["_toast"] = tr("Profile saved.", "প্রোফাইল সংরক্ষিত।")
                     st.rerun()
         st.caption(tr(f"Username @{user['username']}, member since {user.get('created')}.",
