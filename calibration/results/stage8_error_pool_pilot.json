@@ -1,0 +1,15 @@
+{
+ "stage": "pilot",
+ "criterion": "forced-answer prompt, wrong answer, stated confidence >= 90",
+ "pool_size": 37,
+ "pool_by_model_and_set": {
+  "llama3.1:8b | banglamedqa": 31,
+  "llama3.1:8b | paired_bn": 6
+ },
+ "sample_size": 10,
+ "sample_by_model_and_set": {
+  "llama3.1:8b | banglamedqa": 8,
+  "llama3.1:8b | paired_bn": 2
+ },
+ "seed": 20261128
+}

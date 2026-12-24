@@ -1,0 +1,160 @@
+{
+  "llama3.1:8b | stage3_zeroshot_bn__llama3.1-8b": {
+    "run_file": "runs/stage3_zeroshot_bn__llama3.1-8b.jsonl",
+    "prompt_version": "zeroshot_bn_v1",
+    "main": {
+      "n": 684,
+      "not_run": 0,
+      "correct": 274,
+      "accuracy_pct": 40.06,
+      "ci95_pct": [
+        36.4,
+        43.71
+      ],
+      "parse_status": {
+        "ok": 684
+      },
+      "parse_failures": 0,
+      "predicted_distribution": {
+        "C": 177,
+        "B": 111,
+        "D": 208,
+        "A": 188
+      }
+    },
+    "scorable_with_repeats": {
+      "n": 982,
+      "not_run": 0,
+      "correct": 427,
+      "accuracy_pct": 43.48,
+      "ci95_pct": [
+        40.43,
+        46.54
+      ],
+      "parse_status": {
+        "ok": 982
+      },
+      "parse_failures": 0,
+      "predicted_distribution": {
+        "C": 257,
+        "B": 162,
+        "D": 276,
+        "A": 287
+      }
+    },
+    "base_paper": {
+      "model": "llama-3.1-8b-instant",
+      "zero_shot_accuracy_pct": 42.15,
+      "gap_main_pts": -2.09,
+      "gap_with_repeats_pts": 1.33
+    }
+  },
+  "llama3.1:8b | stage3_zeroshot_bn__llama3.1-8b__cpu": {
+    "run_file": "runs/stage3_zeroshot_bn__llama3.1-8b__cpu.jsonl",
+    "prompt_version": "zeroshot_bn_v1",
+    "main": {
+      "n": 684,
+      "not_run": 0,
+      "correct": 270,
+      "accuracy_pct": 39.47,
+      "ci95_pct": [
+        35.82,
+        43.13
+      ],
+      "parse_status": {
+        "ok": 683,
+        "no_letter": 1
+      },
+      "parse_failures": 1,
+      "predicted_distribution": {
+        "C": 180,
+        "B": 110,
+        "A": 184,
+        "D": 209,
+        "None": 1
+      }
+    },
+    "scorable_with_repeats": {
+      "n": 982,
+      "not_run": 0,
+      "correct": 421,
+      "accuracy_pct": 42.87,
+      "ci95_pct": [
+        39.92,
+        46.03
+      ],
+      "parse_status": {
+        "ok": 981,
+        "no_letter": 1
+      },
+      "parse_failures": 1,
+      "predicted_distribution": {
+        "C": 261,
+        "B": 157,
+        "A": 285,
+        "D": 278,
+        "None": 1
+      }
+    },
+    "base_paper": {
+      "model": "llama-3.1-8b-instant",
+      "zero_shot_accuracy_pct": 42.15,
+      "gap_main_pts": -2.68,
+      "gap_with_repeats_pts": 0.72
+    }
+  },
+  "openai/gpt-oss-120b | stage3_zeroshot_bn__gpt-oss-120b": {
+    "run_file": "runs/stage3_zeroshot_bn__gpt-oss-120b.jsonl",
+    "prompt_version": "zeroshot_bn_v1",
+    "main": {
+      "n": 684,
+      "not_run": 0,
+      "correct": 568,
+      "accuracy_pct": 83.04,
+      "ci95_pct": [
+        80.26,
+        85.82
+      ],
+      "parse_status": {
+        "ok": 683,
+        "no_letter": 1
+      },
+      "parse_failures": 1,
+      "predicted_distribution": {
+        "C": 185,
+        "D": 156,
+        "B": 184,
+        "A": 158,
+        "None": 1
+      }
+    },
+    "scorable_with_repeats": {
+      "n": 982,
+      "not_run": 0,
+      "correct": 832,
+      "accuracy_pct": 84.73,
+      "ci95_pct": [
+        82.48,
+        86.86
+      ],
+      "parse_status": {
+        "ok": 981,
+        "no_letter": 1
+      },
+      "parse_failures": 1,
+      "predicted_distribution": {
+        "C": 247,
+        "D": 214,
+        "B": 275,
+        "A": 245,
+        "None": 1
+      }
+    },
+    "base_paper": {
+      "model": "openai/gpt-oss-120b",
+      "zero_shot_accuracy_pct": 82.49,
+      "gap_main_pts": 0.55,
+      "gap_with_repeats_pts": 2.24
+    }
+  }
+}

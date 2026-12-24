@@ -1,0 +1,216 @@
+{
+ "criterion": "forced-answer prompt, wrong answer, stated confidence >= 90",
+ "models": {
+  "llama3.1:8b": {
+   "prefix": "Local",
+   "sets": {
+    "banglamedqa": {
+     "complete": true,
+     "planned": 684,
+     "answered": 674,
+     "wrong": 360,
+     "confident_wrong": 228,
+     "confident_wrong_pct_of_wrong": 63.3
+    },
+    "paired_bn": {
+     "complete": true,
+     "planned": 1001,
+     "answered": 999,
+     "wrong": 661,
+     "confident_wrong": 129,
+     "confident_wrong_pct_of_wrong": 19.5
+    },
+    "paired_en": {
+     "complete": true,
+     "planned": 1001,
+     "answered": 1001,
+     "wrong": 275,
+     "confident_wrong": 91,
+     "confident_wrong_pct_of_wrong": 33.1
+    }
+   },
+   "paired_bn_confident_wrong_vs_en": {
+    "en_right": 87,
+    "en_wrong_same_letter": 23,
+    "en_wrong_other_letter": 19,
+    "en_no_answer": 0,
+    "n": 129,
+    "en_right_pct": 67.4,
+    "en_wrong_same_letter_pct": 17.8,
+    "en_wrong_other_letter_pct": 14.7,
+    "en_no_answer_pct": 0.0
+   }
+  },
+  "gemma3:12b": {
+   "prefix": "KGemma",
+   "sets": {
+    "banglamedqa": {
+     "complete": true,
+     "planned": 684,
+     "answered": 684,
+     "wrong": 198,
+     "confident_wrong": 197,
+     "confident_wrong_pct_of_wrong": 99.5
+    },
+    "paired_bn": {
+     "complete": true,
+     "planned": 1001,
+     "answered": 1001,
+     "wrong": 461,
+     "confident_wrong": 384,
+     "confident_wrong_pct_of_wrong": 83.3
+    },
+    "paired_en": {
+     "complete": true,
+     "planned": 1001,
+     "answered": 1001,
+     "wrong": 386,
+     "confident_wrong": 374,
+     "confident_wrong_pct_of_wrong": 96.9
+    }
+   },
+   "paired_bn_confident_wrong_vs_en": {
+    "en_right": 135,
+    "en_wrong_same_letter": 186,
+    "en_wrong_other_letter": 63,
+    "en_no_answer": 0,
+    "n": 384,
+    "en_right_pct": 35.2,
+    "en_wrong_same_letter_pct": 48.4,
+    "en_wrong_other_letter_pct": 16.4,
+    "en_no_answer_pct": 0.0
+   }
+  },
+  "qwen3.8:27b": {
+   "prefix": "KQwen",
+   "sets": {
+    "banglamedqa": {
+     "complete": true,
+     "planned": 684,
+     "answered": 684,
+     "wrong": 146,
+     "confident_wrong": 146,
+     "confident_wrong_pct_of_wrong": 100.0
+    },
+    "paired_bn": {
+     "complete": true,
+     "planned": 1001,
+     "answered": 1001,
+     "wrong": 224,
+     "confident_wrong": 223,
+     "confident_wrong_pct_of_wrong": 99.6
+    },
+    "paired_en": {
+     "complete": true,
+     "planned": 1001,
+     "answered": 1001,
+     "wrong": 144,
+     "confident_wrong": 142,
+     "confident_wrong_pct_of_wrong": 98.6
+    }
+   },
+   "paired_bn_confident_wrong_vs_en": {
+    "en_right": 115,
+    "en_wrong_same_letter": 86,
+    "en_wrong_other_letter": 22,
+    "en_no_answer": 0,
+    "n": 223,
+    "en_right_pct": 51.6,
+    "en_wrong_same_letter_pct": 38.6,
+    "en_wrong_other_letter_pct": 9.9,
+    "en_no_answer_pct": 0.0
+   }
+  },
+  "gpt-oss:20b": {
+   "prefix": "KOss",
+   "sets": {
+    "banglamedqa": {
+     "complete": true,
+     "planned": 684,
+     "answered": 670,
+     "wrong": 115,
+     "confident_wrong": 80,
+     "confident_wrong_pct_of_wrong": 69.6
+    },
+    "paired_bn": {
+     "complete": true,
+     "planned": 1001,
+     "answered": 985,
+     "wrong": 152,
+     "confident_wrong": 117,
+     "confident_wrong_pct_of_wrong": 77.0
+    },
+    "paired_en": {
+     "complete": true,
+     "planned": 1001,
+     "answered": 993,
+     "wrong": 112,
+     "confident_wrong": 87,
+     "confident_wrong_pct_of_wrong": 77.7
+    }
+   },
+   "paired_bn_confident_wrong_vs_en": {
+    "en_right": 55,
+    "en_wrong_same_letter": 58,
+    "en_wrong_other_letter": 4,
+    "en_no_answer": 0,
+    "n": 117,
+    "en_right_pct": 47.0,
+    "en_wrong_same_letter_pct": 49.6,
+    "en_wrong_other_letter_pct": 3.4,
+    "en_no_answer_pct": 0.0
+   }
+  },
+  "openai/gpt-oss-120b": {
+   "prefix": "OssL",
+   "sets": {
+    "banglamedqa": {
+     "complete": true,
+     "planned": 684,
+     "answered": 684,
+     "wrong": 109,
+     "confident_wrong": 58,
+     "confident_wrong_pct_of_wrong": 53.2
+    },
+    "paired_bn": {
+     "complete": true,
+     "planned": 1001,
+     "answered": 1001,
+     "wrong": 90,
+     "confident_wrong": 57,
+     "confident_wrong_pct_of_wrong": 63.3
+    },
+    "paired_en": {
+     "complete": true,
+     "planned": 1001,
+     "answered": 1001,
+     "wrong": 66,
+     "confident_wrong": 43,
+     "confident_wrong_pct_of_wrong": 65.2
+    }
+   },
+   "paired_bn_confident_wrong_vs_en": {
+    "en_right": 31,
+    "en_wrong_same_letter": 25,
+    "en_wrong_other_letter": 1,
+    "en_no_answer": 0,
+    "n": 57,
+    "en_right_pct": 54.4,
+    "en_wrong_same_letter_pct": 43.9,
+    "en_wrong_other_letter_pct": 1.8,
+    "en_no_answer_pct": 0.0
+   }
+  }
+ },
+ "pooled_paired_bn_confident_wrong_vs_en": {
+  "n": 910,
+  "en_right": 423,
+  "en_wrong_same_letter": 378,
+  "en_wrong_other_letter": 109,
+  "en_no_answer": 0,
+  "en_right_pct": 46.5,
+  "en_wrong_same_letter_pct": 41.5,
+  "en_wrong_other_letter_pct": 12.0,
+  "en_no_answer_pct": 0.0
+ }
+}

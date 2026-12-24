@@ -1,0 +1,198 @@
+{
+ "openai/gpt-oss-120b": {
+  "provider": "openai",
+  "replies_used": 3801,
+  "hosts": {
+   "laptop": 3801
+  },
+  "runtimes": [],
+  "max_tokens": [
+   4096
+  ],
+  "cut_off_at_limit": 0,
+  "failed_calls_recorded": 953,
+  "failed_calls_never_answered": 0,
+  "first_reply_utc": "2026-11-28",
+  "last_reply_utc": "2026-12-21",
+  "served_models": [
+   "openai/gpt-oss-120b"
+  ],
+  "last_reply_utc_complete_forced": "2026-12-17",
+  "last_reply_utc_complete_idk": null,
+  "runtime_lowest": null,
+  "runtime_highest": null
+ },
+ "llama3.1:8b": {
+  "provider": "ollama",
+  "replies_used": 5372,
+  "hosts": {
+   "laptop": 4070,
+   "kaggle-cpu": 1302
+  },
+  "runtimes": [
+   "ollama 0.40.17",
+   "ollama 0.40.19"
+  ],
+  "max_tokens": [
+   64
+  ],
+  "cut_off_at_limit": 0,
+  "failed_calls_recorded": 6,
+  "failed_calls_never_answered": 0,
+  "first_reply_utc": "2026-11-24",
+  "last_reply_utc": "2026-11-30",
+  "served_models": [],
+  "last_reply_utc_complete_forced": "2026-11-30",
+  "last_reply_utc_complete_idk": "2026-11-30",
+  "runtime_lowest": "ollama 0.40.17",
+  "runtime_highest": "ollama 0.40.19",
+  "local_build": {
+   "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+   "digest_short": "46e0c10c039e",
+   "format": "gguf",
+   "family": "llama",
+   "parameter_size": "8.0B",
+   "quantization_level": "Q4_K_M"
+  }
+ },
+ "openai/gpt-oss-20b": {
+  "provider": "openai",
+  "replies_used": 3184,
+  "hosts": {
+   "laptop": 3184
+  },
+  "runtimes": [],
+  "max_tokens": [
+   4096
+  ],
+  "cut_off_at_limit": 48,
+  "failed_calls_recorded": 964,
+  "failed_calls_never_answered": 0,
+  "first_reply_utc": "2026-11-28",
+  "last_reply_utc": "2026-12-21",
+  "served_models": [
+   "openai/gpt-oss-20b"
+  ],
+  "last_reply_utc_complete_forced": "2026-12-17",
+  "last_reply_utc_complete_idk": null,
+  "runtime_lowest": null,
+  "runtime_highest": null
+ },
+ "qwen/qwen3.8-27b": {
+  "provider": "openai",
+  "replies_used": 5079,
+  "hosts": {
+   "laptop": 5079
+  },
+  "runtimes": [],
+  "max_tokens": [
+   1024
+  ],
+  "cut_off_at_limit": 0,
+  "failed_calls_recorded": 807,
+  "failed_calls_never_answered": 0,
+  "first_reply_utc": "2026-11-28",
+  "last_reply_utc": "2026-12-21",
+  "served_models": [
+   "qwen/qwen3.8-27b"
+  ],
+  "last_reply_utc_complete_forced": "2026-12-07",
+  "last_reply_utc_complete_idk": "2026-12-14",
+  "runtime_lowest": null,
+  "runtime_highest": null
+ },
+ "gpt-oss:20b": {
+  "provider": "ollama",
+  "replies_used": 5372,
+  "hosts": {
+   "kaggle-gpu": 5372
+  },
+  "runtimes": [
+   "ollama 0.40.19"
+  ],
+  "max_tokens": [
+   4096
+  ],
+  "cut_off_at_limit": 67,
+  "failed_calls_recorded": 0,
+  "failed_calls_never_answered": 0,
+  "first_reply_utc": "2026-12-08",
+  "last_reply_utc": "2026-12-13",
+  "served_models": [],
+  "last_reply_utc_complete_forced": "2026-12-13",
+  "last_reply_utc_complete_idk": "2026-12-13",
+  "runtime_lowest": "ollama 0.40.19",
+  "runtime_highest": "ollama 0.40.19",
+  "local_build": {
+   "digest": null,
+   "digest_short": null,
+   "format": null,
+   "family": null,
+   "parameter_size": null,
+   "quantization_level": null
+  }
+ },
+ "qwen3.8:27b": {
+  "provider": "ollama",
+  "replies_used": 5372,
+  "hosts": {
+   "kaggle-gpu": 5372
+  },
+  "runtimes": [
+   "ollama 0.40.19"
+  ],
+  "max_tokens": [
+   256
+  ],
+  "cut_off_at_limit": 0,
+  "failed_calls_recorded": 82,
+  "failed_calls_never_answered": 0,
+  "first_reply_utc": "2026-12-13",
+  "last_reply_utc": "2026-12-13",
+  "served_models": [],
+  "last_reply_utc_complete_forced": "2026-12-13",
+  "last_reply_utc_complete_idk": "2026-12-13",
+  "runtime_lowest": "ollama 0.40.19",
+  "runtime_highest": "ollama 0.40.19",
+  "local_build": {
+   "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+   "digest_short": "aaee06c39dcf",
+   "format": "gguf",
+   "family": "qwen35",
+   "parameter_size": "27.3B",
+   "quantization_level": "Q4_K_M"
+  }
+ },
+ "gemma3:12b": {
+  "provider": "ollama",
+  "replies_used": 5372,
+  "hosts": {
+   "kaggle-cpu": 3040,
+   "kaggle-gpu": 2332
+  },
+  "runtimes": [
+   "ollama 0.40.19"
+  ],
+  "max_tokens": [
+   64
+  ],
+  "cut_off_at_limit": 0,
+  "failed_calls_recorded": 0,
+  "failed_calls_never_answered": 0,
+  "first_reply_utc": "2026-12-01",
+  "last_reply_utc": "2026-12-08",
+  "served_models": [],
+  "last_reply_utc_complete_forced": "2026-12-07",
+  "last_reply_utc_complete_idk": "2026-12-08",
+  "runtime_lowest": "ollama 0.40.19",
+  "runtime_highest": "ollama 0.40.19",
+  "local_build": {
+   "digest": null,
+   "digest_short": null,
+   "format": null,
+   "family": null,
+   "parameter_size": null,
+   "quantization_level": null
+  }
+ }
+}

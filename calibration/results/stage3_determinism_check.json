@@ -1,0 +1,53 @@
+{
+  "model": "llama3.1:8b",
+  "prompt_version": "zeroshot_bn_v1",
+  "temperature": 0,
+  "seed": 0,
+  "n_questions": 20,
+  "files": {
+    "original_0.40.16_auto_gpu": "stage3_zeroshot_bn__llama3.1-8b.jsonl",
+    "rerun1_0.40.17_auto": "check_version_rerun__llama3.1-8b.jsonl",
+    "rerun2_0.40.17_auto_cpu100": "check_version_rerun2__llama3.1-8b.jsonl",
+    "cpu_a_0.40.17_num_gpu0": "check_cpu_rerun_a__llama3.1-8b.jsonl",
+    "cpu_b_0.40.17_num_gpu0": "check_cpu_rerun_b__llama3.1-8b.jsonl"
+  },
+  "pairwise_identical_answers": {
+    "original_0.40.16_auto_gpu vs rerun1_0.40.17_auto": 17,
+    "original_0.40.16_auto_gpu vs rerun2_0.40.17_auto_cpu100": 18,
+    "original_0.40.16_auto_gpu vs cpu_a_0.40.17_num_gpu0": 17,
+    "original_0.40.16_auto_gpu vs cpu_b_0.40.17_num_gpu0": 18,
+    "rerun1_0.40.17_auto vs rerun2_0.40.17_auto_cpu100": 19,
+    "rerun1_0.40.17_auto vs cpu_a_0.40.17_num_gpu0": 20,
+    "rerun1_0.40.17_auto vs cpu_b_0.40.17_num_gpu0": 19,
+    "rerun2_0.40.17_auto_cpu100 vs cpu_a_0.40.17_num_gpu0": 19,
+    "rerun2_0.40.17_auto_cpu100 vs cpu_b_0.40.17_num_gpu0": 20,
+    "cpu_a_0.40.17_num_gpu0 vs cpu_b_0.40.17_num_gpu0": 19
+  },
+  "questions_with_any_disagreement": {
+    "bmq-0208": {
+      "gold": "C",
+      "original_0.40.16_auto_gpu": "D",
+      "rerun1_0.40.17_auto": "C",
+      "rerun2_0.40.17_auto_cpu100": "D",
+      "cpu_a_0.40.17_num_gpu0": "C",
+      "cpu_b_0.40.17_num_gpu0": "D"
+    },
+    "bmq-0233": {
+      "gold": "B",
+      "original_0.40.16_auto_gpu": "A",
+      "rerun1_0.40.17_auto": "D",
+      "rerun2_0.40.17_auto_cpu100": "D",
+      "cpu_a_0.40.17_num_gpu0": "D",
+      "cpu_b_0.40.17_num_gpu0": "D"
+    },
+    "bmq-0296": {
+      "gold": "C",
+      "original_0.40.16_auto_gpu": "A",
+      "rerun1_0.40.17_auto": "D",
+      "rerun2_0.40.17_auto_cpu100": "D",
+      "cpu_a_0.40.17_num_gpu0": "D",
+      "cpu_b_0.40.17_num_gpu0": "D"
+    }
+  },
+  "n_questions_stable_across_all_five_runs": 17
+}

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangla Med Live</title>
+<style>
+:root { color-scheme: light; --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666; --hair:#e7e7e7;
+  --axis:#c2c2c2; --good:#0aac23; --sheen:rgba(255,255,255,.55); --border:rgba(11,11,11,.10);
+  --track:#d2f1ec; --held:#6fd0c2; --fill:#0f9d8a; --run:#0f9d8a; --flash:#d2f1ec; }
+html[data-mode="dark"] { color-scheme: dark; --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --hair:#303030;
+  --axis:#474747; --good:#0aac23; --sheen:rgba(255,255,255,.30); --border:rgba(255,255,255,.10);
+  --track:#0b4a42; --held:#1d8f7f; --fill:#4fc7b5; --run:#4fc7b5; --flash:#0b4a42; }
+/* Accent themes, chosen with the swatches at the top right and kept in this browser (localStorage). Teal is the default (D87). */
+html[data-accent="blue"] { --track:#cce3fd; --held:#84b9f3; --fill:#257de0; --run:#257de0; --flash:#cce3fd; }
+html[data-mode="dark"][data-accent="blue"] { --track:#0e3d7e; --held:#1b64be; --fill:#6aabf1; --run:#6aabf1; --flash:#0e3d7e; }
+html[data-accent="violet"] { --track:#e4dcfb; --held:#a98df0; --fill:#6f4fd8; --run:#6f4fd8; --flash:#e4dcfb; }
+html[data-mode="dark"][data-accent="violet"] { --track:#2a1f63; --held:#5b43b8; --fill:#a98df0; --run:#a98df0; --flash:#2a1f63; }
+html[data-accent="amber"] { --track:#fde6cf; --held:#f2a95b; --fill:#d9730d; --run:#d9730d; --flash:#fde6cf; }
+html[data-mode="dark"][data-accent="amber"] { --track:#5a2e05; --held:#b35d0a; --fill:#f2a95b; --run:#f2a95b; --flash:#5a2e05; }
+html[data-accent="rose"] { --track:#fbd9e3; --held:#ef8fae; --fill:#d6336c; --run:#d6336c; --flash:#fbd9e3; }
+html[data-mode="dark"][data-accent="rose"] { --track:#5c1430; --held:#a8265a; --fill:#f08cb0; --run:#f08cb0; --flash:#5c1430; }
+.theme { display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-top:8px; }
+.theme .k { font-size:11px; color:var(--ink2); margin-right:2px; }
+.theme .sw { width:18px; height:18px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; box-shadow:0 0 0 1px var(--border); }
+.theme .sw.on { border-color:var(--ink); }
+.theme .mode { display:inline-flex; border:1px solid var(--border); border-radius:6px; overflow:hidden; margin-left:6px; }
+.theme .mode button { background:var(--surface); color:var(--ink2); border:0; padding:2px 8px; font-size:11px; cursor:pointer; }
+.theme .mode button.on { background:var(--track); color:var(--ink); font-weight:600; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1280px; margin:0 auto; padding:20px 16px 48px; }
+h1 { font-size:20px; margin:0 0 2px; font-weight:600; } h2 { font-size:15px; margin:28px 0 8px; font-weight:600; }
+.sub { color:var(--ink2); margin:0; } .stale { color:var(--ink); font-weight:600; }
+.top { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+.now { text-align:right; } .now .k { color:var(--ink2); font-size:12px; }
+.now .v { font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1.15; }
+.now .d { color:var(--ink2); font-size:12px; }
+.refresh { height:2px; background:var(--hair); border-radius:1px; margin:10px 0 16px; overflow:hidden; }
+.refresh i { display:block; height:100%; width:0; background:var(--fill); }
+@keyframes fill { from { width:0 } to { width:100% } }
+
+.hero { display:flex; align-items:center; gap:24px; flex-wrap:wrap; background:var(--surface); border:1px solid var(--border);
+  border-radius:8px; padding:16px 20px; margin-bottom:12px; }
+.ring { position:relative; width:132px; height:132px; flex:none; }
+.ring svg { width:132px; height:132px; transform:rotate(-90deg); }
+.ring .trk { fill:none; stroke:var(--track); stroke-width:10; }
+.ring .arc { fill:none; stroke:var(--fill); stroke-width:10; stroke-linecap:round; stroke-dasharray:326.73;
+  stroke-dashoffset:326.73; transition:stroke-dashoffset 1.4s ease; }
+.ring .hand { fill:none; stroke:var(--run); stroke-width:2; stroke-linecap:round; stroke-dasharray:14 400;
+  transform-origin:66px 66px; animation:spin 6s linear infinite; }
+.ring.idle .hand { display:none; }
+@keyframes spin { to { transform:rotate(360deg) } }
+.ring .mid { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.ring .mid b { font-size:24px; font-weight:600; } .ring .mid span { color:var(--ink2); font-size:11px; }
+.count { flex:1; min-width:300px; }
+.count .k { color:var(--ink2); font-size:12px; }
+.big { display:flex; gap:18px; margin:4px 0 6px; flex-wrap:wrap; }
+.seg b { display:block; font-size:40px; font-weight:600; line-height:1.05; font-variant-numeric:tabular-nums; min-width:1.3em; }
+.seg i { font-style:normal; color:var(--ink2); font-size:12px; }
+.seg.s b { animation:beat 1s ease-in-out infinite; }
+@keyframes beat { 0%,100% { opacity:1 } 50% { opacity:.55 } }
+.count .d { color:var(--ink2); font-size:13px; max-width:80ch; } .count .d b { color:var(--ink); font-weight:500; }
+
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-bottom:8px; }
+.tile { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+.tile .k { color:var(--ink2); font-size:12px; } .tile .v { font-size:22px; font-weight:600; margin-top:2px; }
+.tile .d { color:var(--ink2); font-size:12px; margin-top:2px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow-x:auto; }
+table { border-collapse:collapse; width:100%; min-width:1040px; }
+#t0 { min-width:820px; }
+th, td { padding:7px 10px; text-align:right; border-bottom:1px solid var(--hair); white-space:nowrap;
+  font-variant-numeric:tabular-nums; }
+th { color:var(--ink2); font-weight:500; font-size:12px; border-bottom:1px solid var(--axis); vertical-align:bottom; white-space:normal; }
+th:first-child, td:first-child, th.l, td.l { text-align:left; }
+td.w { white-space:normal; color:var(--ink2); }
+tr.model td { background:var(--page); font-weight:600; text-align:left; border-bottom:1px solid var(--axis); }
+tr.model span { color:var(--ink2); font-weight:400; margin-left:8px; }
+tr.partial td.num { color:var(--ink2); } tr:last-child td { border-bottom:0; }
+td.chg { animation:flash 2.6s ease-out; }
+@keyframes flash { from { background:var(--flash) } to { background:transparent } }
+.meter { position:relative; display:inline-flex; width:120px; height:8px; border-radius:4px; background:var(--track);
+  overflow:hidden; vertical-align:middle; margin-right:8px; gap:0; }
+.meter i { display:block; height:100%; background:var(--fill); transition:width 1.2s ease; } .meter i.h { background:var(--held); }
+.meter.run::after, .tb.run::after { content:""; position:absolute; top:0; bottom:0; width:36px; left:-36px;
+  background:linear-gradient(90deg, transparent, var(--sheen), transparent); animation:sheen 2.2s linear infinite; }
+@keyframes sheen { to { left:100% } }
+.st { display:inline-flex; align-items:center; gap:6px; } .st b { font-weight:400; }
+.dot { width:14px; text-align:center; font-size:13px; } .complete .dot { color:var(--good); } .running .dot { color:var(--run); }
+.running .dot, .queued .dot { animation:pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1) } 50% { opacity:.35; transform:scale(.75) } }
+.waiting, .notplanned, .queued { color:var(--ink2); }
+ul.k { margin:0; padding:0; list-style:none; color:var(--ink2); } ul.k li { margin:0; padding:8px 0; border-bottom:1px solid var(--hair); }
+ul.k li:last-child { border-bottom:0; } ul.k b { color:var(--ink); font-weight:500; }
+.tb { position:relative; display:block; height:6px; border-radius:3px; background:var(--track); overflow:hidden; margin-top:6px; max-width:520px; }
+.tb i { display:block; height:100%; background:var(--fill); transition:width 1s linear; }
+.cd { color:var(--ink); font-variant-numeric:tabular-nums; }
+.note { color:var(--ink2); font-size:12px; margin-top:8px; max-width:95ch; }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+<script>
+(function(){var h=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+function apply(){var a=localStorage.getItem('bmc_accent')||'teal',m=localStorage.getItem('bmc_mode')||'auto';
+h.dataset.accent=a;h.dataset.mode=(m==='auto')?(mq.matches?'dark':'light'):m;
+document.querySelectorAll('#theme .sw').forEach(function(b){b.classList.toggle('on',b.dataset.accent===a)});
+document.querySelectorAll('#theme .mode button').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});}
+window.bmcTheme={apply:apply,set:function(k,v){localStorage.setItem(k,v);apply()}};
+mq.addEventListener('change',apply);apply();})();
+</script></head><body><main>
+<div class="top">
+  <div><h1>Live results: Bangla medical question answering, calibration and abstention</h1>
+  <p class="sub"><span id="stamp">Loading…</span></p></div>
+  <div class="now"><div class="k">Time now</div><div class="v" id="clock">--:--:--</div><div class="d" id="date"></div>
+    <div class="theme" id="theme"><span class="k">Theme</span><button class="sw" data-accent="teal" style="background:#0f9d8a" title="Teal" aria-label="Teal"></button><button class="sw" data-accent="blue" style="background:#257de0" title="Blue" aria-label="Blue"></button><button class="sw" data-accent="violet" style="background:#6f4fd8" title="Violet" aria-label="Violet"></button><button class="sw" data-accent="amber" style="background:#d9730d" title="Amber" aria-label="Amber"></button><button class="sw" data-accent="rose" style="background:#d6336c" title="Rose" aria-label="Rose"></button><span class="mode"><button data-mode="auto">Auto</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button></span></div></div>
+</div>
+<div class="refresh" title="Time to the next refresh"><i id="rf"></i></div>
+
+<div class="hero">
+  <div class="ring idle" id="ring">
+    <svg viewBox="0 0 132 132" aria-hidden="true"><circle class="trk" cx="66" cy="66" r="52"/><circle class="arc" id="arc" cx="66" cy="66" r="52"/><circle class="hand" cx="66" cy="66" r="62"/></svg>
+    <div class="mid"><b id="pct">–</b><span>answered</span></div>
+  </div>
+  <div class="count">
+    <div class="k">Time still needed for the last planned answer (estimate)</div>
+    <div class="big" id="big">
+      <span class="seg"><b id="sd">–</b><i>days</i></span><span class="seg"><b id="sh">–</b><i>hours</i></span>
+      <span class="seg"><b id="sm">–</b><i>minutes</i></span><span class="seg s"><b id="ss">–</b><i>seconds</i></span>
+    </div>
+    <div class="d" id="bigd"></div>
+  </div>
+</div>
+<div class="tiles" id="tiles"></div>
+
+<h2>Time needed, part by part</h2>
+<div class="card"><table id="t0"></table></div>
+<p class="note">These clocks are estimates and are worked out again at every refresh. A Kaggle kernel is counted up to its own time
+limit, so it usually ends earlier; a GPU kernel waiting in Kaggle's queue is counted from the moment a running one ends.
+For a model answered through the Groq API the time is the planned answers still missing divided by the answers of the last
+24 hours, so it grows if the laptop was off during that day and shrinks when it stays on.</p>
+
+<h2>Results by test</h2>
+<div class="card"><table id="t1"></table></div>
+<p class="note">Grey numbers come from tests that are still collecting answers: they change and are not used in the paper.
+Accuracy counts a reply that could not be read as wrong. Stated confidence, calibration error (ECE, 10 bins) and AUROC use the
+replies with a valid option and a valid confidence. Confidence intervals and tests are added by the rescore, not here.
+Answers given on Kaggle appear after a kernel ends and is collected; the lighter part of a bar is inside running Kaggle kernels.
+A number that changed at the last refresh is highlighted for a moment.</p>
+<h2>Bangla against English on the same questions (forced answer)</h2>
+<div class="card"><table id="t2"></table></div>
+<p class="note">Only questions answered in both languages are compared. Differences are Bangla minus English, in percentage points.</p>
+<h2>What is running</h2>
+<div class="card" style="padding:4px 14px"><ul class="k" id="running"></ul></div>
+</main>
+<script>
+const f=(x,d=2)=>x==null?'–':x.toFixed(d), n=x=>x.toLocaleString('en-US'), sg=x=>x==null?'–':(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(2);
+const FEW=30;  // results from fewer answers than this are not shown: they mean nothing yet
+const ICON={complete:'✓',running:'●',waiting:'○',queued:'○','not planned':'–'};
+const LABEL={complete:'Complete',running:'Running',waiting:'Waiting','not planned':'Not planned'};
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function split(s){s=Math.max(0,Math.floor(s));return {d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
+function dur(s){const p=split(s),o=[];if(p.d)o.push(p.d+' d');if(p.d||p.h)o.push(p.h+' h');
+  o.push((o.length?String(p.m).padStart(2,'0'):p.m)+' min');o.push(String(p.s).padStart(2,'0')+' s');return o.join(' ');}
+const when=ms=>new Date(ms).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let loaded=0, clock=null, seen=new Map(), widths=[];
+
+function second(){
+  const now=new Date();
+  $('clock').textContent=now.toLocaleTimeString('en-GB');
+  $('date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  if(!loaded) return;
+  const gone=(Date.now()-loaded)/1000;
+  if(clock&&clock.secs!=null){const p=split(clock.secs-gone);
+    $('sd').textContent=p.d; $('sh').textContent=String(p.h).padStart(2,'0');
+    $('sm').textContent=String(p.m).padStart(2,'0'); $('ss').textContent=String(p.s).padStart(2,'0');}
+  document.querySelectorAll('.cd').forEach(el=>{const left=el.dataset.secs-gone; el.textContent=left>0?dur(left):'due now';});
+  document.querySelectorAll('.tb i').forEach(el=>{const t=+el.dataset.total, e=+el.dataset.elapsed+gone;
+    el.style.width=Math.min(100,100*e/t)+'%';});
+}
+
+function render(d){
+  loaded=Date.now(); clock=d.clock;
+  const t=d.totals, k=d.kaggle, pct=t.answers_planned?100*t.answers/t.answers_planned:0;
+  const busy=k.kernels.some(x=>x.status=='running')||d.models.some(m=>m.runner&&m.runner.state=='answering');
+  $('ring').className='ring'+(busy?'':' idle');
+  $('arc').style.strokeDashoffset=326.73*(1-pct/100);
+  $('pct').textContent=pct.toFixed(1)+'%';
+  if(clock.secs==null){ ['sd','sh','sm','ss'].forEach(i=>$(i).textContent='–');
+    $('bigd').textContent=clock.parts.length?'No estimate yet: no answers arrived in the last 24 hours.':'Nothing is left to answer.'; }
+  else $('bigd').innerHTML=`Expected to finish about <b>${esc(when(loaded+clock.secs*1000))}</b>. The last part to finish is <b>${esc(clock.by)}</b>.`+
+    (clock.unknown.length?` No estimate for: ${esc(clock.unknown.join(', '))} (no answers in the last 24 hours).`:'');
+  $('tiles').innerHTML=
+   `<div class="tile"><div class="k">Answers collected (planned tests)</div><div class="v">${n(t.answers)} of ${n(t.answers_planned)}</div><div class="d">${pct.toFixed(1)}%</div></div>`+
+   `<div class="tile"><div class="k">Tests complete</div><div class="v">${t.tests_complete} of ${t.tests}</div><div class="d">a test is one model, question set and prompt</div></div>`+
+   `<div class="tile"><div class="k">Kaggle kernels not yet collected</div><div class="v">${k.kernels.length}</div><div class="d">Kaggle asked at ${esc(k.asked||'–')}; last collected ${esc(k.checked||'–')}</div></div>`+
+   `<div class="tile"><div class="k">Kaggle GPU hours used or reserved</div><div class="v">${f(k.gpu_used)} of ${k.gpu_approved}</div><div class="d">limit approved by the author</div></div>`;
+
+  let p='<tr><th>Part</th><th class="l">Where</th><th>Questions still to answer</th><th>Answers in the last 24 hours</th><th>Time needed</th><th>Expected end</th></tr>';
+  for(const x of clock.parts){
+    p+=`<tr><td>${esc(x.name)}</td><td class="l">${esc(x.where)}${x.state?': '+esc(x.state):''}</td><td>${n(x.left)}</td><td>${x.kind=='pace'?n(x.day):'–'}</td>`+
+       (x.secs==null?'<td>no estimate</td><td>–</td>':`<td>${x.kind=='limit'?'at most ':'about '}<span class="cd" data-secs="${x.secs}"></span></td><td>${esc(when(loaded+x.secs*1000))}</td>`)+'</tr>'+
+       (x.note?`<tr><td></td><td class="l w" colspan="5">${esc(x.note)}</td></tr>`:'');
+  }
+  $('t0').innerHTML=clock.parts.length?p:'<tr><td class="l">Nothing is left to answer.</td></tr>';
+
+  let h='<tr><th>Question set</th><th class="l">Prompt</th><th class="l">Answers</th><th class="l">Status</th><th>Accuracy</th><th>Mean stated confidence</th><th>Confidence minus accuracy</th><th>ECE</th><th>AUROC</th><th>Said “I don’t know”</th><th>Replies not readable</th><th>Last answer</th></tr>';
+  for(const m of d.models){
+    h+=`<tr class="model"><td colspan="12">${esc(m.name)}<span>${esc(m.where)}${m.runner?': '+esc(m.runner.state):''}</span></td></tr>`;
+    for(const r of m.rows){
+      const w=100*r.n/r.total, wh=100*r.held/r.total, cls=r.status.replace(' ','');
+      const tip=`${n(r.n)} of ${n(r.total)} answered`+(r.held?`, ${n(r.held)} inside running Kaggle kernels`:'')+
+        (r.repeat?`; ${n(r.repeat)} of the answers came from Kaggle CPU and are asked again on GPU`:'');
+      h+=`<tr class="${r.n<r.total?'partial':''}" title="${esc(tip)}"><td>${esc(r.set)}</td><td class="l">${esc(r.prompt)}</td>`+
+         `<td class="l"><span class="meter${r.status=='running'?' run':''}"><i data-w="${w}"></i><i class="h" data-w="${wh}"></i></span>${n(r.n)} / ${n(r.total)}</td>`+
+         `<td class="l"><span class="st ${cls}"><span class="dot">${ICON[r.status]}</span><b>${LABEL[r.status]}</b></span></td>`+
+         (r.n>=FEW?`<td class="num">${f(r.accuracy)}%</td><td class="num">${r.confidence==null?'–':f(r.confidence)+'%'}</td><td class="num">${sg(r.over)}</td><td class="num">${f(r.ece)}</td><td class="num">${f(r.auroc,3)}</td><td class="num">${r.abstained==null?'':f(r.abstained)+'%'}</td><td class="num">${r.parse_failures}</td><td class="num">${esc(r.last||'–')}</td>`
+              :`<td class="num" colspan="5" style="text-align:center">${r.n?'too few answers to show':'–'}</td><td></td><td class="num">${r.n?r.parse_failures:'–'}</td><td class="num">${esc(r.last||'–')}</td>`)+'</tr>';
+    }
+  }
+  $('t1').innerHTML=h;
+  let g='<tr><th>Model</th><th class="l">Questions answered in both languages</th><th class="l">Status</th><th>Accuracy, English</th><th>Accuracy, Bangla</th><th>Difference</th><th>Stated confidence, English</th><th>Stated confidence, Bangla</th><th>Difference</th></tr>';
+  for(const x of d.gaps){
+    const w=100*x.n/x.total, st=x.complete?'complete':(x.n?'running':'waiting');
+    g+=`<tr class="${x.complete?'':'partial'}"><td>${esc(x.name)}</td><td class="l"><span class="meter"><i data-w="${w}"></i></span>${n(x.n)} / ${n(x.total)}</td>`+
+       `<td class="l"><span class="st ${x.complete?'complete':'waiting'}"><span class="dot">${ICON[st]}</span><b>${x.complete?'Complete':(x.n?'Partial':'Waiting')}</b></span></td>`+
+       (x.n>=FEW?`<td class="num">${f(x.acc_en)}%</td><td class="num">${f(x.acc_bn)}%</td><td class="num">${sg(x.acc_bn-x.acc_en)}</td><td class="num">${f(x.conf_en)}%</td><td class="num">${f(x.conf_bn)}%</td><td class="num">${x.conf_en==null?'–':sg(x.conf_bn-x.conf_en)}</td>`:`<td class="num" colspan="6" style="text-align:center">${x.n?'too few answers to show':'–'}</td>`)+'</tr>';
+  }
+  $('t2').innerHTML=g;
+
+  let r='';
+  for(const x of k.kernels){
+    const kind=`Kaggle ${x.gpu?'GPU':'CPU'} kernel, ${n(x.questions)} questions, pushed ${esc(x.started||'–')}`;
+    if(x.status=='running'&&x.end_ts){
+      const total=x.limit_h*3600, el=d.now-x.running_since;
+      r+=`<li><span class="st running"><span class="dot">●</span><b>${esc(x.slug)}</b></span>: ${kind}. Running; stops within <span class="cd" data-secs="${x.end_ts-d.now}"></span> at the latest (time limit ${f(x.limit_h,1)} h).`+
+         `<span class="tb run" title="Share of the time limit used"><i data-total="${total}" data-elapsed="${el}" style="width:${Math.min(100,100*el/total)}%"></i></span></li>`;
+    } else if(x.status=='queued'){
+      r+=`<li><span class="st queued"><span class="dot">○</span><b>${esc(x.slug)}</b></span>: ${kind}. Waiting in Kaggle's queue; it needs up to ${f(x.limit_h,1)} h once it starts.</li>`;
+    } else {
+      r+=`<li><span class="st ${x.status=='complete'?'complete':'waiting'}"><span class="dot">${x.status=='complete'?'✓':'○'}</span><b>${esc(x.slug)}</b></span>: ${kind}. ${x.status=='complete'?'Ended; its answers appear here when it is collected.':esc(x.status||'status unknown')+' when Kaggle was last asked.'}</li>`;
+    }
+  }
+  for(const m of d.models) if(m.runner){ const on=m.runner.state=='answering';
+    r+=`<li><span class="st ${on?'running':'waiting'}"><span class="dot">${on?'●':'○'}</span><b>${esc(m.name)}</b></span>: API runner on the laptop, ${esc(m.runner.state)} (last activity ${esc(m.runner.last||'–')}).</li>`; }
+  $('running').innerHTML=r||'<li>Nothing is running.</li>';
+
+  // motion: bars grow from their last width, and a cell whose text changed is highlighted for a moment
+  const bars=[...document.querySelectorAll('.meter i')];
+  bars.forEach((el,i)=>{el.style.transition='none'; el.style.width=(widths[i]??0)+'%';});
+  void document.body.offsetWidth;
+  bars.forEach((el,i)=>{el.style.transition=''; el.style.width=el.dataset.w+'%'; widths[i]=el.dataset.w;});
+  const first=seen.size==0;
+  document.querySelectorAll('#t1 tr, #t2 tr').forEach((tr,i)=>[...tr.children].forEach((td,j)=>{
+    const key=tr.parentNode.parentNode.id+i+':'+j, v=td.textContent;
+    if(!first&&seen.has(key)&&seen.get(key)!==v&&tr.className!='model') td.classList.add('chg');
+    seen.set(key,v); }));
+  const rf=$('rf'); rf.style.animation='none'; void rf.offsetWidth; rf.style.animation='fill 30s linear forwards';
+  $('stamp').textContent=`Updated ${d.generated}. This page refreshes every 30 seconds.`;
+  $('stamp').className='';
+  second();
+}
+async function tick(){
+  try{ const r=await fetch('data.json',{cache:'no-store'}); if(!r.ok) throw new Error(r.status); render(await r.json()); }
+  catch(e){ const s=$('stamp'); s.className='stale'; $('ring').className='ring idle';
+    s.textContent='No connection to the table program: the numbers below are no longer updating. It stops when the laptop restarts; start it again with: python -I scripts\\live_table.py (from the code folder).'; }
+}
+document.querySelectorAll('#theme .sw').forEach(function(b){b.onclick=function(){bmcTheme.set('bmc_accent',b.dataset.accent)}});
+document.querySelectorAll('#theme .mode button').forEach(function(b){b.onclick=function(){bmcTheme.set('bmc_mode',b.dataset.mode)}});
+bmcTheme.apply();
+second(); setInterval(second,1000); tick(); setInterval(tick,30000);
+</script></body></html>

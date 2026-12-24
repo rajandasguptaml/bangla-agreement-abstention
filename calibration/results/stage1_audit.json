@@ -1,0 +1,110 @@
+{
+ "source": "data/processed/stage1_report.json and analysis_sets.json",
+ "dataset_repo": "ajwad-abrar/BanglaMedQA",
+ "dataset_revision": "be74a664ce11fe1964f47c8fc340d887e33c7716",
+ "banglamedqa": {
+  "raw_rows": 994,
+  "distinct_items_question_plus_options": 691,
+  "rows_scorable_duplicates_kept": 982,
+  "rows_usable_scorable_and_deduplicated": 684,
+  "flag_counts": {
+   "duplicate_of_earlier_row": 303,
+   "explanation_missing": 13,
+   "gold_missing": 2,
+   "gold_not_single_letter": 9,
+   "identical_options": 1
+  },
+  "gold_distribution_usable": {
+   "A": 143,
+   "B": 184,
+   "C": 201,
+   "D": 156
+  },
+  "flagged_ids_blocking": {
+   "bmq-0019": [
+    "gold_not_single_letter"
+   ],
+   "bmq-0072": [
+    "gold_not_single_letter"
+   ],
+   "bmq-0240": [
+    "gold_not_single_letter"
+   ],
+   "bmq-0308": [
+    "gold_missing"
+   ],
+   "bmq-0310": [
+    "gold_missing"
+   ],
+   "bmq-0420": [
+    "gold_not_single_letter"
+   ],
+   "bmq-0493": [
+    "gold_not_single_letter"
+   ],
+   "bmq-0665": [
+    "identical_options"
+   ],
+   "bmq-0813": [
+    "gold_not_single_letter"
+   ],
+   "bmq-0866": [
+    "gold_not_single_letter"
+   ],
+   "bmq-0913": [
+    "gold_not_single_letter"
+   ],
+   "bmq-0966": [
+    "gold_not_single_letter"
+   ]
+  }
+ },
+ "banglammedbench": {
+  "raw_file_rows": 2005,
+  "embedded_header_csv_row": 996,
+  "rows_before_embedded_header_copy_of_banglamedqa": 994,
+  "raw_rows": 1010,
+  "distinct_items_question_plus_options": 1010,
+  "rows_scorable_duplicates_kept": 1004,
+  "rows_usable_scorable_and_deduplicated": 1004,
+  "flag_counts": {
+   "empty_option": 5,
+   "explanation_missing": 2,
+   "gold_missing": 1
+  },
+  "gold_distribution_usable": {
+   "A": 236,
+   "B": 247,
+   "C": 255,
+   "D": 266
+  },
+  "flagged_ids_blocking": {
+   "bmm-0012": [
+    "gold_missing"
+   ],
+   "bmm-0256": [
+    "empty_option"
+   ],
+   "bmm-0366": [
+    "empty_option"
+   ],
+   "bmm-0543": [
+    "empty_option"
+   ],
+   "bmm-0712": [
+    "empty_option"
+   ],
+   "bmm-0958": [
+    "empty_option"
+   ]
+  }
+ },
+ "analysis_set_sizes": {
+  "banglamedqa_main": 684,
+  "banglamedqa_scorable_with_repeats": 982,
+  "banglammedbench_main": 1001,
+  "paired_bn_en": 1001,
+  "pilot_banglamedqa_100": 100,
+  "pilot_paired_50": 50
+ }
+}

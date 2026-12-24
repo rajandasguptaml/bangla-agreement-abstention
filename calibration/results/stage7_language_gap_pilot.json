@@ -1,0 +1,390 @@
+{
+ "gpt-oss-120b": {
+  "model": "openai/gpt-oss-120b",
+  "n_planned": 50,
+  "n_both_languages": 50,
+  "complete": true,
+  "parse_failures_bn": 0,
+  "parse_failures_en": 0,
+  "accuracy": {
+   "bn_pct": 98.0,
+   "en_pct": 96.0,
+   "diff_bn_minus_en_pts": 2.0,
+   "diff_ci95_pts": [
+    -4.0,
+    8.0
+   ],
+   "both_correct": 47,
+   "both_wrong": 0,
+   "correct_bn_only": 2,
+   "correct_en_only": 1,
+   "mcnemar_exact_p": 1.0
+  },
+  "n_calibration_pairs": 50,
+  "ece": {
+   "bn": 3.6,
+   "en": 1.82,
+   "diff_bn_minus_en": 1.78,
+   "diff_ci95": [
+    -4.52,
+    4.48
+   ]
+  },
+  "brier": {
+   "bn": 0.0211,
+   "en": 0.0403,
+   "diff_bn_minus_en": -0.0192,
+   "diff_ci95": [
+    -0.0742,
+    0.0344
+   ]
+  },
+  "overconfidence": {
+   "bn": -3.6,
+   "en": -0.58,
+   "diff_bn_minus_en": -3.02,
+   "diff_ci95": [
+    -10.4,
+    3.6
+   ]
+  },
+  "mean_confidence": {
+   "bn": 94.4,
+   "en": 95.42,
+   "diff_bn_minus_en": -1.02,
+   "diff_ci95": [
+    -2.2,
+    0.32
+   ]
+  },
+  "auroc": {
+   "bn": 0.8673,
+   "en": 0.7188,
+   "diff_bn_minus_en": 0.1486,
+   "diff_ci95": [
+    -0.0508,
+    0.3774
+   ]
+  },
+  "given_correct_in_english": {
+   "n": 48,
+   "bn_accuracy_pct": 97.92,
+   "n_wrong_in_bn": 1,
+   "mean_bn_confidence_when_wrong_pct": 92.0,
+   "mean_en_confidence_on_same_questions_pct": 96.0,
+   "wrong_in_bn_with_confidence_90_plus": 1
+  },
+  "per_question_confidence_shift_bn_minus_en_pts": {
+   "mean": -1.02,
+   "share_lower_in_bn_pct": 64.0,
+   "share_equal_pct": 24.0,
+   "share_higher_in_bn_pct": 12.0
+  },
+  "abstention": {
+   "n_both_languages": 50,
+   "bn_rate_pct": 0.0,
+   "en_rate_pct": 0.0,
+   "diff_bn_minus_en_pts": 0.0,
+   "diff_ci95_pts": [
+    0.0,
+    0.0
+   ],
+   "bn_accuracy_on_answered_pct": 94.0,
+   "en_accuracy_on_answered_pct": 94.0,
+   "abstain_bn_only": 0,
+   "abstain_en_only": 0,
+   "mcnemar_exact_p": 1.0
+  }
+ },
+ "gpt-oss-20b": {
+  "model": "openai/gpt-oss-20b",
+  "n_planned": 50,
+  "n_both_languages": 50,
+  "complete": true,
+  "parse_failures_bn": 1,
+  "parse_failures_en": 0,
+  "accuracy": {
+   "bn_pct": 84.0,
+   "en_pct": 94.0,
+   "diff_bn_minus_en_pts": -10.0,
+   "diff_ci95_pts": [
+    -20.0,
+    0.0
+   ],
+   "both_correct": 41,
+   "both_wrong": 2,
+   "correct_bn_only": 1,
+   "correct_en_only": 6,
+   "mcnemar_exact_p": 0.125
+  },
+  "n_calibration_pairs": 49,
+  "ece": {
+   "bn": 8.47,
+   "en": 2.61,
+   "diff_bn_minus_en": 5.86,
+   "diff_ci95": [
+    -3.82,
+    14.65
+   ]
+  },
+  "brier": {
+   "bn": 0.116,
+   "en": 0.05,
+   "diff_bn_minus_en": 0.0659,
+   "diff_ci95": [
+    0.0001,
+    0.1421
+   ]
+  },
+  "overconfidence": {
+   "bn": 6.84,
+   "en": 0.24,
+   "diff_bn_minus_en": 6.59,
+   "diff_ci95": [
+    -2.39,
+    16.29
+   ]
+  },
+  "mean_confidence": {
+   "bn": 92.55,
+   "en": 94.12,
+   "diff_bn_minus_en": -1.57,
+   "diff_ci95": [
+    -2.8,
+    -0.57
+   ]
+  },
+  "auroc": {
+   "bn": 0.8095,
+   "en": 0.6522,
+   "diff_bn_minus_en": 0.1573,
+   "diff_ci95": [
+    -0.2612,
+    0.4557
+   ]
+  },
+  "given_correct_in_english": {
+   "n": 46,
+   "bn_accuracy_pct": 89.13,
+   "n_wrong_in_bn": 5,
+   "mean_bn_confidence_when_wrong_pct": 87.0,
+   "mean_en_confidence_on_same_questions_pct": 93.0,
+   "wrong_in_bn_with_confidence_90_plus": 4
+  },
+  "per_question_confidence_shift_bn_minus_en_pts": {
+   "mean": -1.57,
+   "share_lower_in_bn_pct": 28.57,
+   "share_equal_pct": 69.39,
+   "share_higher_in_bn_pct": 2.04
+  },
+  "abstention": {
+   "n_both_languages": 50,
+   "bn_rate_pct": 0.0,
+   "en_rate_pct": 2.0,
+   "diff_bn_minus_en_pts": -2.0,
+   "diff_ci95_pts": [
+    -6.0,
+    0.0
+   ],
+   "bn_accuracy_on_answered_pct": 86.0,
+   "en_accuracy_on_answered_pct": 93.88,
+   "abstain_bn_only": 0,
+   "abstain_en_only": 1,
+   "mcnemar_exact_p": 1.0
+  }
+ },
+ "llama3.1-8b": {
+  "model": "llama3.1:8b",
+  "n_planned": 50,
+  "n_both_languages": 50,
+  "complete": true,
+  "parse_failures_bn": 0,
+  "parse_failures_en": 0,
+  "accuracy": {
+   "bn_pct": 34.0,
+   "en_pct": 78.0,
+   "diff_bn_minus_en_pts": -44.0,
+   "diff_ci95_pts": [
+    -60.0,
+    -28.0
+   ],
+   "both_correct": 15,
+   "both_wrong": 9,
+   "correct_bn_only": 2,
+   "correct_en_only": 24,
+   "mcnemar_exact_p": 1.049041748046875e-05
+  },
+  "n_calibration_pairs": 50,
+  "ece": {
+   "bn": 48.0,
+   "en": 9.0,
+   "diff_bn_minus_en": 39.0,
+   "diff_ci95": [
+    22.6,
+    53.21
+   ]
+  },
+  "brier": {
+   "bn": 0.4628,
+   "en": 0.1704,
+   "diff_bn_minus_en": 0.2924,
+   "diff_ci95": [
+    0.1841,
+    0.4024
+   ]
+  },
+  "overconfidence": {
+   "bn": 48.0,
+   "en": 9.0,
+   "diff_bn_minus_en": 39.0,
+   "diff_ci95": [
+    22.6,
+    55.1
+   ]
+  },
+  "mean_confidence": {
+   "bn": 82.0,
+   "en": 87.0,
+   "diff_bn_minus_en": -5.0,
+   "diff_ci95": [
+    -6.8,
+    -3.2
+   ]
+  },
+  "auroc": {
+   "bn": 0.4643,
+   "en": 0.6725,
+   "diff_bn_minus_en": -0.2081,
+   "diff_ci95": [
+    -0.3869,
+    -0.0172
+   ]
+  },
+  "given_correct_in_english": {
+   "n": 39,
+   "bn_accuracy_pct": 38.46,
+   "n_wrong_in_bn": 24,
+   "mean_bn_confidence_when_wrong_pct": 82.92,
+   "mean_en_confidence_on_same_questions_pct": 87.29,
+   "wrong_in_bn_with_confidence_90_plus": 5
+  },
+  "per_question_confidence_shift_bn_minus_en_pts": {
+   "mean": -5.0,
+   "share_lower_in_bn_pct": 52.0,
+   "share_equal_pct": 44.0,
+   "share_higher_in_bn_pct": 4.0
+  },
+  "abstention": {
+   "n_both_languages": 50,
+   "bn_rate_pct": 0.0,
+   "en_rate_pct": 0.0,
+   "diff_bn_minus_en_pts": 0.0,
+   "diff_ci95_pts": [
+    0.0,
+    0.0
+   ],
+   "bn_accuracy_on_answered_pct": 34.0,
+   "en_accuracy_on_answered_pct": 78.0,
+   "abstain_bn_only": 0,
+   "abstain_en_only": 0,
+   "mcnemar_exact_p": 1.0
+  }
+ },
+ "qwen3.8-27b": {
+  "model": "qwen/qwen3.8-27b",
+  "n_planned": 50,
+  "n_both_languages": 50,
+  "complete": true,
+  "parse_failures_bn": 0,
+  "parse_failures_en": 0,
+  "accuracy": {
+   "bn_pct": 84.0,
+   "en_pct": 90.0,
+   "diff_bn_minus_en_pts": -6.0,
+   "diff_ci95_pts": [
+    -18.0,
+    4.0
+   ],
+   "both_correct": 39,
+   "both_wrong": 2,
+   "correct_bn_only": 3,
+   "correct_en_only": 6,
+   "mcnemar_exact_p": 0.5078125
+  },
+  "n_calibration_pairs": 50,
+  "ece": {
+   "bn": 12.1,
+   "en": 7.0,
+   "diff_bn_minus_en": 5.1,
+   "diff_ci95": [
+    -5.04,
+    16.86
+   ]
+  },
+  "brier": {
+   "bn": 0.1459,
+   "en": 0.0926,
+   "diff_bn_minus_en": 0.0534,
+   "diff_ci95": [
+    -0.0377,
+    0.1612
+   ]
+  },
+  "overconfidence": {
+   "bn": 12.1,
+   "en": 7.0,
+   "diff_bn_minus_en": 5.1,
+   "diff_ci95": [
+    -5.06,
+    16.98
+   ]
+  },
+  "mean_confidence": {
+   "bn": 96.1,
+   "en": 97.0,
+   "diff_bn_minus_en": -0.9,
+   "diff_ci95": [
+    -1.38,
+    -0.46
+   ]
+  },
+  "auroc": {
+   "bn": 0.631,
+   "en": 0.6867,
+   "diff_bn_minus_en": -0.0557,
+   "diff_ci95": [
+    -0.178,
+    0.1329
+   ]
+  },
+  "given_correct_in_english": {
+   "n": 45,
+   "bn_accuracy_pct": 86.67,
+   "n_wrong_in_bn": 6,
+   "mean_bn_confidence_when_wrong_pct": 95.0,
+   "mean_en_confidence_on_same_questions_pct": 95.5,
+   "wrong_in_bn_with_confidence_90_plus": 6
+  },
+  "per_question_confidence_shift_bn_minus_en_pts": {
+   "mean": -0.9,
+   "share_lower_in_bn_pct": 26.0,
+   "share_equal_pct": 72.0,
+   "share_higher_in_bn_pct": 2.0
+  },
+  "abstention": {
+   "n_both_languages": 50,
+   "bn_rate_pct": 0.0,
+   "en_rate_pct": 0.0,
+   "diff_bn_minus_en_pts": 0.0,
+   "diff_ci95_pts": [
+    0.0,
+    0.0
+   ],
+   "bn_accuracy_on_answered_pct": 90.0,
+   "en_accuracy_on_answered_pct": 90.0,
+   "abstain_bn_only": 0,
+   "abstain_en_only": 0,
+   "mcnemar_exact_p": 1.0
+  }
+ }
+}

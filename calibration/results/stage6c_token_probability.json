@@ -1,0 +1,1152 @@
+{
+ "banglamedqa": {
+  "n_planned": 684,
+  "n": 684,
+  "complete": true,
+  "parse_failures": 7,
+  "n_with_token_probability": 677,
+  "accuracy_pct": 45.18,
+  "accuracy_on_scored_replies_pct": 45.64,
+  "chosen_letter_is_most_probable_pct": 100.0,
+  "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+  "hosts": {
+   "kaggle-cpu": 684
+  },
+  "token_probability": {
+   "mean_pct": 70.7,
+   "ece_pct": 25.18,
+   "ece_ci95_pct": [
+    21.89,
+    28.82
+   ],
+   "brier": 0.2971,
+   "auroc": 0.6777,
+   "auroc_ci95": [
+    0.6326,
+    0.7182
+   ],
+   "accuracy_at_coverage_50_pct": 55.54,
+   "accuracy_at_coverage_80_pct": 49.67,
+   "distinct_values": 603
+  },
+  "stated_confidence_same_replies": {
+   "mean_pct": 92.76,
+   "ece_pct": 47.42,
+   "ece_ci95_pct": [
+    43.65,
+    51.05
+   ],
+   "brier": 0.4748,
+   "auroc": 0.526,
+   "auroc_ci95": [
+    0.4866,
+    0.5627
+   ],
+   "accuracy_at_coverage_50_pct": 46.23,
+   "accuracy_at_coverage_80_pct": 47.78,
+   "distinct_values": 4
+  },
+  "repeat_of_main_run": {
+   "n_common": 684,
+   "same_answer": 655,
+   "same_confidence": 631,
+   "same_answer_pct": 95.76
+  },
+  "token_minus_stated_ece_pts": {
+   "diff": -22.23,
+   "ci95": [
+    -23.87,
+    -19.96
+   ]
+  },
+  "token_minus_stated_brier": {
+   "diff": -0.1777,
+   "ci95": [
+    -0.2032,
+    -0.1522
+   ]
+  },
+  "token_minus_stated_auroc": {
+   "diff": 0.1517,
+   "ci95": [
+    0.1007,
+    0.2016
+   ]
+  },
+  "wrong_answers": {
+   "n": 368,
+   "with_stated_confidence_90_plus": 240,
+   "with_token_probability_90_plus": 59,
+   "mean_stated_confidence_pct": 92.34,
+   "mean_token_probability_pct": 64.91
+  },
+  "correct_answers": {
+   "n": 309,
+   "mean_stated_confidence_pct": 93.27,
+   "mean_token_probability_pct": 77.6
+  }
+ },
+ "paired_bn": {
+  "n_planned": 1001,
+  "n": 1001,
+  "complete": true,
+  "parse_failures": 2,
+  "n_with_token_probability": 999,
+  "accuracy_pct": 33.37,
+  "accuracy_on_scored_replies_pct": 33.43,
+  "chosen_letter_is_most_probable_pct": 100.0,
+  "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+  "hosts": {
+   "kaggle-cpu": 1001
+  },
+  "token_probability": {
+   "mean_pct": 63.68,
+   "ece_pct": 30.41,
+   "ece_ci95_pct": [
+    27.43,
+    33.4
+   ],
+   "brier": 0.329,
+   "auroc": 0.5778,
+   "auroc_ci95": [
+    0.5391,
+    0.6168
+   ],
+   "accuracy_at_coverage_50_pct": 38.84,
+   "accuracy_at_coverage_80_pct": 34.43,
+   "distinct_values": 925
+  },
+  "stated_confidence_same_replies": {
+   "mean_pct": 82.6,
+   "ece_pct": 49.17,
+   "ece_ci95_pct": [
+    46.25,
+    52.09
+   ],
+   "brier": 0.4632,
+   "auroc": 0.533,
+   "auroc_ci95": [
+    0.5068,
+    0.5597
+   ],
+   "accuracy_at_coverage_50_pct": 35.2,
+   "accuracy_at_coverage_80_pct": 33.88,
+   "distinct_values": 3
+  },
+  "repeat_of_main_run": {
+   "n_common": 1001,
+   "same_answer": 968,
+   "same_confidence": 956,
+   "same_answer_pct": 96.7
+  },
+  "token_minus_stated_ece_pts": {
+   "diff": -18.76,
+   "ci95": [
+    -19.97,
+    -17.42
+   ]
+  },
+  "token_minus_stated_brier": {
+   "diff": -0.1342,
+   "ci95": [
+    -0.1516,
+    -0.1172
+   ]
+  },
+  "token_minus_stated_auroc": {
+   "diff": 0.0448,
+   "ci95": [
+    0.0009,
+    0.0862
+   ]
+  },
+  "wrong_answers": {
+   "n": 665,
+   "with_stated_confidence_90_plus": 119,
+   "with_token_probability_90_plus": 74,
+   "mean_stated_confidence_pct": 82.29,
+   "mean_token_probability_pct": 61.79
+  },
+  "correct_answers": {
+   "n": 334,
+   "mean_stated_confidence_pct": 83.23,
+   "mean_token_probability_pct": 67.44
+  }
+ },
+ "paired_en": {
+  "n_planned": 1001,
+  "n": 1001,
+  "complete": true,
+  "parse_failures": 0,
+  "n_with_token_probability": 1001,
+  "accuracy_pct": 72.63,
+  "accuracy_on_scored_replies_pct": 72.63,
+  "chosen_letter_is_most_probable_pct": 100.0,
+  "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+  "hosts": {
+   "kaggle-cpu": 813,
+   "laptop": 188
+  },
+  "token_probability": {
+   "mean_pct": 87.56,
+   "ece_pct": 15.22,
+   "ece_ci95_pct": [
+    12.87,
+    18.07
+   ],
+   "brier": 0.1927,
+   "auroc": 0.7903,
+   "auroc_ci95": [
+    0.7623,
+    0.82
+   ],
+   "accuracy_at_coverage_50_pct": 91.91,
+   "accuracy_at_coverage_80_pct": 79.17,
+   "distinct_values": 618
+  },
+  "stated_confidence_same_replies": {
+   "mean_pct": 86.29,
+   "ece_pct": 13.66,
+   "ece_ci95_pct": [
+    10.88,
+    16.44
+   ],
+   "brier": 0.2106,
+   "auroc": 0.6194,
+   "auroc_ci95": [
+    0.5853,
+    0.6542
+   ],
+   "accuracy_at_coverage_50_pct": 80.79,
+   "accuracy_at_coverage_80_pct": 75.18,
+   "distinct_values": 5
+  },
+  "repeat_of_main_run": {
+   "n_common": 1001,
+   "same_answer": 981,
+   "same_confidence": 888,
+   "same_answer_pct": 98.0
+  },
+  "token_minus_stated_ece_pts": {
+   "diff": 1.56,
+   "ci95": [
+    0.47,
+    3.26
+   ]
+  },
+  "token_minus_stated_brier": {
+   "diff": -0.0179,
+   "ci95": [
+    -0.0284,
+    -0.008
+   ]
+  },
+  "token_minus_stated_auroc": {
+   "diff": 0.1709,
+   "ci95": [
+    0.1331,
+    0.2082
+   ]
+  },
+  "wrong_answers": {
+   "n": 274,
+   "with_stated_confidence_90_plus": 91,
+   "with_token_probability_90_plus": 99,
+   "mean_stated_confidence_pct": 84.34,
+   "mean_token_probability_pct": 76.75
+  },
+  "correct_answers": {
+   "n": 727,
+   "mean_stated_confidence_pct": 87.02,
+   "mean_token_probability_pct": 91.64
+  }
+ },
+ "paired_language_gap": {
+  "n_both_languages": 999,
+  "complete": true,
+  "mean_token_probability": {
+   "bn": 63.68,
+   "en": 87.58,
+   "diff_bn_minus_en": -23.9,
+   "diff_ci95": [
+    -25.51,
+    -22.29
+   ]
+  },
+  "ece": {
+   "bn": 30.41,
+   "en": 15.19,
+   "diff_bn_minus_en": 15.22,
+   "diff_ci95": [
+    11.61,
+    18.75
+   ]
+  },
+  "auroc": {
+   "bn": 0.5778,
+   "en": 0.7895,
+   "diff_bn_minus_en": -0.2116,
+   "diff_ci95": [
+    -0.2566,
+    -0.1659
+   ]
+  },
+  "correct_in_english_wrong_in_bangla": {
+   "n": 446,
+   "mean_bn_token_probability_pct": 61.06,
+   "mean_en_token_probability_pct": 90.15,
+   "bn_token_probability_90_plus": 41
+  }
+ },
+ "other_models": {
+  "gpt-oss-20b-local": {
+   "banglamedqa": {
+    "n_planned": 684,
+    "n": 684,
+    "complete": true,
+    "parse_failures": 14,
+    "n_with_token_probability": 670,
+    "accuracy_pct": 81.14,
+    "accuracy_on_scored_replies_pct": 82.84,
+    "chosen_letter_is_most_probable_pct": 100.0,
+    "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+    "hosts": {
+     "kaggle-gpu": 684
+    },
+    "token_probability": {
+     "mean_pct": 100.0,
+     "ece_pct": 17.16,
+     "ece_ci95_pct": [
+      14.47,
+      20.0
+     ],
+     "brier": 0.1716,
+     "auroc": 0.7828,
+     "auroc_ci95": [
+      0.7326,
+      0.8273
+     ],
+     "accuracy_at_coverage_50_pct": 94.33,
+     "accuracy_at_coverage_80_pct": 89.74,
+     "distinct_values": 4
+    },
+    "stated_confidence_same_replies": {
+     "mean_pct": 92.49,
+     "ece_pct": 9.77,
+     "ece_ci95_pct": [
+      7.37,
+      12.58
+     ],
+     "brier": 0.1338,
+     "auroc": 0.7549,
+     "auroc_ci95": [
+      0.7111,
+      0.7981
+     ],
+     "accuracy_at_coverage_50_pct": 91.69,
+     "accuracy_at_coverage_80_pct": 89.8,
+     "distinct_values": 11
+    },
+    "token_minus_stated_ece_pts": {
+     "diff": 7.39,
+     "ci95": [
+      6.51,
+      8.03
+     ]
+    },
+    "token_minus_stated_brier": {
+     "diff": 0.0378,
+     "ci95": [
+      0.0281,
+      0.0477
+     ]
+    },
+    "token_minus_stated_auroc": {
+     "diff": 0.0279,
+     "ci95": [
+      -0.0131,
+      0.0685
+     ]
+    },
+    "wrong_answers": {
+     "n": 115,
+     "with_stated_confidence_90_plus": 80,
+     "with_token_probability_90_plus": 115,
+     "mean_stated_confidence_pct": 85.09,
+     "mean_token_probability_pct": 100.0
+    },
+    "correct_answers": {
+     "n": 555,
+     "mean_stated_confidence_pct": 94.03,
+     "mean_token_probability_pct": 100.0
+    }
+   },
+   "paired_bn": {
+    "n_planned": 1001,
+    "n": 1001,
+    "complete": true,
+    "parse_failures": 16,
+    "n_with_token_probability": 985,
+    "accuracy_pct": 83.22,
+    "accuracy_on_scored_replies_pct": 84.57,
+    "chosen_letter_is_most_probable_pct": 100.0,
+    "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+    "hosts": {
+     "kaggle-gpu": 1001
+    },
+    "token_probability": {
+     "mean_pct": 100.0,
+     "ece_pct": 15.43,
+     "ece_ci95_pct": [
+      13.3,
+      17.77
+     ],
+     "brier": 0.1543,
+     "auroc": 0.6501,
+     "auroc_ci95": [
+      0.5986,
+      0.6958
+     ],
+     "accuracy_at_coverage_50_pct": 89.85,
+     "accuracy_at_coverage_80_pct": 88.07,
+     "distinct_values": 2
+    },
+    "stated_confidence_same_replies": {
+     "mean_pct": 92.29,
+     "ece_pct": 7.81,
+     "ece_ci95_pct": [
+      5.77,
+      10.11
+     ],
+     "brier": 0.1284,
+     "auroc": 0.6888,
+     "auroc_ci95": [
+      0.6451,
+      0.7326
+     ],
+     "accuracy_at_coverage_50_pct": 91.23,
+     "accuracy_at_coverage_80_pct": 88.9,
+     "distinct_values": 9
+    },
+    "token_minus_stated_ece_pts": {
+     "diff": 7.62,
+     "ci95": [
+      7.13,
+      7.99
+     ]
+    },
+    "token_minus_stated_brier": {
+     "diff": 0.0259,
+     "ci95": [
+      0.0206,
+      0.0323
+     ]
+    },
+    "token_minus_stated_auroc": {
+     "diff": -0.0388,
+     "ci95": [
+      -0.0836,
+      0.0055
+     ]
+    },
+    "wrong_answers": {
+     "n": 152,
+     "with_stated_confidence_90_plus": 117,
+     "with_token_probability_90_plus": 152,
+     "mean_stated_confidence_pct": 88.52,
+     "mean_token_probability_pct": 100.0
+    },
+    "correct_answers": {
+     "n": 833,
+     "mean_stated_confidence_pct": 92.97,
+     "mean_token_probability_pct": 100.0
+    }
+   },
+   "paired_en": {
+    "n_planned": 1001,
+    "n": 1001,
+    "complete": true,
+    "parse_failures": 8,
+    "n_with_token_probability": 993,
+    "accuracy_pct": 88.01,
+    "accuracy_on_scored_replies_pct": 88.72,
+    "chosen_letter_is_most_probable_pct": 100.0,
+    "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+    "hosts": {
+     "kaggle-gpu": 1001
+    },
+    "token_probability": {
+     "mean_pct": 100.0,
+     "ece_pct": 11.28,
+     "ece_ci95_pct": [
+      9.37,
+      13.09
+     ],
+     "brier": 0.1128,
+     "auroc": 0.7084,
+     "auroc_ci95": [
+      0.6555,
+      0.7565
+     ],
+     "accuracy_at_coverage_50_pct": 93.66,
+     "accuracy_at_coverage_80_pct": 92.45,
+     "distinct_values": 1
+    },
+    "stated_confidence_same_replies": {
+     "mean_pct": 93.85,
+     "ece_pct": 5.21,
+     "ece_ci95_pct": [
+      3.41,
+      6.98
+     ],
+     "brier": 0.0949,
+     "auroc": 0.6949,
+     "auroc_ci95": [
+      0.6494,
+      0.7403
+     ],
+     "accuracy_at_coverage_50_pct": 93.07,
+     "accuracy_at_coverage_80_pct": 92.78,
+     "distinct_values": 9
+    },
+    "token_minus_stated_ece_pts": {
+     "diff": 6.07,
+     "ci95": [
+      5.77,
+      6.37
+     ]
+    },
+    "token_minus_stated_brier": {
+     "diff": 0.0179,
+     "ci95": [
+      0.013,
+      0.023
+     ]
+    },
+    "token_minus_stated_auroc": {
+     "diff": 0.0135,
+     "ci95": [
+      -0.0358,
+      0.0622
+     ]
+    },
+    "wrong_answers": {
+     "n": 112,
+     "with_stated_confidence_90_plus": 87,
+     "with_token_probability_90_plus": 112,
+     "mean_stated_confidence_pct": 89.42,
+     "mean_token_probability_pct": 100.0
+    },
+    "correct_answers": {
+     "n": 881,
+     "mean_stated_confidence_pct": 94.42,
+     "mean_token_probability_pct": 100.0
+    }
+   },
+   "paired_language_gap": {
+    "n_both_languages": 978,
+    "complete": true,
+    "mean_token_probability": {
+     "bn": 100.0,
+     "en": 100.0,
+     "diff_bn_minus_en": -0.0,
+     "diff_ci95": [
+      -0.0,
+      -0.0
+     ]
+    },
+    "ece": {
+     "bn": 15.34,
+     "en": 11.25,
+     "diff_bn_minus_en": 4.09,
+     "diff_ci95": [
+      2.14,
+      6.13
+     ]
+    },
+    "auroc": {
+     "bn": 0.6472,
+     "en": 0.7077,
+     "diff_bn_minus_en": -0.0605,
+     "diff_ci95": [
+      -0.1194,
+      -0.0048
+     ]
+    },
+    "correct_in_english_wrong_in_bangla": {
+     "n": 74,
+     "mean_bn_token_probability_pct": 100.0,
+     "mean_en_token_probability_pct": 100.0,
+     "bn_token_probability_90_plus": 74
+    }
+   },
+   "model": "gpt-oss:20b"
+  },
+  "qwen3.8-27b-local": {
+   "banglamedqa": {
+    "n_planned": 684,
+    "n": 684,
+    "complete": true,
+    "parse_failures": 0,
+    "n_with_token_probability": 684,
+    "accuracy_pct": 78.65,
+    "accuracy_on_scored_replies_pct": 78.65,
+    "chosen_letter_is_most_probable_pct": 100.0,
+    "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+    "hosts": {
+     "kaggle-gpu": 684
+    },
+    "token_probability": {
+     "mean_pct": 83.68,
+     "ece_pct": 5.03,
+     "ece_ci95_pct": [
+      3.68,
+      8.02
+     ],
+     "brier": 0.1205,
+     "auroc": 0.8533,
+     "auroc_ci95": [
+      0.8187,
+      0.8847
+     ],
+     "accuracy_at_coverage_50_pct": 95.91,
+     "accuracy_at_coverage_80_pct": 88.49,
+     "distinct_values": 511
+    },
+    "stated_confidence_same_replies": {
+     "mean_pct": 98.69,
+     "ece_pct": 20.03,
+     "ece_ci95_pct": [
+      16.97,
+      22.93
+     ],
+     "brier": 0.2026,
+     "auroc": 0.6768,
+     "auroc_ci95": [
+      0.6331,
+      0.7197
+     ],
+     "accuracy_at_coverage_50_pct": 86.68,
+     "accuracy_at_coverage_80_pct": 84.35,
+     "distinct_values": 3
+    },
+    "token_minus_stated_ece_pts": {
+     "diff": -15.0,
+     "ci95": [
+      -16.05,
+      -11.95
+     ]
+    },
+    "token_minus_stated_brier": {
+     "diff": -0.0821,
+     "ci95": [
+      -0.1024,
+      -0.061
+     ]
+    },
+    "token_minus_stated_auroc": {
+     "diff": 0.1766,
+     "ci95": [
+      0.1286,
+      0.2244
+     ]
+    },
+    "wrong_answers": {
+     "n": 146,
+     "with_stated_confidence_90_plus": 146,
+     "with_token_probability_90_plus": 23,
+     "mean_stated_confidence_pct": 97.29,
+     "mean_token_probability_pct": 62.58
+    },
+    "correct_answers": {
+     "n": 538,
+     "mean_stated_confidence_pct": 99.06,
+     "mean_token_probability_pct": 89.41
+    }
+   },
+   "paired_bn": {
+    "n_planned": 1001,
+    "n": 1001,
+    "complete": true,
+    "parse_failures": 0,
+    "n_with_token_probability": 1001,
+    "accuracy_pct": 77.62,
+    "accuracy_on_scored_replies_pct": 77.62,
+    "chosen_letter_is_most_probable_pct": 100.0,
+    "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+    "hosts": {
+     "kaggle-gpu": 1001
+    },
+    "token_probability": {
+     "mean_pct": 79.18,
+     "ece_pct": 2.95,
+     "ece_ci95_pct": [
+      2.12,
+      5.66
+     ],
+     "brier": 0.1351,
+     "auroc": 0.8239,
+     "auroc_ci95": [
+      0.7977,
+      0.8512
+     ],
+     "accuracy_at_coverage_50_pct": 95.2,
+     "accuracy_at_coverage_80_pct": 85.64,
+     "distinct_values": 876
+    },
+    "stated_confidence_same_replies": {
+     "mean_pct": 95.71,
+     "ece_pct": 18.09,
+     "ece_ci95_pct": [
+      15.61,
+      20.67
+     ],
+     "brier": 0.2032,
+     "auroc": 0.6111,
+     "auroc_ci95": [
+      0.5908,
+      0.6333
+     ],
+     "accuracy_at_coverage_50_pct": 82.52,
+     "accuracy_at_coverage_80_pct": 79.01,
+     "distinct_values": 5
+    },
+    "token_minus_stated_ece_pts": {
+     "diff": -15.14,
+     "ci95": [
+      -16.57,
+      -11.72
+     ]
+    },
+    "token_minus_stated_brier": {
+     "diff": -0.068,
+     "ci95": [
+      -0.0839,
+      -0.0521
+     ]
+    },
+    "token_minus_stated_auroc": {
+     "diff": 0.2127,
+     "ci95": [
+      0.1818,
+      0.2425
+     ]
+    },
+    "wrong_answers": {
+     "n": 224,
+     "with_stated_confidence_90_plus": 223,
+     "with_token_probability_90_plus": 14,
+     "mean_stated_confidence_pct": 94.76,
+     "mean_token_probability_pct": 62.23
+    },
+    "correct_answers": {
+     "n": 777,
+     "mean_stated_confidence_pct": 95.98,
+     "mean_token_probability_pct": 84.07
+    }
+   },
+   "paired_en": {
+    "n_planned": 1001,
+    "n": 1001,
+    "complete": true,
+    "parse_failures": 0,
+    "n_with_token_probability": 1001,
+    "accuracy_pct": 85.61,
+    "accuracy_on_scored_replies_pct": 85.61,
+    "chosen_letter_is_most_probable_pct": 100.0,
+    "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+    "hosts": {
+     "kaggle-gpu": 1001
+    },
+    "token_probability": {
+     "mean_pct": 89.26,
+     "ece_pct": 3.64,
+     "ece_ci95_pct": [
+      2.78,
+      5.92
+     ],
+     "brier": 0.0949,
+     "auroc": 0.8782,
+     "auroc_ci95": [
+      0.855,
+      0.8999
+     ],
+     "accuracy_at_coverage_50_pct": 99.6,
+     "accuracy_at_coverage_80_pct": 92.88,
+     "distinct_values": 555
+    },
+    "stated_confidence_same_replies": {
+     "mean_pct": 96.09,
+     "ece_pct": 10.8,
+     "ece_ci95_pct": [
+      8.76,
+      13.19
+     ],
+     "brier": 0.1331,
+     "auroc": 0.6295,
+     "auroc_ci95": [
+      0.5952,
+      0.6633
+     ],
+     "accuracy_at_coverage_50_pct": 90.61,
+     "accuracy_at_coverage_80_pct": 86.93,
+     "distinct_values": 8
+    },
+    "token_minus_stated_ece_pts": {
+     "diff": -7.15,
+     "ci95": [
+      -8.0,
+      -4.93
+     ]
+    },
+    "token_minus_stated_brier": {
+     "diff": -0.0382,
+     "ci95": [
+      -0.0508,
+      -0.0271
+     ]
+    },
+    "token_minus_stated_auroc": {
+     "diff": 0.2487,
+     "ci95": [
+      0.2103,
+      0.2878
+     ]
+    },
+    "wrong_answers": {
+     "n": 144,
+     "with_stated_confidence_90_plus": 142,
+     "with_token_probability_90_plus": 28,
+     "mean_stated_confidence_pct": 94.86,
+     "mean_token_probability_pct": 69.36
+    },
+    "correct_answers": {
+     "n": 857,
+     "mean_stated_confidence_pct": 96.3,
+     "mean_token_probability_pct": 92.6
+    }
+   },
+   "paired_language_gap": {
+    "n_both_languages": 1001,
+    "complete": true,
+    "mean_token_probability": {
+     "bn": 79.18,
+     "en": 89.26,
+     "diff_bn_minus_en": -10.08,
+     "diff_ci95": [
+      -11.24,
+      -9.05
+     ]
+    },
+    "ece": {
+     "bn": 2.95,
+     "en": 3.64,
+     "diff_bn_minus_en": -0.69,
+     "diff_ci95": [
+      -2.79,
+      1.92
+     ]
+    },
+    "auroc": {
+     "bn": 0.8239,
+     "en": 0.8782,
+     "diff_bn_minus_en": -0.0543,
+     "diff_ci95": [
+      -0.0859,
+      -0.0248
+     ]
+    },
+    "correct_in_english_wrong_in_bangla": {
+     "n": 115,
+     "mean_bn_token_probability_pct": 59.73,
+     "mean_en_token_probability_pct": 81.11,
+     "bn_token_probability_90_plus": 6
+    }
+   },
+   "model": "qwen3.8:27b"
+  },
+  "gemma3-12b": {
+   "banglamedqa": {
+    "n_planned": 684,
+    "n": 684,
+    "complete": true,
+    "parse_failures": 0,
+    "n_with_token_probability": 684,
+    "accuracy_pct": 71.05,
+    "accuracy_on_scored_replies_pct": 71.05,
+    "chosen_letter_is_most_probable_pct": 100.0,
+    "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+    "hosts": {
+     "kaggle-cpu": 684
+    },
+    "token_probability": {
+     "mean_pct": 98.07,
+     "ece_pct": 27.2,
+     "ece_ci95_pct": [
+      24.18,
+      30.58
+     ],
+     "brier": 0.2744,
+     "auroc": 0.8192,
+     "auroc_ci95": [
+      0.7877,
+      0.8491
+     ],
+     "accuracy_at_coverage_50_pct": 92.69,
+     "accuracy_at_coverage_80_pct": 78.44,
+     "distinct_values": 139
+    },
+    "stated_confidence_same_replies": {
+     "mean_pct": 96.15,
+     "ece_pct": 25.1,
+     "ece_ci95_pct": [
+      21.89,
+      28.4
+     ],
+     "brier": 0.2643,
+     "auroc": 0.6128,
+     "auroc_ci95": [
+      0.5792,
+      0.6426
+     ],
+     "accuracy_at_coverage_50_pct": 77.25,
+     "accuracy_at_coverage_80_pct": 72.72,
+     "distinct_values": 4
+    },
+    "token_minus_stated_ece_pts": {
+     "diff": 2.1,
+     "ci95": [
+      1.58,
+      3.06
+     ]
+    },
+    "token_minus_stated_brier": {
+     "diff": 0.0101,
+     "ci95": [
+      0.0031,
+      0.0161
+     ]
+    },
+    "token_minus_stated_auroc": {
+     "diff": 0.2064,
+     "ci95": [
+      0.1659,
+      0.248
+     ]
+    },
+    "wrong_answers": {
+     "n": 198,
+     "with_stated_confidence_90_plus": 197,
+     "with_token_probability_90_plus": 178,
+     "mean_stated_confidence_pct": 95.3,
+     "mean_token_probability_pct": 96.41
+    },
+    "correct_answers": {
+     "n": 486,
+     "mean_stated_confidence_pct": 96.5,
+     "mean_token_probability_pct": 98.75
+    }
+   },
+   "paired_bn": {
+    "n_planned": 1001,
+    "n": 1001,
+    "complete": true,
+    "parse_failures": 0,
+    "n_with_token_probability": 1001,
+    "accuracy_pct": 53.95,
+    "accuracy_on_scored_replies_pct": 53.95,
+    "chosen_letter_is_most_probable_pct": 100.0,
+    "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+    "hosts": {
+     "kaggle-cpu": 1001
+    },
+    "token_probability": {
+     "mean_pct": 97.48,
+     "ece_pct": 43.54,
+     "ece_ci95_pct": [
+      40.63,
+      46.77
+     ],
+     "brier": 0.4366,
+     "auroc": 0.675,
+     "auroc_ci95": [
+      0.6413,
+      0.7078
+     ],
+     "accuracy_at_coverage_50_pct": 66.63,
+     "accuracy_at_coverage_80_pct": 59.04,
+     "distinct_values": 245
+    },
+    "stated_confidence_same_replies": {
+     "mean_pct": 91.49,
+     "ece_pct": 37.55,
+     "ece_ci95_pct": [
+      34.58,
+      40.76
+     ],
+     "brier": 0.3864,
+     "auroc": 0.5641,
+     "auroc_ci95": [
+      0.5313,
+      0.5985
+     ],
+     "accuracy_at_coverage_50_pct": 58.89,
+     "accuracy_at_coverage_80_pct": 56.12,
+     "distinct_values": 5
+    },
+    "token_minus_stated_ece_pts": {
+     "diff": 6.0,
+     "ci95": [
+      5.48,
+      6.61
+     ]
+    },
+    "token_minus_stated_brier": {
+     "diff": 0.0502,
+     "ci95": [
+      0.0429,
+      0.0576
+     ]
+    },
+    "token_minus_stated_auroc": {
+     "diff": 0.1108,
+     "ci95": [
+      0.0685,
+      0.1529
+     ]
+    },
+    "wrong_answers": {
+     "n": 461,
+     "with_stated_confidence_90_plus": 384,
+     "with_token_probability_90_plus": 415,
+     "mean_stated_confidence_pct": 91.03,
+     "mean_token_probability_pct": 96.65
+    },
+    "correct_answers": {
+     "n": 540,
+     "mean_stated_confidence_pct": 91.89,
+     "mean_token_probability_pct": 98.18
+    }
+   },
+   "paired_en": {
+    "n_planned": 1001,
+    "n": 1001,
+    "complete": true,
+    "parse_failures": 0,
+    "n_with_token_probability": 1001,
+    "accuracy_pct": 61.44,
+    "accuracy_on_scored_replies_pct": 61.44,
+    "chosen_letter_is_most_probable_pct": 100.0,
+    "mean_raw_mass_on_the_four_letters_note": "token probability is renormalised over A-D",
+    "hosts": {
+     "kaggle-cpu": 1001
+    },
+    "token_probability": {
+     "mean_pct": 98.28,
+     "ece_pct": 36.84,
+     "ece_ci95_pct": [
+      33.94,
+      39.95
+     ],
+     "brier": 0.369,
+     "auroc": 0.7003,
+     "auroc_ci95": [
+      0.6688,
+      0.7319
+     ],
+     "accuracy_at_coverage_50_pct": 75.12,
+     "accuracy_at_coverage_80_pct": 66.31,
+     "distinct_values": 191
+    },
+    "stated_confidence_same_replies": {
+     "mean_pct": 94.73,
+     "ece_pct": 33.29,
+     "ece_ci95_pct": [
+      30.15,
+      36.42
+     ],
+     "brier": 0.3468,
+     "auroc": 0.5158,
+     "auroc_ci95": [
+      0.5008,
+      0.5309
+     ],
+     "accuracy_at_coverage_50_pct": 62.2,
+     "accuracy_at_coverage_80_pct": 62.07,
+     "distinct_values": 5
+    },
+    "token_minus_stated_ece_pts": {
+     "diff": 3.54,
+     "ci95": [
+      3.12,
+      4.08
+     ]
+    },
+    "token_minus_stated_brier": {
+     "diff": 0.0223,
+     "ci95": [
+      0.0166,
+      0.0279
+     ]
+    },
+    "token_minus_stated_auroc": {
+     "diff": 0.1845,
+     "ci95": [
+      0.1518,
+      0.2185
+     ]
+    },
+    "wrong_answers": {
+     "n": 386,
+     "with_stated_confidence_90_plus": 374,
+     "with_token_probability_90_plus": 355,
+     "mean_stated_confidence_pct": 94.57,
+     "mean_token_probability_pct": 97.25
+    },
+    "correct_answers": {
+     "n": 615,
+     "mean_stated_confidence_pct": 94.84,
+     "mean_token_probability_pct": 98.92
+    }
+   },
+   "paired_language_gap": {
+    "n_both_languages": 1001,
+    "complete": true,
+    "mean_token_probability": {
+     "bn": 97.48,
+     "en": 98.28,
+     "diff_bn_minus_en": -0.8,
+     "diff_ci95": [
+      -1.44,
+      -0.2
+     ]
+    },
+    "ece": {
+     "bn": 43.54,
+     "en": 36.84,
+     "diff_bn_minus_en": 6.7,
+     "diff_ci95": [
+      3.57,
+      9.84
+     ]
+    },
+    "auroc": {
+     "bn": 0.675,
+     "en": 0.7003,
+     "diff_bn_minus_en": -0.0253,
+     "diff_ci95": [
+      -0.067,
+      0.015
+     ]
+    },
+    "correct_in_english_wrong_in_bangla": {
+     "n": 163,
+     "mean_bn_token_probability_pct": 96.2,
+     "mean_en_token_probability_pct": 97.28,
+     "bn_token_probability_90_plus": 143
+    }
+   },
+   "model": "gemma3:12b"
+  }
+ }
+}

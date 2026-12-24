@@ -1,0 +1,84 @@
+{
+ "gemma3-12b": {
+  "ollama_model": "gemma3:12b",
+  "digest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+  "details": {
+   "parent_model": "dhiltgen/gemma3:12b-it-q4_K_M-llamacpp",
+   "format": "gguf",
+   "family": "gemma3",
+   "families": [
+    "gemma3",
+    "clip"
+   ],
+   "parameter_size": "11.8B",
+   "quantization_level": "Q4_K_M",
+   "runner": "llamacpp"
+  },
+  "thinking": null,
+  "capabilities": [
+   "completion",
+   "vision"
+  ],
+  "ollama_version": "0.40.19"
+ },
+ "gpt-oss-20b-local": {
+  "ollama_model": "gpt-oss:20b",
+  "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "details": {
+   "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+   "format": "gguf",
+   "family": "gpt-oss",
+   "families": [
+    "gpt-oss"
+   ],
+   "parameter_size": "20.9B",
+   "quantization_level": "MXFP4",
+   "runner": "llamacpp"
+  },
+  "thinking": {
+   "values": [
+    "low",
+    "medium",
+    "high"
+   ],
+   "default": "medium"
+  },
+  "capabilities": [
+   "completion",
+   "tools",
+   "thinking"
+  ],
+  "ollama_version": "0.40.19"
+ },
+ "qwen3.8-27b-local": {
+  "ollama_model": "qwen3.8:27b",
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "details": {
+   "parent_model": "qwen3.8:27b-q4_K_M",
+   "format": "gguf",
+   "family": "qwen35",
+   "families": [
+    "qwen35"
+   ],
+   "parameter_size": "27.3B",
+   "quantization_level": "Q4_K_M",
+   "runner": "llamacpp"
+  },
+  "thinking": {
+   "values": [
+    false,
+    "low",
+    "medium",
+    "xhigh"
+   ],
+   "default": "medium"
+  },
+  "capabilities": [
+   "completion",
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "ollama_version": "0.40.19"
+ }
+}

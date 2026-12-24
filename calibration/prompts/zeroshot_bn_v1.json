@@ -1,0 +1,9 @@
+{
+  "version": "zeroshot_bn_v1",
+  "language": "bn",
+  "parser": "letter",
+  "allow_idk": false,
+  "note": "Stage 3 reproduction only. Plain zero-shot, letter-only answer. The base paper's own zero-shot prompt could not be obtained verbatim; it also asked for a rationale, which this prompt does not.",
+  "system": "আপনি একজন অভিজ্ঞ চিকিৎসা বিশেষজ্ঞ। নিচের বহুনির্বাচনি প্রশ্নের সঠিক উত্তরটি বেছে নিন।",
+  "user": "প্রশ্ন: {question}\n\nA. {A}\nB. {B}\nC. {C}\nD. {D}\n\nশুধুমাত্র সঠিক বিকল্পের অক্ষরটি (A, B, C অথবা D) লিখুন। অন্য কিছু লিখবেন না।\n\nউত্তর:"
+}

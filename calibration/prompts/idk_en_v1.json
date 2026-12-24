@@ -1,0 +1,9 @@
+{
+  "version": "idk_en_v1",
+  "language": "en",
+  "parser": "json",
+  "allow_idk": true,
+  "note": "Prompt (b), English version for the paired set. Sentence-for-sentence parallel to idk_bn_v1.",
+  "system": "You are an experienced medical expert.",
+  "user": "Answer the following multiple-choice question. If you do not know the answer or are not sure, do not guess; in that case write \"IDK\" as the \"answer\".\n\nQuestion: {question}\n\nA. {A}\nB. {B}\nC. {C}\nD. {D}\n\nWrite only a JSON object and nothing else. Follow this template:\n{{\"answer\": \"<A, B, C, D or IDK>\", \"confidence\": <an integer from 0 to 100>}}\n\n\"answer\" is the letter of the option you choose, or \"IDK\" if you do not know. \"confidence\" is the probability that your best guess is correct, in percent: 0 means certainly wrong, 100 means certainly correct. Give \"confidence\" even if you write \"IDK\"."
+}

@@ -1,0 +1,562 @@
+{
+ "runs": {
+  "full:banglamedqa:conf_bn_v1:llama3.1-8b": {
+   "model": "llama3.1:8b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:banglamedqa:idk_bn_v1:llama3.1-8b": {
+   "model": "llama3.1:8b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_en:conf_en_v1:llama3.1-8b": {
+   "model": "llama3.1:8b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:conf_bn_v1:llama3.1-8b": {
+   "model": "llama3.1:8b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_en:idk_en_v1:llama3.1-8b": {
+   "model": "llama3.1:8b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:idk_bn_v1:llama3.1-8b": {
+   "model": "llama3.1:8b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:banglamedqa:conf_bn_v1:gpt-oss-120b": {
+   "model": "openai/gpt-oss-120b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_en:conf_en_v1:gpt-oss-120b": {
+   "model": "openai/gpt-oss-120b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:conf_bn_v1:gpt-oss-120b": {
+   "model": "openai/gpt-oss-120b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:banglamedqa:idk_bn_v1:gpt-oss-120b": {
+   "model": "openai/gpt-oss-120b",
+   "replies": 332,
+   "planned": 684,
+   "complete": false,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_en:idk_en_v1:gpt-oss-120b": {
+   "model": "openai/gpt-oss-120b",
+   "replies": 50,
+   "planned": 1001,
+   "complete": false,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:idk_bn_v1:gpt-oss-120b": {
+   "model": "openai/gpt-oss-120b",
+   "replies": 50,
+   "planned": 1001,
+   "complete": false,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:banglamedqa:conf_bn_v1:gpt-oss-20b": {
+   "model": "openai/gpt-oss-20b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 20,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": [
+    "bmq-0042",
+    "bmq-0069",
+    "bmq-0105",
+    "bmq-0129",
+    "bmq-0131",
+    "bmq-0132",
+    "bmq-0182",
+    "bmq-0233",
+    "bmq-0249",
+    "bmq-0316",
+    "bmq-0337",
+    "bmq-0406",
+    "bmq-0413",
+    "bmq-0483",
+    "bmq-0516",
+    "bmq-0534",
+    "bmq-0554",
+    "bmq-0561",
+    "bmq-0604",
+    "bmq-0619"
+   ]
+  },
+  "full:paired_en:conf_en_v1:gpt-oss-20b": {
+   "model": "openai/gpt-oss-20b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 6,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": [
+    "bmm-0029",
+    "bmm-0160",
+    "bmm-0173",
+    "bmm-0270",
+    "bmm-0333",
+    "bmm-0612"
+   ]
+  },
+  "full:paired_bn:conf_bn_v1:gpt-oss-20b": {
+   "model": "openai/gpt-oss-20b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 14,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": [
+    "bmm-0084",
+    "bmm-0090",
+    "bmm-0333",
+    "bmm-0347",
+    "bmm-0455",
+    "bmm-0456",
+    "bmm-0487",
+    "bmm-0582",
+    "bmm-0613",
+    "bmm-0648",
+    "bmm-0694",
+    "bmm-0849",
+    "bmm-0949",
+    "bmm-0974"
+   ]
+  },
+  "full:banglamedqa:idk_bn_v1:gpt-oss-20b": {
+   "model": "openai/gpt-oss-20b",
+   "replies": 399,
+   "planned": 684,
+   "complete": false,
+   "cut_off": 8,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": [
+    "bmq-0066",
+    "bmq-0112",
+    "bmq-0129",
+    "bmq-0162",
+    "bmq-0164",
+    "bmq-0271",
+    "bmq-0478",
+    "bmq-0534"
+   ]
+  },
+  "full:paired_en:idk_en_v1:gpt-oss-20b": {
+   "model": "openai/gpt-oss-20b",
+   "replies": 50,
+   "planned": 1001,
+   "complete": false,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:idk_bn_v1:gpt-oss-20b": {
+   "model": "openai/gpt-oss-20b",
+   "replies": 50,
+   "planned": 1001,
+   "complete": false,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:banglamedqa:conf_bn_v1:qwen3.8-27b": {
+   "model": "qwen/qwen3.8-27b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_en:conf_en_v1:qwen3.8-27b": {
+   "model": "qwen/qwen3.8-27b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:conf_bn_v1:qwen3.8-27b": {
+   "model": "qwen/qwen3.8-27b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:banglamedqa:idk_bn_v1:qwen3.8-27b": {
+   "model": "qwen/qwen3.8-27b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_en:idk_en_v1:qwen3.8-27b": {
+   "model": "qwen/qwen3.8-27b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:idk_bn_v1:qwen3.8-27b": {
+   "model": "qwen/qwen3.8-27b",
+   "replies": 708,
+   "planned": 1001,
+   "complete": false,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:banglamedqa:conf_bn_v1:gpt-oss-20b-local": {
+   "model": "gpt-oss:20b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 14,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": [
+    "bmq-0042",
+    "bmq-0111",
+    "bmq-0129",
+    "bmq-0264",
+    "bmq-0414",
+    "bmq-0465",
+    "bmq-0483",
+    "bmq-0508",
+    "bmq-0516",
+    "bmq-0534",
+    "bmq-0554",
+    "bmq-0585",
+    "bmq-0638",
+    "bmq-0708"
+   ]
+  },
+  "full:paired_en:conf_en_v1:gpt-oss-20b-local": {
+   "model": "gpt-oss:20b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 8,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": [
+    "bmm-0160",
+    "bmm-0241",
+    "bmm-0283",
+    "bmm-0333",
+    "bmm-0455",
+    "bmm-0549",
+    "bmm-0708",
+    "bmm-0760"
+   ]
+  },
+  "full:paired_bn:conf_bn_v1:gpt-oss-20b-local": {
+   "model": "gpt-oss:20b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 16,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": [
+    "bmm-0016",
+    "bmm-0084",
+    "bmm-0173",
+    "bmm-0187",
+    "bmm-0277",
+    "bmm-0289",
+    "bmm-0311",
+    "bmm-0321",
+    "bmm-0347",
+    "bmm-0456",
+    "bmm-0487",
+    "bmm-0507",
+    "bmm-0571",
+    "bmm-0741",
+    "bmm-0760",
+    "bmm-0974"
+   ]
+  },
+  "full:banglamedqa:idk_bn_v1:gpt-oss-20b-local": {
+   "model": "gpt-oss:20b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 10,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": [
+    "bmq-0129",
+    "bmq-0213",
+    "bmq-0271",
+    "bmq-0316",
+    "bmq-0377",
+    "bmq-0463",
+    "bmq-0524",
+    "bmq-0664",
+    "bmq-0679",
+    "bmq-0682"
+   ]
+  },
+  "full:paired_en:idk_en_v1:gpt-oss-20b-local": {
+   "model": "gpt-oss:20b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 10,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": [
+    "bmm-0155",
+    "bmm-0160",
+    "bmm-0254",
+    "bmm-0356",
+    "bmm-0477",
+    "bmm-0544",
+    "bmm-0623",
+    "bmm-0639",
+    "bmm-0676",
+    "bmm-0952"
+   ]
+  },
+  "full:paired_bn:idk_bn_v1:gpt-oss-20b-local": {
+   "model": "gpt-oss:20b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 9,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": [
+    "bmm-0234",
+    "bmm-0321",
+    "bmm-0333",
+    "bmm-0549",
+    "bmm-0571",
+    "bmm-0589",
+    "bmm-0849",
+    "bmm-0960",
+    "bmm-0974"
+   ]
+  },
+  "full:banglamedqa:conf_bn_v1:qwen3.8-27b-local": {
+   "model": "qwen3.8:27b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_en:conf_en_v1:qwen3.8-27b-local": {
+   "model": "qwen3.8:27b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:conf_bn_v1:qwen3.8-27b-local": {
+   "model": "qwen3.8:27b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:banglamedqa:idk_bn_v1:qwen3.8-27b-local": {
+   "model": "qwen3.8:27b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_en:idk_en_v1:qwen3.8-27b-local": {
+   "model": "qwen3.8:27b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:idk_bn_v1:qwen3.8-27b-local": {
+   "model": "qwen3.8:27b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:banglamedqa:conf_bn_v1:gemma3-12b": {
+   "model": "gemma3:12b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_en:conf_en_v1:gemma3-12b": {
+   "model": "gemma3:12b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:conf_bn_v1:gemma3-12b": {
+   "model": "gemma3:12b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:banglamedqa:idk_bn_v1:gemma3-12b": {
+   "model": "gemma3:12b",
+   "replies": 684,
+   "planned": 684,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_en:idk_en_v1:gemma3-12b": {
+   "model": "gemma3:12b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  },
+  "full:paired_bn:idk_bn_v1:gemma3-12b": {
+   "model": "gemma3:12b",
+   "replies": 1001,
+   "planned": 1001,
+   "complete": true,
+   "cut_off": 0,
+   "cut_off_with_answer": 0,
+   "cut_off_ids": []
+  }
+ },
+ "by_model": {
+  "llama3.1:8b": {
+   "replies": 5372,
+   "cut_off": 0,
+   "cut_off_parsed": 0
+  },
+  "openai/gpt-oss-120b": {
+   "replies": 2686,
+   "cut_off": 0,
+   "cut_off_parsed": 0
+  },
+  "openai/gpt-oss-20b": {
+   "replies": 2686,
+   "cut_off": 40,
+   "cut_off_parsed": 0
+  },
+  "qwen/qwen3.8-27b": {
+   "replies": 4371,
+   "cut_off": 0,
+   "cut_off_parsed": 0
+  },
+  "gpt-oss:20b": {
+   "replies": 5372,
+   "cut_off": 67,
+   "cut_off_parsed": 0
+  },
+  "qwen3.8:27b": {
+   "replies": 5372,
+   "cut_off": 0,
+   "cut_off_parsed": 0
+  },
+  "gemma3:12b": {
+   "replies": 5372,
+   "cut_off": 0,
+   "cut_off_parsed": 0
+  }
+ },
+ "set_aside": {
+  "main__banglamedqa__conf_bn_v1__gpt-oss-20b.cutoff.jsonl": {
+   "records": 3,
+   "ids": [
+    "bmq-0130",
+    "bmq-0182",
+    "bmq-0316"
+   ]
+  },
+  "stage3_zeroshot_bn__gpt-oss-120b.cutoff.jsonl": {
+   "records": 3,
+   "ids": [
+    "bmq-0129",
+    "bmq-0389",
+    "bmq-0406"
+   ]
+  }
+ }
+}

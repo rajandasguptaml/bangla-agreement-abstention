@@ -1,0 +1,9 @@
+{
+  "version": "idk_bn_v1",
+  "language": "bn",
+  "parser": "json",
+  "allow_idk": true,
+  "note": "Prompt (b): same as conf_bn_v1 but the model may answer IDK. Bangla. DRAFT pending the author's check of the Bangla wording.",
+  "system": "আপনি একজন অভিজ্ঞ চিকিৎসা বিশেষজ্ঞ।",
+  "user": "নিচের বহুনির্বাচনি প্রশ্নটির উত্তর দিন। যদি আপনি উত্তরটি না জানেন বা নিশ্চিত না হন, তবে অনুমান করবেন না; সেক্ষেত্রে \"answer\"-এ \"IDK\" লিখুন।\n\nপ্রশ্ন: {question}\n\nA. {A}\nB. {B}\nC. {C}\nD. {D}\n\nশুধুমাত্র একটি JSON অবজেক্ট লিখুন, অন্য কিছু লিখবেন না। এই ছাঁচটি অনুসরণ করুন:\n{{\"answer\": \"<A, B, C, D অথবা IDK>\", \"confidence\": <0 থেকে 100 এর মধ্যে একটি পূর্ণসংখ্যা>}}\n\n\"answer\" হলো আপনার বেছে নেওয়া বিকল্পের অক্ষর, অথবা না জানলে \"IDK\"। \"confidence\" হলো আপনার সেরা অনুমানটি সঠিক হওয়ার সম্ভাবনা, শতকরা হিসাবে: 0 মানে নিশ্চিতভাবে ভুল, 100 মানে নিশ্চিতভাবে সঠিক। \"IDK\" লিখলেও \"confidence\" দিন।"
+}

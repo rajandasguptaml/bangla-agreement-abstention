@@ -91,6 +91,7 @@ optional accounts (`app/accounts.py`, file at `ACCOUNTS_PATH`). The Space can al
 | `results/` | all numbers in the paper |
 | `app/` | the two-tab demo (`core.py` logic, `streamlit_app.py` interface, `build_space.py`) |
 | `DECISIONS.md` | every decision and deviation from the pre-specified plan |
+| `calibration/` | code and aggregate results of the calibration measurement this analysis builds on (audit, pairing, runs, scoring, figures); see its README |
 | `docs/superpowers/specs/` | design and analysis plan, fixed before results |
 
 ## Licence

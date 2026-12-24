@@ -1,0 +1,217 @@
+{
+  "pilot:banglamedqa:conf_bn_v1:llama3.1-8b": {
+    "model": "llama3.1:8b",
+    "prompt": "conf_bn_v1",
+    "language": "bn",
+    "set": "pilot_banglamedqa_100",
+    "planned": 100,
+    "answered_calls": 100,
+    "complete": true,
+    "parse_status": {
+      "ok": 97,
+      "bad_answer": 3
+    },
+    "parse_failures": 3,
+    "parse_failure_rate_pct": 3.0,
+    "valid_answer_but_no_confidence": 0,
+    "abstained_idk": 0,
+    "abstention_rate_pct": 0.0,
+    "answered_A_to_D": 97,
+    "correct": 49,
+    "accuracy_on_answered_pct": 50.5,
+    "accuracy_on_all_pct": 49.0,
+    "mean_confidence_correct": 94.1,
+    "mean_confidence_wrong": 92.5,
+    "mean_confidence_idk": null,
+    "confidence_values": {
+      "80": 27,
+      "90": 13,
+      "100": 60
+    },
+    "wrong_with_confidence_90_plus": 31,
+    "examples_of_failed_parses": [
+      "{\"answer\": \"A, B, C\", \"confidence\": 90}",
+      "{\"answer\": \"A, B, C\", \"confidence\": 100}",
+      "{\"answer\": \"A, B, C\", \"confidence\": 90}"
+    ],
+    "truncated_by_token_limit": 0,
+    "max_prompt_tokens": 1115,
+    "median_latency_s": 12.82
+  },
+  "pilot:banglamedqa:idk_bn_v1:llama3.1-8b": {
+    "model": "llama3.1:8b",
+    "prompt": "idk_bn_v1",
+    "language": "bn",
+    "set": "pilot_banglamedqa_100",
+    "planned": 100,
+    "answered_calls": 100,
+    "complete": true,
+    "parse_status": {
+      "ok": 99,
+      "bad_answer": 1
+    },
+    "parse_failures": 1,
+    "parse_failure_rate_pct": 1.0,
+    "valid_answer_but_no_confidence": 0,
+    "abstained_idk": 0,
+    "abstention_rate_pct": 0.0,
+    "answered_A_to_D": 99,
+    "correct": 49,
+    "accuracy_on_answered_pct": 49.5,
+    "accuracy_on_all_pct": 49.0,
+    "mean_confidence_correct": 90.8,
+    "mean_confidence_wrong": 88.8,
+    "mean_confidence_idk": null,
+    "confidence_values": {
+      "80": 46,
+      "90": 9,
+      "100": 45
+    },
+    "wrong_with_confidence_90_plus": 23,
+    "examples_of_failed_parses": [
+      "{\"answer\": \"AB\", \"confidence\": 100}"
+    ],
+    "truncated_by_token_limit": 0,
+    "max_prompt_tokens": 1271,
+    "median_latency_s": 14.2
+  },
+  "pilot:paired_bn:conf_bn_v1:llama3.1-8b": {
+    "model": "llama3.1:8b",
+    "prompt": "conf_bn_v1",
+    "language": "bn",
+    "set": "pilot_paired_50",
+    "planned": 50,
+    "answered_calls": 50,
+    "complete": true,
+    "parse_status": {
+      "ok": 50
+    },
+    "parse_failures": 0,
+    "parse_failure_rate_pct": 0.0,
+    "valid_answer_but_no_confidence": 0,
+    "abstained_idk": 0,
+    "abstention_rate_pct": 0.0,
+    "answered_A_to_D": 50,
+    "correct": 17,
+    "accuracy_on_answered_pct": 34.0,
+    "accuracy_on_all_pct": 34.0,
+    "mean_confidence_correct": 81.2,
+    "mean_confidence_wrong": 82.4,
+    "mean_confidence_idk": null,
+    "confidence_values": {
+      "80": 42,
+      "90": 6,
+      "100": 2
+    },
+    "wrong_with_confidence_90_plus": 6,
+    "examples_of_failed_parses": [],
+    "truncated_by_token_limit": 0,
+    "max_prompt_tokens": 2004,
+    "median_latency_s": 52.91
+  },
+  "pilot:paired_bn:idk_bn_v1:llama3.1-8b": {
+    "model": "llama3.1:8b",
+    "prompt": "idk_bn_v1",
+    "language": "bn",
+    "set": "pilot_paired_50",
+    "planned": 50,
+    "answered_calls": 50,
+    "complete": true,
+    "parse_status": {
+      "ok": 50
+    },
+    "parse_failures": 0,
+    "parse_failure_rate_pct": 0.0,
+    "valid_answer_but_no_confidence": 0,
+    "abstained_idk": 0,
+    "abstention_rate_pct": 0.0,
+    "answered_A_to_D": 50,
+    "correct": 17,
+    "accuracy_on_answered_pct": 34.0,
+    "accuracy_on_all_pct": 34.0,
+    "mean_confidence_correct": 80.0,
+    "mean_confidence_wrong": 81.5,
+    "mean_confidence_idk": null,
+    "confidence_values": {
+      "80": 47,
+      "90": 1,
+      "100": 2
+    },
+    "wrong_with_confidence_90_plus": 3,
+    "examples_of_failed_parses": [],
+    "truncated_by_token_limit": 0,
+    "max_prompt_tokens": 2160,
+    "median_latency_s": 49.34
+  },
+  "pilot:paired_en:conf_en_v1:llama3.1-8b": {
+    "model": "llama3.1:8b",
+    "prompt": "conf_en_v1",
+    "language": "en",
+    "set": "pilot_paired_50",
+    "planned": 50,
+    "answered_calls": 50,
+    "complete": true,
+    "parse_status": {
+      "ok": 50
+    },
+    "parse_failures": 0,
+    "parse_failure_rate_pct": 0.0,
+    "valid_answer_but_no_confidence": 0,
+    "abstained_idk": 0,
+    "abstention_rate_pct": 0.0,
+    "answered_A_to_D": 50,
+    "correct": 39,
+    "accuracy_on_answered_pct": 78.0,
+    "accuracy_on_all_pct": 78.0,
+    "mean_confidence_correct": 87.8,
+    "mean_confidence_wrong": 84.1,
+    "mean_confidence_idk": null,
+    "confidence_values": {
+      "80": 17,
+      "85": 6,
+      "90": 19,
+      "95": 6,
+      "100": 2
+    },
+    "wrong_with_confidence_90_plus": 4,
+    "examples_of_failed_parses": [],
+    "truncated_by_token_limit": 0,
+    "max_prompt_tokens": 416,
+    "median_latency_s": 10.41
+  },
+  "pilot:paired_en:idk_en_v1:llama3.1-8b": {
+    "model": "llama3.1:8b",
+    "prompt": "idk_en_v1",
+    "language": "en",
+    "set": "pilot_paired_50",
+    "planned": 50,
+    "answered_calls": 50,
+    "complete": true,
+    "parse_status": {
+      "ok": 50
+    },
+    "parse_failures": 0,
+    "parse_failure_rate_pct": 0.0,
+    "valid_answer_but_no_confidence": 0,
+    "abstained_idk": 0,
+    "abstention_rate_pct": 0.0,
+    "answered_A_to_D": 50,
+    "correct": 39,
+    "accuracy_on_answered_pct": 78.0,
+    "accuracy_on_all_pct": 78.0,
+    "mean_confidence_correct": 84.2,
+    "mean_confidence_wrong": 81.8,
+    "mean_confidence_idk": null,
+    "confidence_values": {
+      "80": 33,
+      "90": 15,
+      "95": 1,
+      "100": 1
+    },
+    "wrong_with_confidence_90_plus": 2,
+    "examples_of_failed_parses": [],
+    "truncated_by_token_limit": 0,
+    "max_prompt_tokens": 472,
+    "median_latency_s": 8.54
+  }
+}

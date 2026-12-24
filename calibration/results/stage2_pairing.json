@@ -1,0 +1,70 @@
+{
+ "source": "data/processed/stage2_pairing_report.json",
+ "embedding_model": "intfloat/multilingual-e5-small",
+ "english_pool": {
+  "Test": 1273,
+  "Train": 10178
+ },
+ "bangla_rows": 1010,
+ "verified_pairs": 1006,
+ "verified_pairs_with_usable_bangla_item": 1001,
+ "unmatched": 4,
+ "verified_by_source_split": {
+  "Test": 7,
+  "Train": 999
+ },
+ "usable_pairs_by_source_split": {
+  "Test": 7,
+  "Train": 994
+ },
+ "verified_by_method": {
+  "top1": 967,
+  "gap_fill": 39
+ },
+ "verified_evidence": {
+  "letters+numbers+adjacency": 728,
+  "letters+numbers_only": 3,
+  "letters+adjacency_only": 275
+ },
+ "gap_fill_detail": {
+  "numbers_and_top5": 22,
+  "numbers_only": 14,
+  "top5_only": 3
+ },
+ "train_order_check": {
+  "verified_train_pairs": 999,
+  "order_violations": 0,
+  "index_step_counts": {
+   "1": 996,
+   "2": 2
+  }
+ },
+ "second_translations": {
+  "bmm-0012": "bmm-0006",
+  "bmm-0060": "bmm-0055",
+  "bmm-0136": "bmm-0131",
+  "bmm-0762": "bmm-0761"
+ },
+ "english_duplicates_within_verified": {},
+ "unmatched_reasons": {
+  "second translation of an English question already paired to bmm-0006": 1,
+  "second translation of an English question already paired to bmm-0055": 1,
+  "second translation of an English question already paired to bmm-0131": 1,
+  "second translation of an English question already paired to bmm-0761": 1
+ },
+ "unmatched_ids": {
+  "bmm-0012": "second translation of an English question already paired to bmm-0006",
+  "bmm-0060": "second translation of an English question already paired to bmm-0055",
+  "bmm-0136": "second translation of an English question already paired to bmm-0131",
+  "bmm-0762": "second translation of an English question already paired to bmm-0761"
+ },
+ "option_order_check": {
+  "options_with_numbers_compared": 290,
+  "mismatching": 2,
+  "ids": [
+   "bmm-0639",
+   "bmm-0891"
+  ]
+ },
+ "min_sim_verified": 0.8461
+}
