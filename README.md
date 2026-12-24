@@ -1,8 +1,8 @@
 # Answer Only When the Languages Agree
 
-**Cross-Lingual and Cross-Model Abstention With a Finite-Sample Error Guarantee for Bangla Medical Question Answering**
+**Cross-lingual and cross-model abstention with a finite-sample error guarantee for Bangla medical question answering**
 
-Rajan Das Gupta. Paper source in `paper/`; status: draft, not submitted. Target: JMIR AI.
+Code and results for the certified-abstention analysis of the manuscript "Calibration and certified abstention of language models on paired Bangla and English medical questions" (in preparation). The code of the calibration measurement is in `calibration/`. Code by Rajan Das Gupta.
 
 ![tests](https://github.com/rajandasguptaml/bangla-agreement-abstention/actions/workflows/tests.yml/badge.svg)
 
@@ -41,7 +41,6 @@ python -I code/export_answers.py --calib-root <path to the calibration study>   
 python -I code/analyze.py            # writes results/*.json (about 20 s on a CPU)
 python -I code/make_numbers.py       # writes paper/generated/numbers.tex
 python -I code/make_figures.py       # writes paper/figures/*.pdf
-cd paper && latexmk -pdf main.tex
 python -m pytest -q tests
 ```
 

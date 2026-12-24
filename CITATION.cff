@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this code or results, please cite the paper."
-title: "Answer Only When the Languages Agree: Cross-Lingual and Cross-Model Abstention With a Finite-Sample Error Guarantee for Bangla Medical Question Answering"
+message: "If you use this code or these results, please cite this repository."
+title: "Code for: Calibration and certified abstention of language models on paired Bangla and English medical questions"
 authors:
   - family-names: "Das Gupta"
     given-names: "Rajan"
+    affiliation: "American International University-Bangladesh"
 type: software
 license: MIT
-# TODO(author): affiliation, repository URL, release date and paper DOI
+repository-code: "https://github.com/rajandasguptaml/bangla-agreement-abstention"
