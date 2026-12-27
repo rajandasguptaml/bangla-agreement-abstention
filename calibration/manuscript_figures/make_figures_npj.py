@@ -57,6 +57,18 @@ def save(fig, name):
 
 
 # ---------------------------------------------------------------- Fig. 1 reliability
+RUN_MODEL = {"gpt-oss-120b": "gpt-oss-120b", "gpt-oss-20b": "gpt-oss-20b-local", "Qwen 3.8 27B": "qwen3.8-27b-local",
+             "Gemma 3 12B": "gemma3-12b", "Llama 3.1 8B": "llama3.1-8b"}
+RUN_SET = {"English original": "paired_en:conf_en_v1", "Translated Bangla": "paired_bn:conf_bn_v1",
+           "BanglaMedQA (native Bangla)": "banglamedqa:conf_bn_v1"}
+
+
+def exact_ece(model, question_set):
+    """ECE label from the unrounded score (fig_reliability.csv stores it at 2 decimals; see checks/rounding)."""
+    cal = json.loads((HERE / "added_results.json").read_text(encoding="utf-8"))["pilot_sensitivity"]["calibration"]
+    return float(cal[f"full:{RUN_SET[question_set]}:{RUN_MODEL[model]}"]["all_questions"]["ece_pct"])
+
+
 def fig_reliability():
     rows = list(csv.DictReader(open(SRC1 / "fig_reliability.csv", encoding="utf-8")))
     sets = [("English original", "English", EN, "o"),
@@ -77,7 +89,7 @@ def fig_reliability():
             ax.plot(xs, ys, color=col, lw=1.4, zorder=2, alpha=0.9)
             ax.scatter(xs, ys, s=[5 + 1.1 * n ** 0.5 for n in ns], color=col, marker=mk, edgecolor="white",
                        linewidth=0.7, zorder=3, label=lab if i == 0 else None)
-            eces.append((col, mk, float(r[0]["series_ece_pct"])))
+            eces.append((col, mk, exact_ece(m, key)))
         ax.text(0.0, 1.035, "ECE", transform=ax.transAxes, fontsize=5.8, color=INK2, va="bottom")
         for j, (col, mk, e) in enumerate(eces):
             x0 = 0.25 + 0.26 * j

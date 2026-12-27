@@ -1,0 +1,340 @@
+{
+ "runs": [
+  {
+   "family": "check",
+   "model": "llama3.1:8b",
+   "provider": "ollama",
+   "host": "no-host-field (num_gpu 0, early laptop CPU runs)",
+   "calls": 40,
+   "failed_calls": 0,
+   "prompt_tokens": 13154,
+   "completion_tokens": 80,
+   "latency_h": 0.07,
+   "files": [
+    "check_cpu_rerun_a__llama3.1-8b.jsonl",
+    "check_cpu_rerun_b__llama3.1-8b.jsonl"
+   ]
+  },
+  {
+   "family": "check",
+   "model": "llama3.1:8b",
+   "provider": "ollama",
+   "host": "unknown",
+   "calls": 40,
+   "failed_calls": 0,
+   "prompt_tokens": 13154,
+   "completion_tokens": 80,
+   "latency_h": 0.07,
+   "files": [
+    "check_version_rerun2__llama3.1-8b.jsonl",
+    "check_version_rerun__llama3.1-8b.jsonl"
+   ]
+  },
+  {
+   "family": "main",
+   "model": "gemma3:12b",
+   "provider": "ollama",
+   "host": "kaggle-cpu",
+   "calls": 3040,
+   "failed_calls": 0,
+   "prompt_tokens": 889418,
+   "completion_tokens": 47773,
+   "latency_h": 56.51,
+   "files": [
+    "main__banglamedqa__conf_bn_v1__gemma3-12b.jsonl",
+    "main__banglamedqa__idk_bn_v1__gemma3-12b.jsonl",
+    "main__paired_bn__conf_bn_v1__gemma3-12b.jsonl",
+    "main__paired_en__conf_en_v1__gemma3-12b.jsonl"
+   ]
+  },
+  {
+   "family": "main",
+   "model": "gemma3:12b",
+   "provider": "ollama",
+   "host": "kaggle-gpu",
+   "calls": 2332,
+   "failed_calls": 0,
+   "prompt_tokens": 872099,
+   "completion_tokens": 32939,
+   "latency_h": 1.05,
+   "files": [
+    "main__banglamedqa__idk_bn_v1__gemma3-12b.jsonl",
+    "main__paired_bn__idk_bn_v1__gemma3-12b.jsonl",
+    "main__paired_en__idk_en_v1__gemma3-12b.jsonl"
+   ]
+  },
+  {
+   "family": "main",
+   "model": "gpt-oss:20b",
+   "provider": "ollama",
+   "host": "kaggle-gpu",
+   "calls": 5372,
+   "failed_calls": 0,
+   "prompt_tokens": 2317569,
+   "completion_tokens": 2184079,
+   "latency_h": 14.08,
+   "files": [
+    "main__banglamedqa__conf_bn_v1__gpt-oss-20b-local.jsonl",
+    "main__banglamedqa__idk_bn_v1__gpt-oss-20b-local.jsonl",
+    "main__paired_bn__conf_bn_v1__gpt-oss-20b-local.jsonl",
+    "main__paired_bn__idk_bn_v1__gpt-oss-20b-local.jsonl",
+    "main__paired_en__conf_en_v1__gpt-oss-20b-local.jsonl",
+    "main__paired_en__idk_en_v1__gpt-oss-20b-local.jsonl"
+   ]
+  },
+  {
+   "family": "main",
+   "model": "llama3.1:8b",
+   "provider": "ollama",
+   "host": "kaggle-cpu",
+   "calls": 1302,
+   "failed_calls": 0,
+   "prompt_tokens": 1984223,
+   "completion_tokens": 16930,
+   "latency_h": 63.38,
+   "files": [
+    "main__paired_bn__conf_bn_v1__llama3.1-8b.jsonl",
+    "main__paired_bn__idk_bn_v1__llama3.1-8b.jsonl",
+    "main__paired_en__idk_en_v1__llama3.1-8b.jsonl"
+   ]
+  },
+  {
+   "family": "main",
+   "model": "llama3.1:8b",
+   "provider": "ollama",
+   "host": "no-host-field (num_gpu 0, early laptop CPU runs)",
+   "calls": 4070,
+   "failed_calls": 6,
+   "prompt_tokens": 2570407,
+   "completion_tokens": 53126,
+   "latency_h": 20.5,
+   "files": [
+    "main__banglamedqa__conf_bn_v1__llama3.1-8b.jsonl",
+    "main__banglamedqa__idk_bn_v1__llama3.1-8b.jsonl",
+    "main__paired_bn__conf_bn_v1__llama3.1-8b.jsonl",
+    "main__paired_bn__idk_bn_v1__llama3.1-8b.jsonl",
+    "main__paired_en__conf_en_v1__llama3.1-8b.jsonl",
+    "main__paired_en__idk_en_v1__llama3.1-8b.jsonl"
+   ]
+  },
+  {
+   "family": "main",
+   "model": "openai/gpt-oss-120b",
+   "provider": "openai",
+   "host": "groq-api",
+   "calls": 3431,
+   "failed_calls": 953,
+   "prompt_tokens": 1337251,
+   "completion_tokens": 917060,
+   "latency_h": 130.71,
+   "files": [
+    "main__banglamedqa__conf_bn_v1__gpt-oss-120b.jsonl",
+    "main__banglamedqa__idk_bn_v1__gpt-oss-120b.jsonl",
+    "main__paired_bn__conf_bn_v1__gpt-oss-120b.jsonl",
+    "main__paired_bn__idk_bn_v1__gpt-oss-120b.jsonl",
+    "main__paired_en__conf_en_v1__gpt-oss-120b.jsonl",
+    "main__paired_en__idk_en_v1__gpt-oss-120b.jsonl"
+   ]
+  },
+  {
+   "family": "main",
+   "model": "openai/gpt-oss-20b",
+   "provider": "openai",
+   "host": "groq-api",
+   "calls": 3504,
+   "failed_calls": 964,
+   "prompt_tokens": 1363758,
+   "completion_tokens": 1381388,
+   "latency_h": 127.68,
+   "files": [
+    "main__banglamedqa__conf_bn_v1__gpt-oss-20b.cutoff.jsonl",
+    "main__banglamedqa__conf_bn_v1__gpt-oss-20b.jsonl",
+    "main__banglamedqa__idk_bn_v1__gpt-oss-20b.jsonl",
+    "main__paired_bn__conf_bn_v1__gpt-oss-20b.jsonl",
+    "main__paired_bn__idk_bn_v1__gpt-oss-20b.jsonl",
+    "main__paired_en__conf_en_v1__gpt-oss-20b.jsonl",
+    "main__paired_en__idk_en_v1__gpt-oss-20b.jsonl"
+   ]
+  },
+  {
+   "family": "main",
+   "model": "qwen/qwen3.8-27b",
+   "provider": "openai",
+   "host": "groq-api",
+   "calls": 5372,
+   "failed_calls": 807,
+   "prompt_tokens": 2439576,
+   "completion_tokens": 89416,
+   "latency_h": 113.67,
+   "files": [
+    "main__banglamedqa__conf_bn_v1__qwen3.8-27b.jsonl",
+    "main__banglamedqa__idk_bn_v1__qwen3.8-27b.jsonl",
+    "main__paired_bn__conf_bn_v1__qwen3.8-27b.jsonl",
+    "main__paired_bn__idk_bn_v1__qwen3.8-27b.jsonl",
+    "main__paired_en__conf_en_v1__qwen3.8-27b.jsonl",
+    "main__paired_en__idk_en_v1__qwen3.8-27b.jsonl"
+   ]
+  },
+  {
+   "family": "main",
+   "model": "qwen3.8:27b",
+   "provider": "ollama",
+   "host": "kaggle-gpu",
+   "calls": 5372,
+   "failed_calls": 0,
+   "prompt_tokens": 2439576,
+   "completion_tokens": 84732,
+   "latency_h": 4.67,
+   "files": [
+    "main__banglamedqa__conf_bn_v1__qwen3.8-27b-local.jsonl",
+    "main__banglamedqa__idk_bn_v1__qwen3.8-27b-local.jsonl",
+    "main__paired_bn__conf_bn_v1__qwen3.8-27b-local.jsonl",
+    "main__paired_bn__idk_bn_v1__qwen3.8-27b-local.jsonl",
+    "main__paired_en__conf_en_v1__qwen3.8-27b-local.jsonl",
+    "main__paired_en__idk_en_v1__qwen3.8-27b-local.jsonl"
+   ]
+  },
+  {
+   "family": "main",
+   "model": "qwen3.8:27b",
+   "provider": "ollama",
+   "host": "laptop-gpu",
+   "calls": 0,
+   "failed_calls": 82,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "latency_h": 0.0,
+   "files": []
+  },
+  {
+   "family": "mt",
+   "model": "openai/gpt-oss-120b",
+   "provider": "openai",
+   "host": "groq-api",
+   "calls": 100,
+   "failed_calls": 0,
+   "prompt_tokens": 21119,
+   "completion_tokens": 21408,
+   "latency_h": 0.0,
+   "files": [
+    "mt__banglamedqa__conf_en_v1__gpt-oss-120b.jsonl",
+    "mt__banglamedqa__translate__gpt-oss-120b.jsonl"
+   ]
+  },
+  {
+   "family": "smoke",
+   "model": "llama3.1:8b",
+   "provider": "ollama",
+   "host": "unknown",
+   "calls": 10,
+   "failed_calls": 0,
+   "prompt_tokens": 3469,
+   "completion_tokens": 20,
+   "latency_h": 0.06,
+   "files": [
+    "smoke_zeroshot_bn__llama3.1-8b.jsonl"
+   ]
+  },
+  {
+   "family": "stage3",
+   "model": "llama3.1:8b",
+   "provider": "ollama",
+   "host": "no-host-field (num_gpu 0, early laptop CPU runs)",
+   "calls": 684,
+   "failed_calls": 0,
+   "prompt_tokens": 238847,
+   "completion_tokens": 1374,
+   "latency_h": 1.53,
+   "files": [
+    "stage3_zeroshot_bn__llama3.1-8b__cpu.jsonl"
+   ]
+  },
+  {
+   "family": "stage3",
+   "model": "llama3.1:8b",
+   "provider": "ollama",
+   "host": "unknown",
+   "calls": 684,
+   "failed_calls": 1,
+   "prompt_tokens": 238847,
+   "completion_tokens": 1368,
+   "latency_h": 2.16,
+   "files": [
+    "stage3_zeroshot_bn__llama3.1-8b.jsonl"
+   ]
+  },
+  {
+   "family": "stage3",
+   "model": "openai/gpt-oss-120b",
+   "provider": "openai",
+   "host": "groq-api",
+   "calls": 687,
+   "failed_calls": 0,
+   "prompt_tokens": 134458,
+   "completion_tokens": 134079,
+   "latency_h": 0.62,
+   "files": [
+    "stage3_zeroshot_bn__gpt-oss-120b.cutoff.jsonl",
+    "stage3_zeroshot_bn__gpt-oss-120b.jsonl"
+   ]
+  },
+  {
+   "family": "tokprob",
+   "model": "llama3.1:8b",
+   "provider": "ollama",
+   "host": "kaggle-cpu",
+   "calls": 2498,
+   "failed_calls": 0,
+   "prompt_tokens": 2060720,
+   "completion_tokens": 32728,
+   "latency_h": 66.4,
+   "files": [
+    "tokprob__banglamedqa__conf_bn_v1__llama3.1-8b.jsonl",
+    "tokprob__paired_bn__conf_bn_v1__llama3.1-8b.jsonl",
+    "tokprob__paired_en__conf_en_v1__llama3.1-8b.jsonl"
+   ]
+  },
+  {
+   "family": "tokprob",
+   "model": "llama3.1:8b",
+   "provider": "ollama",
+   "host": "no-host-field (num_gpu 0, early laptop CPU runs)",
+   "calls": 188,
+   "failed_calls": 2,
+   "prompt_tokens": 57137,
+   "completion_tokens": 2480,
+   "latency_h": 0.72,
+   "files": [
+    "tokprob__paired_en__conf_en_v1__llama3.1-8b.jsonl"
+   ]
+  }
+ ],
+ "kaggle": {
+  "gpu_kernels": 11,
+  "cpu_kernels": 18,
+  "gpu_hours_charged": 20.44,
+  "gpu_kernels_without_measured_time": 0,
+  "gpu_hours_approved": 29.0
+ },
+ "api_excluding_mt": {
+  "openai/gpt-oss-120b": {
+   "calls": 4118,
+   "failed_calls": 953,
+   "prompt_tokens": 1471709,
+   "completion_tokens": 1051139
+  },
+  "openai/gpt-oss-20b": {
+   "calls": 3504,
+   "failed_calls": 964,
+   "prompt_tokens": 1363758,
+   "completion_tokens": 1381388
+  },
+  "qwen/qwen3.8-27b": {
+   "calls": 5372,
+   "failed_calls": 807,
+   "prompt_tokens": 2439576,
+   "completion_tokens": 89416
+  }
+ },
+ "note": "Counts from runs/*.jsonl and kaggle/orchestrator_state.json. Money cost is not recorded in these files; take the Groq tier and any charge from the account."
+}

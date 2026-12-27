@@ -34,7 +34,17 @@ def write(name, header, rows):
 
 write("fig1_overview.csv", ["quantity", "value"], [[k, v if not isinstance(v, list) else ";".join(map(str, v))]
                                                     for k, v in R["flow"].items()])
-shutil.copyfile(SRC1 / "fig_reliability.csv", OUT / "fig2_reliability.csv")
+_cal = R["pilot_sensitivity"]["calibration"]
+_RM = {"gpt-oss-120b": "gpt-oss-120b", "gpt-oss-20b": "gpt-oss-20b-local", "Qwen 3.8 27B": "qwen3.8-27b-local",
+       "Gemma 3 12B": "gemma3-12b", "Llama 3.1 8B": "llama3.1-8b"}
+_RS = {"English original": "paired_en:conf_en_v1", "Translated Bangla": "paired_bn:conf_bn_v1",
+       "BanglaMedQA (native Bangla)": "banglamedqa:conf_bn_v1"}
+with open(SRC1 / "fig_reliability.csv", encoding="utf-8", newline="") as _f:
+    _rows = list(csv.DictReader(_f))
+for _r in _rows:  # unrounded ECE, as printed in Fig. 2 (see checks/rounding)
+    _key = "full:" + _RS[_r["question_set"]] + ":" + _RM[_r["model"]]
+    _r["series_ece_pct"] = "%.4f" % _cal[_key]["all_questions"]["ece_pct"]
+write("fig2_reliability.csv", list(_rows[0].keys()), [list(_r.values()) for _r in _rows])
 shutil.copyfile(SRC1 / "fig_gap.csv", OUT / "fig3_gap.csv")
 print("copied fig2_reliability.csv, fig3_gap.csv")
 
@@ -77,7 +87,7 @@ for key, nm in RULE.items():
             d = R["splits"][p][key][a]
             qq = d["coverage_q05_q25_median_q75_q95"]
             rows.append([nm, 100 * float(a), p, 100 * qq[2], 100 * qq[1], 100 * qq[3], 100 * d["share_certified"]])
-write("fig7abc_figS1_certified_medians.csv", ["rule", "alpha_pct", "procedure", "median_coverage_pct", "q25_pct", "q75_pct",
+write("fig7abc_figS2_certified_medians.csv", ["rule", "alpha_pct", "procedure", "median_coverage_pct", "q25_pct", "q75_pct",
                                               "splits_certified_pct"], rows)
 rows = []
 for key, nm in RULE.items():
@@ -93,4 +103,4 @@ for k, nm in NAME.items():
     for lg in ("en", "bn"):
         rows += [[nm, {"en": "English", "bn": "Bangla"}[lg], v, n] for v, n in
                  sorted(o[k]["confidence_counts"][lg].items(), key=lambda t: int(t[0]))]
-write("figS2_confidence.csv", ["model", "language", "stated_confidence", "replies"], rows)
+write("figS1_confidence.csv", ["model", "language", "stated_confidence", "replies"], rows)

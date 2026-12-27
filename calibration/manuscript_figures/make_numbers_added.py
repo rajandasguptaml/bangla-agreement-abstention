@@ -284,6 +284,7 @@ Llama 3.1 8B & llama3.1:8b & Ollama, public build & Build 46e0c10c039e, Q4\_K\_M
 """)
 
 T.append(r"""\input{si_native}
+\input{si_sensitivity}
 \clearpage
 \begin{figure}[p]
 \centering
