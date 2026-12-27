@@ -566,19 +566,19 @@
    "share_higher_in_bn_pct": 3.8
   },
   "abstention": {
-   "n_both_languages": 707,
-   "bn_rate_pct": 1.13,
-   "en_rate_pct": 0.71,
-   "diff_bn_minus_en_pts": 0.42,
+   "n_both_languages": 1001,
+   "bn_rate_pct": 1.1,
+   "en_rate_pct": 0.8,
+   "diff_bn_minus_en_pts": 0.3,
    "diff_ci95_pts": [
-    -0.14,
-    1.13
+    -0.2,
+    0.9
    ],
-   "bn_accuracy_on_answered_pct": 81.38,
-   "en_accuracy_on_answered_pct": 87.75,
-   "abstain_bn_only": 4,
-   "abstain_en_only": 1,
-   "mcnemar_exact_p": 0.375
+   "bn_accuracy_on_answered_pct": 79.37,
+   "en_accuracy_on_answered_pct": 86.3,
+   "abstain_bn_only": 5,
+   "abstain_en_only": 2,
+   "mcnemar_exact_p": 0.453125
   }
  },
  "qwen3.8-27b-local": {

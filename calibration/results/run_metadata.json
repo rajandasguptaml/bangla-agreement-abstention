@@ -1,9 +1,9 @@
 {
  "openai/gpt-oss-120b": {
   "provider": "openai",
-  "replies_used": 3801,
+  "replies_used": 4115,
   "hosts": {
-   "laptop": 3801
+   "laptop": 4115
   },
   "runtimes": [],
   "max_tokens": [
@@ -13,7 +13,7 @@
   "failed_calls_recorded": 953,
   "failed_calls_never_answered": 0,
   "first_reply_utc": "2026-11-28",
-  "last_reply_utc": "2026-12-21",
+  "last_reply_utc": "2026-12-24",
   "served_models": [
    "openai/gpt-oss-120b"
   ],
@@ -57,32 +57,32 @@
  },
  "openai/gpt-oss-20b": {
   "provider": "openai",
-  "replies_used": 3184,
+  "replies_used": 3501,
   "hosts": {
-   "laptop": 3184
+   "laptop": 3501
   },
   "runtimes": [],
   "max_tokens": [
    4096
   ],
-  "cut_off_at_limit": 48,
+  "cut_off_at_limit": 52,
   "failed_calls_recorded": 964,
   "failed_calls_never_answered": 0,
   "first_reply_utc": "2026-11-28",
-  "last_reply_utc": "2026-12-21",
+  "last_reply_utc": "2026-12-24",
   "served_models": [
    "openai/gpt-oss-20b"
   ],
   "last_reply_utc_complete_forced": "2026-12-17",
-  "last_reply_utc_complete_idk": null,
+  "last_reply_utc_complete_idk": "2026-12-24",
   "runtime_lowest": null,
   "runtime_highest": null
  },
  "qwen/qwen3.8-27b": {
   "provider": "openai",
-  "replies_used": 5079,
+  "replies_used": 5372,
   "hosts": {
-   "laptop": 5079
+   "laptop": 5372
   },
   "runtimes": [],
   "max_tokens": [
@@ -92,12 +92,12 @@
   "failed_calls_recorded": 807,
   "failed_calls_never_answered": 0,
   "first_reply_utc": "2026-11-28",
-  "last_reply_utc": "2026-12-21",
+  "last_reply_utc": "2026-12-24",
   "served_models": [
    "qwen/qwen3.8-27b"
   ],
   "last_reply_utc_complete_forced": "2026-12-07",
-  "last_reply_utc_complete_idk": "2026-12-14",
+  "last_reply_utc_complete_idk": "2026-12-24",
   "runtime_lowest": null,
   "runtime_highest": null
  },

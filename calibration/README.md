@@ -10,7 +10,7 @@ This folder holds the code of the calibration measurement that the agreement ana
 | `kaggle/` | Scripts that ran the local models and part of the API runs on Kaggle |
 | `prompts/` | The prompt files, exactly as sent to the models |
 | `run_manifest.json` | Every run: model, question set, prompt, settings and output file |
-| `results/` | Aggregate results: audit and pairing counts, scores, calibration measures, language gaps |
+| `results/` | Aggregate results: audit and pairing counts, scores, calibration measures, language gaps, counts of confident wrong answers |
 | `manuscript_figures/` | Scripts for the figures, the added analyses and the supplementary tables of the merged manuscript |
 
 ## What is not here
@@ -18,7 +18,6 @@ This folder holds the code of the calibration measurement that the agreement ana
 - **Question texts** (`data/`). BanglaMedQA is tagged CC BY-SA 4.0 and MMedBench is released under CC BY-NC 4.0, so the texts are not redistributed. Get them from their authors' releases; `scripts/fetch_mmedbench.py` downloads MMedBench at a pinned revision and `scripts/build_processed.py` maps the raw files to the format the other scripts read.
 - **Model replies** (`runs/`, about 180 MB).
 - **Files that quote question text**: the error samples and the review sheets.
-- `results/stage8_error_pool.json`, which predates the last gpt-oss-120b run. The counts in the manuscript come from `manuscript_figures/added_analysis.py`.
 
 ## Running
 

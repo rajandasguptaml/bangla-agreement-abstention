@@ -83,7 +83,7 @@
   },
   "full:banglamedqa:idk_bn_v1:gpt-oss-120b": {
    "model": "openai/gpt-oss-120b",
-   "replies": 332,
+   "replies": 645,
    "planned": 684,
    "complete": false,
    "cut_off": 0,
@@ -180,10 +180,10 @@
   },
   "full:banglamedqa:idk_bn_v1:gpt-oss-20b": {
    "model": "openai/gpt-oss-20b",
-   "replies": 399,
+   "replies": 684,
    "planned": 684,
-   "complete": false,
-   "cut_off": 8,
+   "complete": true,
+   "cut_off": 11,
    "cut_off_with_answer": 0,
    "cut_off_ids": [
     "bmq-0066",
@@ -192,18 +192,23 @@
     "bmq-0162",
     "bmq-0164",
     "bmq-0271",
+    "bmq-0463",
     "bmq-0478",
-    "bmq-0534"
+    "bmq-0518",
+    "bmq-0534",
+    "bmq-0684"
    ]
   },
   "full:paired_en:idk_en_v1:gpt-oss-20b": {
    "model": "openai/gpt-oss-20b",
-   "replies": 50,
+   "replies": 81,
    "planned": 1001,
    "complete": false,
-   "cut_off": 0,
+   "cut_off": 1,
    "cut_off_with_answer": 0,
-   "cut_off_ids": []
+   "cut_off_ids": [
+    "bmm-0028"
+   ]
   },
   "full:paired_bn:idk_bn_v1:gpt-oss-20b": {
    "model": "openai/gpt-oss-20b",
@@ -261,9 +266,9 @@
   },
   "full:paired_bn:idk_bn_v1:qwen3.8-27b": {
    "model": "qwen/qwen3.8-27b",
-   "replies": 708,
+   "replies": 1001,
    "planned": 1001,
-   "complete": false,
+   "complete": true,
    "cut_off": 0,
    "cut_off_with_answer": 0,
    "cut_off_ids": []
@@ -516,12 +521,12 @@
    "cut_off_parsed": 0
   },
   "openai/gpt-oss-20b": {
-   "replies": 2686,
-   "cut_off": 40,
+   "replies": 3370,
+   "cut_off": 51,
    "cut_off_parsed": 0
   },
   "qwen/qwen3.8-27b": {
-   "replies": 4371,
+   "replies": 5372,
    "cut_off": 0,
    "cut_off_parsed": 0
   },
